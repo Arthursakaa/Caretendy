@@ -33,24 +33,32 @@ cd backend
 dotnet test Caretendy.sln
 ```
 
-## Deploy to Cloud (Hugging Face Spaces — Free, No Credit Card)
-The repository includes `backend/Dockerfile`, `backend/SPACE_README.md`, and `.github/workflows/deploy-backend-hf.yml` for deploying to Hugging Face Spaces (`Docker` SDK, 2 vCPU / 16 GB RAM free, no credit card required).
+## Deploy to Cloud (Back4App Containers / Zeabur — Free, No Credit Card)
+`backend/Dockerfile` binds dynamically to `$PORT` (default `8080`) with Workstation GC (`DOTNET_gcServer=0`) so it runs smoothly inside 256–512 MB free containers while connecting outbound to Supabase PostgreSQL (Session Pooler, port `5432`).
 
-1. Create a Space at `https://huggingface.co/new-space` with **Space SDK: Docker (Blank)** (e.g., `caretendy-api`).
-2. In your Space **Settings → Variables and secrets**, add Secrets:
-   - `ConnectionStrings__DefaultConnection` = `<Supabase Session Pooler Npgsql string>`
-   - `Jwt__SigningKey` = `<32+ char random secret>`
-   And Variables:
+### Option 1: Back4App Containers (No Credit Card)
+1. Push your repository to GitHub (`git push origin main`).
+2. Sign in to [back4app.com](https://www.back4app.com) with GitHub (no credit card required) and create a new **Containers** app connected to your repo.
+3. Set **Root Directory** to `backend`.
+4. Add Environment Variables:
    - `ASPNETCORE_ENVIRONMENT` = `Production`
    - `HttpsRedirection__Enabled` = `false`
    - `Jwt__Issuer` = `Caretendy.Api`
    - `Jwt__Audience` = `Caretendy.Mobile`
-3. Add `HF_TOKEN` (GitHub Repository Secret, Hugging Face Write token) and `HF_SPACE_ID` (GitHub Repository Variable, e.g. `<hf-username>/caretendy-api`), then run the **Deploy Caretendy API to Hugging Face Spaces** workflow in GitHub Actions.
-4. Once Running, verify `https://<hf-username>-caretendy-api.hf.space/api/v1/health/ready` returns `{"status":"ready"}`, then build the Android APK with:
-   ```powershell
-   cd mobile/caretendy_app
-   flutter build apk --release --dart-define=API_BASE_URL=https://<hf-username>-caretendy-api.hf.space
-   ```
+   - `Jwt__SigningKey` = `<32+ char random secret>`
+   - `ConnectionStrings__DefaultConnection` = `<Supabase Session Pooler Npgsql string>`
+5. Deploy and verify `https://<your-app>.containers.back4app.com/api/v1/health/ready` returns `{"status":"ready"}`.
+
+### Option 2: Zeabur (No Credit Card, 512 MB Free)
+1. Sign in at [zeabur.com](https://zeabur.com) with GitHub.
+2. Add Service → **Git** → select your repository and set root directory / Dockerfile path to `backend/Dockerfile`, then set the same 6 Environment Variables above and bind a public `.zeabur.app` domain on port `8080`.
+
+### Build Release Android APK
+```powershell
+cd mobile/caretendy_app
+flutter build apk --release --dart-define=API_BASE_URL=https://<your-cloud-api-domain>
+```
+
 
 
 
