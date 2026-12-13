@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -6,9 +7,9 @@ import '../widgets/app_pressable.dart';
 import '../widgets/caretendy_nav_icon.dart';
 import 'theme.dart';
 
-/// Design system verification surface for reviewing Caretendy's Light
-/// (Slate & Porcelain) and Dark (Warm Slate) tokens, typography, status roles,
-/// and custom vector SVG navigation icons before feature screen milestones.
+/// Design system verification surface for Caretendy v2.0 ("Tactile Logbook"):
+/// Warm Stone & Terracotta Light/Dark themes, Bricolage Grotesque + Onest
+/// typography, Concept B Care Signature mark, and Terracotta duotone nav SVGs.
 class DesignSystemPreviewScreen extends StatefulWidget {
   const DesignSystemPreviewScreen({super.key});
 
@@ -31,16 +32,13 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
         titleSpacing: AppSpacing.lg,
         title: Row(
           children: [
-            ClipRRect(
-              borderRadius: AppRadius.control,
-              child: Image.asset(
-                AppAssets.appIconMaster,
-                width: AppSpacing.xxxl,
-                height: AppSpacing.xxxl,
-                excludeFromSemantics: true,
-              ),
+            SvgPicture.asset(
+              AppAssets.brandMarkSvg(brightness),
+              width: AppSpacing.xxxl,
+              height: AppSpacing.xxxl,
+              excludeFromSemantics: true,
             ),
-            const SizedBox(width: AppSpacing.md),
+            const SizedBox(width: AppSpacing.sm),
             Text(
               'Caretendy',
               style: AppTypography.title.copyWith(color: colors.textPrimary),
@@ -48,6 +46,25 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
           ],
         ),
         actions: [
+          AppPressable(
+            key: const ValueKey<String>('splash-preview-button'),
+            semanticLabel: 'Preview splash screen',
+            borderRadius: AppRadius.full,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const _BrandedSplashPreview(),
+                ),
+              );
+            },
+            child: Center(
+              child: Icon(
+                Icons.auto_awesome_outlined,
+                color: colors.textSecondary,
+                size: 20,
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.sm),
             child: AppPressable(
@@ -74,7 +91,7 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
           padding: AppSpacing.screenAll,
           children: [
             Text(
-              'Design System',
+              'Tactile Logbook',
               style: AppTypography.displayMobile.copyWith(
                 color: colors.textPrimary,
               ),
@@ -82,47 +99,149 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
             const SizedBox(height: AppSpacing.xs),
             Text(
               brightness == Brightness.dark
-                  ? 'Dark Theme — Warm Slate'
-                  : 'Light Theme — Slate & Porcelain',
+                  ? 'Dark — Warm Espresso Obsidian & Terracotta'
+                  : 'Light — Warm Alabaster & Terracotta',
               style: AppTypography.body.copyWith(color: colors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            _SectionCard(
-              title: 'Surface Hierarchy',
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  _TokenSwatch(label: 'Background', color: colors.background),
-                  _TokenSwatch(label: 'Surface', color: colors.surface),
-                  _TokenSwatch(
-                    label: 'Elevated',
-                    color: colors.surfaceElevated,
-                  ),
-                  _TokenSwatch(label: 'High', color: colors.surfaceHigh),
-                  _TokenSwatch(label: 'Warm', color: colors.surfaceWarm),
-                ],
+            // Featured Tactile Highlight Card (uses surfaceWarm + warmAccent)
+            Container(
+              padding: AppSpacing.cardPadding,
+              decoration: BoxDecoration(
+                color: colors.surfaceWarm,
+                borderRadius: AppRadius.card,
               ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            _SectionCard(
-              title: 'Typography & Tabular Numerals',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'NEXT CARE ACTION',
+                        style: AppTypography.caption.copyWith(
+                          color: colors.warmAccent,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      _StatusPill(
+                        label: 'Due soon',
+                        foreground: colors.statusDueSoon,
+                        background: colors.surface,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Keep What Matters in Good Shape.',
-                    style: AppTypography.cardTitle.copyWith(
+                    'Clean fan and ventilation',
+                    style: AppTypography.title.copyWith(
                       color: colors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Inter typeface with tabular figures for costs and dates.',
+                    'ASUS Vivobook Laptop • Due Dec 18, 2026',
                     style: AppTypography.body.copyWith(
                       color: colors.textSecondary,
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.lg),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppPressable(
+                          key: const ValueKey<String>('preview-primary-btn'),
+                          borderRadius: AppRadius.control,
+                          onPressed: () {},
+                          child: Container(
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.actionPrimary,
+                              borderRadius: AppRadius.control,
+                            ),
+                            child: Text(
+                              'Record care',
+                              style: AppTypography.labelLarge.copyWith(
+                                color: colors.onActionPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: AppPressable(
+                          key: const ValueKey<String>('preview-secondary-btn'),
+                          borderRadius: AppRadius.control,
+                          onPressed: () {},
+                          child: Container(
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.md,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: AppRadius.control,
+                            ),
+                            child: Text(
+                              'Details',
+                              style: AppTypography.labelLarge.copyWith(
+                                color: colors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+            _SectionBlock(
+              title: 'Surface & Accent Ramp',
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  _TokenSwatch(label: 'Canvas', color: colors.background),
+                  _TokenSwatch(label: 'Surface', color: colors.surface),
+                  _TokenSwatch(
+                    label: 'Elevated',
+                    color: colors.surfaceElevated,
+                  ),
+                  _TokenSwatch(label: 'Warm', color: colors.surfaceWarm),
+                  _TokenSwatch(label: 'Terracotta', color: colors.warmAccent),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+            _SectionBlock(
+              title: 'Bricolage Grotesque + Onest',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Keep What Matters in Good Shape.',
+                    style: AppTypography.titleSmall.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'Warm humanist headings paired with crisp Onest UI body copy and aligned tabular numerals.',
+                    style: AppTypography.body.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Divider(color: colors.divider),
                   const SizedBox(height: AppSpacing.md),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -146,9 +265,9 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            _SectionCard(
-              title: 'Semantic Status Badges',
+            const SizedBox(height: AppSpacing.xxl),
+            _SectionBlock(
+              title: 'Semantic Statuses',
               child: Wrap(
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
@@ -194,8 +313,60 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
   }
 }
 
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.title, required this.child});
+class _BrandedSplashPreview extends StatelessWidget {
+  const _BrandedSplashPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final brightness = Theme.of(context).brightness;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'Splash Preview',
+          style: AppTypography.cardTitle.copyWith(color: colors.textSecondary),
+        ),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: AppSpacing.screenAll,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  AppAssets.brandMarkSvg(brightness),
+                  width: 88,
+                  height: 88,
+                  semanticsLabel: 'Caretendy logo',
+                ),
+                const SizedBox(height: AppSpacing.xxl),
+                Text(
+                  'Caretendy',
+                  style: AppTypography.display.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Keep What Matters in Good Shape.',
+                  textAlign: TextAlign.center,
+                  style: AppTypography.body.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionBlock extends StatelessWidget {
+  const _SectionBlock({required this.title, required this.child});
 
   final String title;
   final Widget child;
@@ -204,24 +375,25 @@ class _SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Container(
-      padding: AppSpacing.cardPadding,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: AppRadius.card,
-        border: Border.all(color: colors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: AppTypography.cardTitle.copyWith(color: colors.textPrimary),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: AppTypography.cardTitle.copyWith(color: colors.textPrimary),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Container(
+          width: double.infinity,
+          padding: AppSpacing.cardPadding,
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: AppRadius.card,
+            border: Border.all(color: colors.border),
           ),
-          const SizedBox(height: AppSpacing.md),
-          child,
-        ],
-      ),
+          child: child,
+        ),
+      ],
     );
   }
 }
@@ -239,7 +411,7 @@ class _TokenSwatch extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: AppSpacing.space48,
+          width: 52,
           height: AppSpacing.space40,
           decoration: BoxDecoration(
             color: color,

@@ -1,36 +1,43 @@
 import 'package:caretendy_app/app/app.dart';
 import 'package:caretendy_app/core/constants/app_assets.dart';
 import 'package:caretendy_app/core/theme/theme.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  group('AppColors v1.2 tokens', () {
-    test('Light theme matches approved Slate & Porcelain tokens', () {
-      expect(AppColors.light.background, const Color(0xFFF0F0DB));
+  group('AppColors v2.0 — Warm Stone & Terracotta ("Tactile Logbook")', () {
+    test('Light theme matches Warm Alabaster & Terracotta tokens', () {
+      expect(AppColors.light.background, const Color(0xFFF6F4F0));
       expect(AppColors.light.surface, const Color(0xFFFFFFFF));
-      expect(AppColors.light.surfaceElevated, const Color(0xFFF7F7ED));
-      expect(AppColors.light.textPrimary, const Color(0xFF30364F));
-      expect(AppColors.light.textSecondary, const Color(0xFF596174));
-      expect(AppColors.light.brandPrimary, const Color(0xFF30364F));
-      expect(AppColors.light.brandSecondary, const Color(0xFFACBAC4));
-      expect(AppColors.light.warmAccent, const Color(0xFFE1D9BC));
-      expect(AppColors.light.border, const Color(0xFFD8D8C9));
+      expect(AppColors.light.surfaceElevated, const Color(0xFFEFECE6));
+      expect(AppColors.light.surfaceWarm, const Color(0xFFF6E7E0));
+      expect(AppColors.light.textPrimary, const Color(0xFF1F2421));
+      expect(AppColors.light.textSecondary, const Color(0xFF5C615D));
+      expect(AppColors.light.warmAccent, const Color(0xFFC4623D));
+      expect(AppColors.light.border, const Color(0xFFEAE5DD));
     });
 
-    test('Dark theme matches approved Warm Slate layered charcoal tokens', () {
-      expect(AppColors.dark.background, const Color(0xFF191B23));
-      expect(AppColors.dark.surface, const Color(0xFF242731));
-      expect(AppColors.dark.surfaceElevated, const Color(0xFF2D303B));
-      expect(AppColors.dark.surfaceHigh, const Color(0xFF393A43));
-      expect(AppColors.dark.surfaceWarm, const Color(0xFF3C3A34));
-      expect(AppColors.dark.textPrimary, const Color(0xFFF0F0DB));
-      expect(AppColors.dark.textSecondary, const Color(0xFFACBAC4));
-      expect(AppColors.dark.warmAccent, const Color(0xFFE1D9BC));
-      expect(AppColors.dark.border, const Color(0xFF50535E));
-      // Guard against superseded dark navy background (#171D24)
-      expect(AppColors.dark.background, isNot(const Color(0xFF171D24)));
+    test('Dark theme matches Warm Espresso Obsidian & Terracotta tokens', () {
+      expect(AppColors.dark.background, const Color(0xFF151311));
+      expect(AppColors.dark.surface, const Color(0xFF1F1C19));
+      expect(AppColors.dark.surfaceElevated, const Color(0xFF292521));
+      expect(AppColors.dark.surfaceHigh, const Color(0xFF332E29));
+      expect(AppColors.dark.surfaceWarm, const Color(0xFF35251E));
+      expect(AppColors.dark.textPrimary, const Color(0xFFF4EFE8));
+      expect(AppColors.dark.textSecondary, const Color(0xFFA9A197));
+      expect(AppColors.dark.warmAccent, const Color(0xFFE07A54));
+      expect(AppColors.dark.border, const Color(0xFF2E2A25));
     });
+
+    test(
+      'Typography uses BricolageGrotesque for headings and Onest for body',
+      () {
+        expect(AppTypography.displayMobile.fontFamily, 'BricolageGrotesque');
+        expect(AppTypography.title.fontFamily, 'BricolageGrotesque');
+        expect(AppTypography.body.fontFamily, 'Onest');
+        expect(AppTypography.label.fontFamily, 'Onest');
+      },
+    );
 
     test('ThemeExtension copyWith and lerp work cleanly', () {
       final copied = AppColors.light.copyWith(background: Colors.black);
@@ -67,7 +74,15 @@ void main() {
   });
 
   group('AppAssets', () {
-    test('resolves theme-aware SVG navigation icon paths', () {
+    test('resolves theme-aware Concept B brand mark and nav SVG paths', () {
+      expect(
+        AppAssets.brandMarkSvg(Brightness.light),
+        'assets/branding/caretendy_mark_light.svg',
+      );
+      expect(
+        AppAssets.brandMarkSvg(Brightness.dark),
+        'assets/branding/caretendy_mark_dark.svg',
+      );
       expect(
         AppAssets.navIcon(CaretendyNavDestination.home, Brightness.light),
         'assets/icons/navigation/light/nav_home_light.svg',
@@ -81,7 +96,7 @@ void main() {
 
   group('CaretendyApp & DesignSystemPreviewScreen', () {
     testWidgets(
-      'renders Light and toggles to Dark theme with accessible targets',
+      'renders Light, toggles to Dark, and passes accessibility guidelines',
       (WidgetTester tester) async {
         final semantics = tester.ensureSemantics();
         try {
@@ -90,7 +105,10 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('Light Theme — Slate & Porcelain'), findsOneWidget);
+          expect(
+            find.text('Light — Warm Alabaster & Terracotta'),
+            findsOneWidget,
+          );
           expect(
             find.byKey(const ValueKey<String>('nav-home')),
             findsOneWidget,
@@ -108,7 +126,17 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          expect(find.text('Dark Theme — Warm Slate'), findsOneWidget);
+          expect(
+            find.text('Dark — Warm Espresso Obsidian & Terracotta'),
+            findsOneWidget,
+          );
+
+          // Open branded splash preview
+          await tester.tap(
+            find.byKey(const ValueKey<String>('splash-preview-button')),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Keep What Matters in Good Shape.'), findsOneWidget);
         } finally {
           semantics.dispose();
         }

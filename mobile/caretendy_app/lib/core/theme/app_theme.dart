@@ -1,13 +1,13 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_radius.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Builds Caretendy's approved Light (Slate & Porcelain) and Dark (Warm Slate)
-/// [ThemeData] configurations.
+/// Builds Caretendy's Light (Warm Alabaster) and Dark (Warm Espresso Obsidian)
+/// [ThemeData] configurations ("Tactile Logbook", v2.0).
 abstract final class AppTheme {
   static ThemeData get light =>
       _build(brightness: Brightness.light, colors: AppColors.light);
@@ -24,20 +24,18 @@ abstract final class AppTheme {
 
     final colorScheme = ColorScheme(
       brightness: brightness,
-      primary: colors.actionPrimary,
-      onPrimary: colors.onActionPrimary,
-      primaryContainer: isDark ? colors.surfaceWarm : colors.brandPrimary,
-      onPrimaryContainer: isDark ? colors.warmAccent : AppBrandColors.pureWhite,
-      secondary: colors.brandSecondary,
-      onSecondary: isDark ? colors.background : colors.textPrimary,
-      secondaryContainer: isDark
-          ? colors.surfaceElevated
-          : colors.navActiveIndicator,
+      primary: colors.warmAccent,
+      onPrimary: isDark ? colors.background : AppBrandColors.pureWhite,
+      primaryContainer: colors.surfaceWarm,
+      onPrimaryContainer: isDark ? colors.warmAccent : colors.textPrimary,
+      secondary: colors.brandPrimary,
+      onSecondary: isDark ? colors.background : AppBrandColors.pureWhite,
+      secondaryContainer: colors.surfaceElevated,
       onSecondaryContainer: colors.textPrimary,
-      tertiary: colors.warmAccent,
-      onTertiary: isDark ? colors.background : colors.textPrimary,
-      tertiaryContainer: colors.surfaceWarm,
-      onTertiaryContainer: colors.textPrimary,
+      tertiary: colors.statusUpcoming,
+      onTertiary: isDark ? colors.background : AppBrandColors.pureWhite,
+      tertiaryContainer: colors.statusUpcomingContainer,
+      onTertiaryContainer: colors.statusUpcoming,
       error: colors.stateError,
       onError: colors.onStateError,
       errorContainer: colors.stateErrorContainer,
@@ -46,43 +44,41 @@ abstract final class AppTheme {
       onSurface: colors.textPrimary,
       onSurfaceVariant: colors.textSecondary,
       surfaceContainerLowest: colors.surface,
-      surfaceContainerLow: colors.surfaceElevated,
+      surfaceContainerLow: colors.surfaceSubtle,
       surfaceContainer: colors.surfaceElevated,
       surfaceContainerHigh: colors.surfaceHigh,
       surfaceContainerHighest: colors.surfaceWarm,
       outline: colors.border,
       outlineVariant: colors.divider,
-      shadow: isDark ? const Color(0x40000000) : const Color(0x1430364F),
+      shadow: isDark ? const Color(0x40000000) : const Color(0x0F1F2421),
       scrim: const Color(0x66000000),
       inverseSurface: isDark
-          ? AppBrandColors.softIvory
-          : AppBrandColors.deepSlate,
+          ? AppBrandColors.warmOffWhite
+          : AppBrandColors.deepPineCharcoal,
       onInverseSurface: isDark
-          ? const Color(0xFF191B23)
-          : AppBrandColors.softIvory,
+          ? AppBrandColors.espressoObsidian
+          : AppBrandColors.warmAlabaster,
       inversePrimary: isDark
-          ? AppBrandColors.deepSlate
-          : AppBrandColors.warmSand,
+          ? AppBrandColors.terracottaClay
+          : AppBrandColors.warmTerracotta,
     );
 
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      fontFamily: AppTypography.fontFamily,
+      fontFamily: AppTypography.bodyFont,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.background,
       canvasColor: colors.background,
       cardColor: colors.surface,
       dividerColor: colors.divider,
       textTheme: textTheme,
-      // Disable default Material ink ripples so Caretendy's house AppPressable
-      // controls tactile feedback cleanly.
       splashFactory: NoSplash.splashFactory,
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       hoverColor: Colors.transparent,
       appBarTheme: AppBarTheme(
-        backgroundColor: isDark ? colors.surface : colors.background,
+        backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -198,7 +194,7 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: isDark ? colors.warmAccent : colors.brandPrimary,
+          foregroundColor: colors.warmAccent,
           disabledForegroundColor: colors.textDisabled,
           minimumSize: const Size(
             AppSpacing.minTouchTarget,

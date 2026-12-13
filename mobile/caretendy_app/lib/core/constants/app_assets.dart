@@ -3,10 +3,17 @@ import 'package:material_ui/material_ui.dart';
 /// Navigation destinations for Caretendy's five-tab MVP bottom bar.
 enum CaretendyNavDestination { home, assets, schedule, insights, profile }
 
-/// Centralized asset paths for Caretendy branding, navigation SVGs,
-/// and theme-aware illustrations.
+/// Centralized asset paths for Caretendy branding (Concept B Care Signature),
+/// Warm Stone & Terracotta navigation SVGs, and theme-aware illustrations.
 abstract final class AppAssets {
-  // Branding
+  // Branding — Concept B ("The Care Signature")
+  static const String brandMarkPng = 'assets/branding/caretendy_brand_mark.png';
+  static String brandMarkSvg(Brightness brightness) =>
+      brightness == Brightness.dark
+      ? 'assets/branding/caretendy_mark_dark.svg'
+      : 'assets/branding/caretendy_mark_light.svg';
+
+  // Legacy launcher icon exports (retained until Android adaptive icon update)
   static const String appIconMaster =
       'assets/branding/caretendy_app_icon_master.png';
   static const String adaptiveForeground =
@@ -14,14 +21,12 @@ abstract final class AppAssets {
   static const String monochromeIcon =
       'assets/branding/caretendy_monochrome_icon.png';
 
-  // Navigation icons (crisp vector SVGs derived from Stitch 48x48 exports)
+  // Navigation icons (crisp vector SVGs in Warm Stone & Terracotta duotone)
   static String navIcon(
     CaretendyNavDestination destination,
-    Brightness brightness,
-  ) {
-    final isDark = brightness == Brightness.dark;
-    final folder = isDark ? 'dark' : 'light';
-    final suffix = isDark ? 'dark' : 'light';
+    Brightness brightness, {
+    bool isActive = true,
+  }) {
     final name = switch (destination) {
       CaretendyNavDestination.home => 'nav_home',
       CaretendyNavDestination.assets => 'nav_assets',
@@ -29,6 +34,12 @@ abstract final class AppAssets {
       CaretendyNavDestination.insights => 'nav_insights',
       CaretendyNavDestination.profile => 'nav_profile',
     };
+    if (!isActive) {
+      return 'assets/icons/navigation/inactive/$name.svg';
+    }
+    final isDark = brightness == Brightness.dark;
+    final folder = isDark ? 'dark' : 'light';
+    final suffix = isDark ? 'dark' : 'light';
     return 'assets/icons/navigation/$folder/${name}_$suffix.svg';
   }
 

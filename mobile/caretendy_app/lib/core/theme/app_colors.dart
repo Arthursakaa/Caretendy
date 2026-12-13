@@ -1,19 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Approved Caretendy core brand palette (v1.2).
+/// Approved Caretendy core brand palette — Warm Stone & Terracotta ("Tactile Logbook", v2.0).
 ///
 /// Feature widgets must read semantic roles through `context.colors`
 /// ([AppColors]) rather than referencing raw brand hex values directly.
 abstract final class AppBrandColors {
-  static const Color deepSlate = Color(0xFF30364F);
-  static const Color softBlueGray = Color(0xFFACBAC4);
-  static const Color warmSand = Color(0xFFE1D9BC);
-  static const Color softIvory = Color(0xFFF0F0DB);
+  static const Color deepPineCharcoal = Color(0xFF1F2421);
+  static const Color terracottaClay = Color(0xFFC4623D);
+  static const Color warmTerracotta = Color(0xFFE07A54);
+  static const Color warmAlabaster = Color(0xFFF6F4F0);
+  static const Color warmStone = Color(0xFF5C615D);
+  static const Color warmOffWhite = Color(0xFFF4EFE8);
+  static const Color espressoObsidian = Color(0xFF151311);
   static const Color pureWhite = Color(0xFFFFFFFF);
 }
 
-/// Centralized semantic color tokens for Caretendy Light (Slate & Porcelain)
-/// and Dark (Warm Slate) themes.
+/// Centralized semantic color tokens for Caretendy Light (Warm Alabaster)
+/// and Dark (Warm Espresso Obsidian) themes.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -119,96 +122,96 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color stateInfo;
   final Color stateInfoContainer;
 
-  /// Light Theme — Slate & Porcelain (DESIGN_SYSTEM.md v1.2).
+  /// Light Theme — Warm Alabaster & Terracotta ("Tactile Logbook" v2.0).
   static const AppColors light = AppColors(
-    background: AppBrandColors.softIvory, // #F0F0DB
+    background: AppBrandColors.warmAlabaster, // #F6F4F0
     surface: AppBrandColors.pureWhite, // #FFFFFF
-    surfaceElevated: Color(0xFFF7F7ED),
-    surfaceHigh: Color(0xFFEFEFDA),
-    surfaceWarm: AppBrandColors.warmSand, // #E1D9BC
-    surfaceSubtle: Color(0xFFF5F5E0),
-    textPrimary: AppBrandColors.deepSlate, // #30364F
-    textSecondary: Color(0xFF596174),
-    textDisabled: Color(0xFF8C93A3),
-    brandPrimary: AppBrandColors.deepSlate, // #30364F
-    brandSecondary: AppBrandColors.softBlueGray, // #ACBAC4
-    warmAccent: AppBrandColors.warmSand, // #E1D9BC
-    actionPrimary: AppBrandColors.deepSlate, // #30364F
+    surfaceElevated: Color(0xFFEFECE6),
+    surfaceHigh: Color(0xFFE7E2D9),
+    surfaceWarm: Color(0xFFF6E7E0),
+    surfaceSubtle: Color(0xFFF2EFE9),
+    textPrimary: AppBrandColors.deepPineCharcoal, // #1F2421
+    textSecondary: AppBrandColors.warmStone, // #5C615D
+    textDisabled: Color(0xFF949894),
+    brandPrimary: AppBrandColors.deepPineCharcoal, // #1F2421
+    brandSecondary: AppBrandColors.warmStone, // #5C615D
+    warmAccent: AppBrandColors.terracottaClay, // #C4623D
+    actionPrimary: AppBrandColors.deepPineCharcoal, // #1F2421
     onActionPrimary: AppBrandColors.pureWhite, // #FFFFFF
     actionSecondary: AppBrandColors.pureWhite, // #FFFFFF
-    onActionSecondary: AppBrandColors.deepSlate, // #30364F
-    actionDisabled: Color(0xFFE4E4D7),
-    onActionDisabled: Color(0xFF8C93A3),
-    border: Color(0xFFD8D8C9),
-    divider: Color(0xFFE5E5D8),
-    focusRing: AppBrandColors.deepSlate, // #30364F
+    onActionSecondary: AppBrandColors.deepPineCharcoal, // #1F2421
+    actionDisabled: Color(0xFFE7E2D9),
+    onActionDisabled: Color(0xFF949894),
+    border: Color(0xFFEAE5DD),
+    divider: Color(0xFFEFEBE4),
+    focusRing: AppBrandColors.terracottaClay, // #C4623D
     navBackground: AppBrandColors.pureWhite, // #FFFFFF
-    navActiveIndicator: Color(0xFFD6E4EF),
-    navActiveLabel: AppBrandColors.deepSlate, // #30364F
-    navInactiveLabel: Color(0xFF596174),
-    statusOverdue: Color(0xFFB85C5C),
-    statusOverdueContainer: Color(0xFFF9ECEC),
-    statusDueToday: Color(0xFFB58338),
-    statusDueTodayContainer: Color(0xFFFDF5E6),
-    statusDueSoon: AppBrandColors.deepSlate,
-    statusDueSoonContainer: AppBrandColors.warmSand,
-    statusUpcoming: Color(0xFF5E7382),
-    statusUpcomingContainer: Color(0xFFEDF1F4),
-    statusCompleted: Color(0xFF4F7A5A),
-    statusCompletedContainer: Color(0xFFECF3EE),
-    statusInactive: Color(0xFF596174),
-    statusInactiveContainer: Color(0xFFEFEFDA),
+    navActiveIndicator: Color(0xFFF6E7E0),
+    navActiveLabel: AppBrandColors.terracottaClay, // #C4623D
+    navInactiveLabel: AppBrandColors.warmStone, // #5C615D
+    statusOverdue: Color(0xFFB53D3D),
+    statusOverdueContainer: Color(0xFFFCECEC),
+    statusDueToday: Color(0xFFA8641E),
+    statusDueTodayContainer: Color(0xFFFBF0E1),
+    statusDueSoon: AppBrandColors.terracottaClay, // #C4623D
+    statusDueSoonContainer: Color(0xFFF6E7E0),
+    statusUpcoming: Color(0xFF3D6369),
+    statusUpcomingContainer: Color(0xFFE8F1F2),
+    statusCompleted: Color(0xFF2F6B4F),
+    statusCompletedContainer: Color(0xFFE6F2EC),
+    statusInactive: AppBrandColors.warmStone,
+    statusInactiveContainer: Color(0xFFEFECE6),
     stateError: Color(0xFFBA1A1A),
     stateErrorContainer: Color(0xFFFFDAD6),
     onStateError: AppBrandColors.pureWhite,
-    stateInfo: Color(0xFF486071),
-    stateInfoContainer: Color(0xFFEDF1F4),
+    stateInfo: Color(0xFF3D6369),
+    stateInfoContainer: Color(0xFFE8F1F2),
   );
 
-  /// Dark Theme — Warm Slate layered charcoal (DESIGN_SYSTEM.md v1.2).
+  /// Dark Theme — Warm Espresso Obsidian & Terracotta ("Tactile Logbook" v2.0).
   static const AppColors dark = AppColors(
-    background: Color(0xFF191B23),
-    surface: Color(0xFF242731),
-    surfaceElevated: Color(0xFF2D303B),
-    surfaceHigh: Color(0xFF393A43),
-    surfaceWarm: Color(0xFF3C3A34),
-    surfaceSubtle: Color(0xFF242731),
-    textPrimary: AppBrandColors.softIvory, // #F0F0DB
-    textSecondary: AppBrandColors.softBlueGray, // #ACBAC4
-    textDisabled: Color(0xFF7B8390),
-    brandPrimary: AppBrandColors.deepSlate, // #30364F (brand detail only)
-    brandSecondary: AppBrandColors.softBlueGray, // #ACBAC4
-    warmAccent: AppBrandColors.warmSand, // #E1D9BC
-    actionPrimary: AppBrandColors.warmSand, // #E1D9BC
-    onActionPrimary: Color(0xFF191B23),
-    actionSecondary: Color(0xFF393A43),
-    onActionSecondary: AppBrandColors.softIvory, // #F0F0DB
-    actionDisabled: Color(0xFF2D303B),
-    onActionDisabled: Color(0xFF7B8390),
-    border: Color(0xFF50535E),
-    divider: Color(0xFF3B3E49),
-    focusRing: AppBrandColors.warmSand, // #E1D9BC
-    navBackground: Color(0xFF242731),
-    navActiveIndicator: Color(0xFF3C3A34),
-    navActiveLabel: AppBrandColors.warmSand, // #E1D9BC
-    navInactiveLabel: AppBrandColors.softBlueGray, // #ACBAC4
-    statusOverdue: Color(0xFFE57373),
-    statusOverdueContainer: Color(0xFF3D262A),
-    statusDueToday: Color(0xFFE6B86A),
-    statusDueTodayContainer: Color(0xFF3B3324),
-    statusDueSoon: AppBrandColors.warmSand, // #E1D9BC
-    statusDueSoonContainer: Color(0xFF3C3A34),
-    statusUpcoming: AppBrandColors.softBlueGray, // #ACBAC4
-    statusUpcomingContainer: Color(0xFF2A303B),
-    statusCompleted: Color(0xFF81C784),
-    statusCompletedContainer: Color(0xFF243629),
-    statusInactive: AppBrandColors.softBlueGray,
-    statusInactiveContainer: Color(0xFF2D303B),
+    background: AppBrandColors.espressoObsidian, // #151311
+    surface: Color(0xFF1F1C19),
+    surfaceElevated: Color(0xFF292521),
+    surfaceHigh: Color(0xFF332E29),
+    surfaceWarm: Color(0xFF35251E),
+    surfaceSubtle: Color(0xFF1A1815),
+    textPrimary: AppBrandColors.warmOffWhite, // #F4EFE8
+    textSecondary: Color(0xFFA9A197),
+    textDisabled: Color(0xFF6E675F),
+    brandPrimary: AppBrandColors.warmOffWhite, // #F4EFE8
+    brandSecondary: Color(0xFFA9A197),
+    warmAccent: AppBrandColors.warmTerracotta, // #E07A54
+    actionPrimary: AppBrandColors.warmTerracotta, // #E07A54
+    onActionPrimary: AppBrandColors.espressoObsidian, // #151311
+    actionSecondary: Color(0xFF292521),
+    onActionSecondary: AppBrandColors.warmOffWhite, // #F4EFE8
+    actionDisabled: Color(0xFF292521),
+    onActionDisabled: Color(0xFF6E675F),
+    border: Color(0xFF2E2A25),
+    divider: Color(0xFF26221E),
+    focusRing: AppBrandColors.warmTerracotta, // #E07A54
+    navBackground: Color(0xFF1B1815),
+    navActiveIndicator: Color(0xFF35251E),
+    navActiveLabel: AppBrandColors.warmTerracotta, // #E07A54
+    navInactiveLabel: Color(0xFFA9A197),
+    statusOverdue: Color(0xFFEB7A7A),
+    statusOverdueContainer: Color(0xFF3A2020),
+    statusDueToday: Color(0xFFE8B165),
+    statusDueTodayContainer: Color(0xFF362A1B),
+    statusDueSoon: AppBrandColors.warmTerracotta, // #E07A54
+    statusDueSoonContainer: Color(0xFF35251E),
+    statusUpcoming: Color(0xFF82B3BA),
+    statusUpcomingContainer: Color(0xFF1D2C2E),
+    statusCompleted: Color(0xFF6FC097),
+    statusCompletedContainer: Color(0xFF1B2F25),
+    statusInactive: Color(0xFFA9A197),
+    statusInactiveContainer: Color(0xFF292521),
     stateError: Color(0xFFFFB4AB),
     stateErrorContainer: Color(0xFF93000A),
     onStateError: Color(0xFF690005),
-    stateInfo: AppBrandColors.softBlueGray,
-    stateInfoContainer: Color(0xFF2A303B),
+    stateInfo: Color(0xFF82B3BA),
+    stateInfoContainer: Color(0xFF1D2C2E),
   );
 
   static AppColors of(BuildContext context) {

@@ -1,5 +1,7 @@
 # Design System — Caretendy
 
+> **v2.0 Approved Visual Update (2026-12-14 — "Tactile Logbook"):** Following Android emulator visual QA, the palette, typography, and brand mark were upgraded to **Warm Stone & Terracotta** (`Light`: `#F6F4F0` canvas, `#FFFFFF` surface, `#EFECE6` elevated, `#F6E7E0` warm highlight, `#1F2421` primary ink, `#5C615D` secondary ink, `#C4623D` Terracotta Clay accent, `#EAE5DD` border; `Dark`: `#151311` Warm Espresso Obsidian canvas, `#1F1C19` surface, `#292521` elevated, `#332E29` high, `#35251E` warm highlight, `#F4EFE8` primary ink, `#A9A197` secondary ink, `#E07A54` Warm Terracotta accent, `#2E2A25` border), typography **Bricolage Grotesque** (headings/display) + **Onest** (body/UI/tabular numerals), **Concept B ("The Care Signature")** brand mark, and Terracotta duotone SVG navigation icons. The sections below retain v1.2 historical context.
+
 ## 1. Principles
 
 1. Clarity before decoration.

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caretendy - Asset Detail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#191B23",
+            "surface": "#191B23",
+            "surface-container": "#242731",
+            "surface-container-low": "#2D303B",
+            "surface-container-lowest": "#191B23",
+            "on-background": "#F0F0DB",
+            "on-surface": "#F0F0DB",
+            "on-surface-variant": "#ACBAC4",
+            "primary": "#F0F0DB",
+            "primary-container": "#E1D9BC",
+            "on-primary": "#191B23",
+            "secondary": "#ACBAC4",
+            "secondary-container": "#393A43",
+            "on-secondary-fixed-variant": "#E1D9BC",
+            "tertiary-fixed": "#242731",
+            "on-tertiary-fixed-variant": "#ACBAC4",
+            "outline-variant": "#50535E",
+            "secondary-fixed-dim": "#50535E",
+            "error": "#ffb4ab",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-[#191B23] text-[#F0F0DB] min-h-screen flex justify-center antialiased selection:bg-[#393A43] selection:text-[#F0F0DB]">
+<!-- Mobile Viewport Container (393px) -->
+<div class="w-full max-w-[393px] min-h-screen bg-[#191B23] flex flex-col relative pb-8">
+<!-- Top Header -->
+<header class="sticky top-0 z-40 bg-[#242731] flex justify-between items-center w-full px-4 py-3 border-b border-[#50535E]/40">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-[#F0F0DB] hover:bg-[#393A43] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-[#F0F0DB] tracking-tight">Asset Detail</h1>
+</div>
+<div class="relative">
+<button aria-label="More options" class="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-[#F0F0DB] hover:bg-[#393A43] active:scale-95 transition-all duration-200" id="menuBtn" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<!-- Overflow Menu -->
+<div class="hidden absolute right-0 mt-1 w-44 bg-[#242731] rounded-xl shadow-lg border border-[#50535E] py-1.5 z-50" id="overflowMenu">
+<button class="w-full px-4 py-2.5 text-left font-body-md text-body-md text-[#F0F0DB] hover:bg-[#393A43] flex items-center gap-2.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#ACBAC4]">edit</span>
+            Edit asset
+          </button>
+<button class="w-full px-4 py-2.5 text-left font-body-md text-body-md text-error hover:bg-error-container/40 flex items-center gap-2.5" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete asset
+          </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-4 space-y-4 flex-1">
+<!-- Prominent Asset Identity Hero -->
+<section class="bg-[#3C3A34] border border-[#50535E]/60 rounded-xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+<div class="w-48 h-48 mb-3 flex items-center justify-center">
+<img alt="ASUS Vivobook Laptop illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCJI0sqTGYz5Dyq0HNLsSWyJcDhiTEaCXX0vDa2OgS-HU0_Rs6tXSZQxCo6orZ1ubiTHZuppmgqHKzLvYE-AhwAUMN0u8cnHggfcm6pIQQwvack7HPdXhE5jMfx-EWZoJQc5Y86MdxjyFvfpaAagjw8tAapnyBSKkIH2hgO9Gww1CTos3eLTrS1c871ygyP-FC_4YB5m8SZFvnBZY0697Oso3NzY1HbErb0g5sQaA"/>
+</div>
+<span class="font-label-md text-label-md text-[#ACBAC4] mb-1">Electronics</span>
+<h2 class="font-headline-lg text-headline-lg text-[#F0F0DB] mb-3">ASUS Vivobook Laptop</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E1D9BC]/15 text-[#E1D9BC] font-label-sm text-label-sm border border-[#E1D9BC]/30">
+<span class="w-1.5 h-1.5 rounded-full bg-[#E1D9BC]"></span>
+          Due soon
+        </span>
+</section>
+<!-- Asset Details Open Key-Value Section -->
+<section class="bg-[#242731] rounded-xl p-4 border border-[#50535E]/60">
+<h3 class="font-title-lg text-title-lg text-[#F0F0DB] mb-3">Asset Details</h3>
+<dl class="divide-y divide-[#50535E]">
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-[#ACBAC4]">Brand</dt>
+<dd class="font-title-md text-title-md text-[#F0F0DB] text-right">ASUS</dd>
+</div>
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-[#ACBAC4]">Model</dt>
+<dd class="font-title-md text-title-md text-[#F0F0DB] text-right">Vivobook 14 OLED</dd>
+</div>
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-[#ACBAC4]">Purchase date</dt>
+<dd class="font-title-md text-title-md text-[#F0F0DB] text-right">March 15, 2025</dd>
+</div>
+<div class="pt-2.5 flex flex-col gap-1">
+<dt class="font-body-md text-body-md text-[#ACBAC4]">Notes</dt>
+<dd class="font-body-md text-body-md text-[#F0F0DB]">Primary work laptop, keep vents dust-free.</dd>
+</div>
+</dl>
+</section>
+<!-- Next Maintenance Focal Card -->
+<section class="bg-[#2D303B] rounded-xl p-4 border border-[#50535E]/60">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-lg text-title-lg text-[#F0F0DB]">Next Maintenance</h3>
+<span class="px-2.5 py-0.5 rounded-lg bg-[#393A43] text-[#E1D9BC] font-label-sm text-label-sm">Upcoming</span>
+</div>
+<div class="flex items-center gap-3.5 mb-4 bg-[#393A43] rounded-xl p-3">
+<div class="w-16 h-16 shrink-0 rounded-lg bg-[#242731] p-1.5 flex items-center justify-center border border-[#50535E]">
+<img alt="Maintenance tools illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBcoDFUm2YJt3A9h3n3nDNVkPIeQg1hSqTHjJplfp0ojKUYqqAOEMILh5aEmZA1QzrabsxeLpaUz1LEsXZO3d1a78_o-6DZLWftpCw6dkktJAaiLMBR4nUAp_--jQDpB_nsXmlMCmYMlxfApvolEIr8xxe_9TIT4qh1-gnpeJ3NniyB7n-aN8R1_DKZybWJZYxwy9RbIBuAGKJvaP2Y7UXRxeABicVbsT2ZA9Ea"/>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-[#F0F0DB] mb-0.5">Clean fan and ventilation</p>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] flex items-center gap-1 mb-0.5">
+<span class="material-symbols-outlined text-[14px]">event</span>
+              Due December 18, 2026
+            </p>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">autorenew</span>
+              Recurring (Every 6 months)
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-2.5">
+<button class="w-full min-h-[48px] bg-[#E1D9BC] text-[#191B23] rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all duration-200" id="recordBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+            Record maintenance
+          </button>
+<button class="w-full min-h-[48px] bg-[#393A43] text-[#F0F0DB] border border-[#50535E] rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-[#50535E]/50 active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            Add schedule
+          </button>
+</div>
+</section>
+<!-- Recent Maintenance History Section -->
+<section class="bg-[#242731] rounded-xl p-4 border border-[#50535E]/60">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-lg text-title-lg text-[#F0F0DB]">Recent Maintenance History</h3>
+<button class="font-label-md text-label-md text-[#E1D9BC] hover:opacity-80 transition-opacity" type="button">View all</button>
+</div>
+<div class="divide-y divide-[#50535E]">
+<div class="pb-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#393A43] flex items-center justify-center text-[#E1D9BC] shrink-0">
+<span class="material-symbols-outlined text-[18px]">build</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-[#F0F0DB]">Routine cleaning</p>
+<p class="font-body-sm text-body-sm text-[#ACBAC4]">June 18, 2026</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-[#E1D9BC] tabular-nums">Rp150,000</span>
+</div>
+<div class="pt-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-[#ACBAC4]">Total maintenance cost:</span>
+<span class="font-headline-sm text-headline-sm text-[#F0F0DB] tabular-nums">Rp150,000</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Feedback -->
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#E1D9BC] text-[#191B23] px-4 py-2.5 rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 z-50" id="toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Maintenance recorded</span>
+</div>
+</div>
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const overflowMenu = document.getElementById('overflowMenu');
+    const recordBtn = document.getElementById('recordBtn');
+    const toast = document.getElementById('toast');
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      overflowMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      overflowMenu.classList.add('hidden');
+    });
+
+    recordBtn.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    });
+  </script>
+</body></html>

@@ -28,12 +28,16 @@ flutter:
     - assets/branding/
     - assets/icons/navigation/light/
     - assets/icons/navigation/dark/
+    - assets/icons/navigation/inactive/
     - assets/illustrations/assets/light/
     - assets/illustrations/assets/dark/
     - assets/illustrations/maintenance/
     - assets/illustrations/empty_states/
 
   fonts:
-    - family: Inter
+    - family: BricolageGrotesque
       fonts:
-        - asset: assets/fonts/Inter-Variable.ttf
+        - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+    - family: Onest
+      fonts:
+        - asset: assets/fonts/Onest-Variable.ttf

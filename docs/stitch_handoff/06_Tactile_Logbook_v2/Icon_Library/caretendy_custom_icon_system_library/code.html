@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caretendy — Custom Icon System (Warm Stone & Terracotta)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .icon-card { transition: transform 0.15s ease, border-color 0.15s ease; }
+  .icon-card:hover { transform: translateY(-1px); }
+</style>
+</head>
+<body class="bg-[#F6F4F0] text-[#1F2421] antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-[#F6F4F0]/95 backdrop-blur border-b border-[#EAE5DD] px-5 py-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#C4623D]"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#C4623D]">Caretendy Design System</span>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight text-[#1F2421] mt-0.5">Custom Icon System — Warm Stone &amp; Terracotta</h1>
+      </div>
+      <p class="text-xs text-[#5C615D]">42 Vector SVG Icons • Rounded Outline + Tactile Duotone • Light &amp; Dark</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-6 space-y-10">
+
+    <!-- Section 1: Primary Navigation -->
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[#5C615D]">1. Primary Navigation (24 × 24 px)</h2>
+        <span class="text-xs text-[#5C615D]">Active (#C4623D / #E07A54) &amp; Inactive</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Light Mode Nav -->
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-2xl p-4">
+          <div class="text-xs font-semibold text-[#5C615D] mb-3">Light Mode — Warm Alabaster (#FFFFFF)</div>
+          <div class="grid grid-cols-5 gap-2">
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#F6E7E0]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTeeMr8JdULNNQcKH8qyVMMvbK1QCE5BEfhh7JMJiEeoyI_1_AIHlRO2H0ns85eJxJed0OAK2CWR65BykqBYygGm-E42Hsb0TNV0fv-cM_JrFYMRQ8FZN-rAff9agdoSWHSiSbwWFEv40TxpbhZuQPHb5vFZsV0KFYqwtnlRnlYn4rdgp-i2-xfmIG1_iRIM1zdfgn4s9joiJkG8m13YKSApdhGdo16hLEWUTZFQ" alt="Home" class="w-6 h-6" />
+              <span class="text-[11px] font-semibold text-[#C4623D] mt-1.5">Home</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#EFECE6]/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNn9ghE7KcPYmi7WASjlSXuH3K0skACq1l7sHLAIiypz6HE4tCo0HPavluGqkY8S66e4zN0I9clJhSrp79Dgl02rgpRit2E--pj0oLIz4TY0tWcq9O66QLyQvZU7YA5IHnZ6EobPT6yrmO2UkfBecnGgUhxSLA7DcGhzXMIvetCbe--3y0ZF1awtPO73KN_-balZB5F_sbVMk8wZKdO4T4LJGW-Saz7AIgZc4" alt="Assets" class="w-6 h-6 opacity-65 grayscale" />
+              <span class="text-[11px] font-medium text-[#5C615D] mt-1.5">Assets</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#EFECE6]/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2XWt8JYacMM2vDBriJiRQ3DBkK5pF54irWKpVtoksJ6W2nfKzwT5SD2q6mg1Bsr4z1sw_XNRROy2lNz15JRny99ZC25-ivSUEUn6FYFSKz-Y2EYJmpo0OH6P5iHEm_SMMVQtV0-0fRQmBdKbyAvkSu1yLf46OLJjNWjBEDD-3Kyx3Qkh8smLfxBh-DQHPRTF0XO3Lsve8Z8jQMVoI_i2FgebVWxAG3KbJYoBXHQ" alt="Care" class="w-6 h-6 opacity-65 grayscale" />
+              <span class="text-[11px] font-medium text-[#5C615D] mt-1.5">Care</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#EFECE6]/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEFWaa9XW4pZZx1fPg63KFGg745pQtx3u5vipVyCV5NXtkavndtVTimenMuwg6DE5OMH1sWQ1uB7x-O-684ybHEy8zUJ3w7Ik8fEyjGKaGQSE2oURV9evBiy4rsnAaC6niyntUE4lhVFJqE_S7Xxf6j7x85X4LhhbDIEuQYHNi7Ad6NEgGpUiBcn_5Y9IOygNXgSoygU3bmZROzBkgfdK_YdlY416zw0KrTd8P8w" alt="Activity" class="w-6 h-6 opacity-65 grayscale" />
+              <span class="text-[11px] font-medium text-[#5C615D] mt-1.5">Activity</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#EFECE6]/50">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBZHpTtY7U1zK6SCrr0d5gYP11O7D0Y2m3B65u6s20COTdKOU_b7_nmuWPvfLhyIMhYDECqyvaXVs1ik7Jwka-xQJScTn7HW0EIodr-gRoKEkV6N0nmkcCmrhO1xvc5zggad4OzvvkrsICswghyj6JqMc8kOfcWdYx8NZVoX8Mhhvj225G-RgY6ygBxsclKC4Zw4Lv8w-rxw4MwfBwMRyoG6Ajdo8Pwywg12RDWA" alt="Profile" class="w-6 h-6 opacity-65 grayscale" />
+              <span class="text-[11px] font-medium text-[#5C615D] mt-1.5">Profile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Mode Nav -->
+        <div class="bg-[#1F1C19] border border-[#2E2A25] rounded-2xl p-4">
+          <div class="text-xs font-semibold text-[#A9A197] mb-3">Dark Mode — Warm Espresso Obsidian (#1F1C19)</div>
+          <div class="grid grid-cols-5 gap-2">
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#35251E]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTeeMr8JdULNNQcKH8qyVMMvbK1QCE5BEfhh7JMJiEeoyI_1_AIHlRO2H0ns85eJxJed0OAK2CWR65BykqBYygGm-E42Hsb0TNV0fv-cM_JrFYMRQ8FZN-rAff9agdoSWHSiSbwWFEv40TxpbhZuQPHb5vFZsV0KFYqwtnlRnlYn4rdgp-i2-xfmIG1_iRIM1zdfgn4s9joiJkG8m13YKSApdhGdo16hLEWUTZFQ" alt="Home" class="w-6 h-6 brightness-110" />
+              <span class="text-[11px] font-semibold text-[#E07A54] mt-1.5">Home</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#292521]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNn9ghE7KcPYmi7WASjlSXuH3K0skACq1l7sHLAIiypz6HE4tCo0HPavluGqkY8S66e4zN0I9clJhSrp79Dgl02rgpRit2E--pj0oLIz4TY0tWcq9O66QLyQvZU7YA5IHnZ6EobPT6yrmO2UkfBecnGgUhxSLA7DcGhzXMIvetCbe--3y0ZF1awtPO73KN_-balZB5F_sbVMk8wZKdO4T4LJGW-Saz7AIgZc4" alt="Assets" class="w-6 h-6 invert opacity-75" />
+              <span class="text-[11px] font-medium text-[#A9A197] mt-1.5">Assets</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#292521]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2XWt8JYacMM2vDBriJiRQ3DBkK5pF54irWKpVtoksJ6W2nfKzwT5SD2q6mg1Bsr4z1sw_XNRROy2lNz15JRny99ZC25-ivSUEUn6FYFSKz-Y2EYJmpo0OH6P5iHEm_SMMVQtV0-0fRQmBdKbyAvkSu1yLf46OLJjNWjBEDD-3Kyx3Qkh8smLfxBh-DQHPRTF0XO3Lsve8Z8jQMVoI_i2FgebVWxAG3KbJYoBXHQ" alt="Care" class="w-6 h-6 invert opacity-75" />
+              <span class="text-[11px] font-medium text-[#A9A197] mt-1.5">Care</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#292521]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEFWaa9XW4pZZx1fPg63KFGg745pQtx3u5vipVyCV5NXtkavndtVTimenMuwg6DE5OMH1sWQ1uB7x-O-684ybHEy8zUJ3w7Ik8fEyjGKaGQSE2oURV9evBiy4rsnAaC6niyntUE4lhVFJqE_S7Xxf6j7x85X4LhhbDIEuQYHNi7Ad6NEgGpUiBcn_5Y9IOygNXgSoygU3bmZROzBkgfdK_YdlY416zw0KrTd8P8w" alt="Activity" class="w-6 h-6 invert opacity-75" />
+              <span class="text-[11px] font-medium text-[#A9A197] mt-1.5">Activity</span>
+            </div>
+            <div class="flex flex-col items-center p-2.5 rounded-xl bg-[#292521]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBZHpTtY7U1zK6SCrr0d5gYP11O7D0Y2m3B65u6s20COTdKOU_b7_nmuWPvfLhyIMhYDECqyvaXVs1ik7Jwka-xQJScTn7HW0EIodr-gRoKEkV6N0nmkcCmrhO1xvc5zggad4OzvvkrsICswghyj6JqMc8kOfcWdYx8NZVoX8Mhhvj225G-RgY6ygBxsclKC4Zw4Lv8w-rxw4MwfBwMRyoG6Ajdo8Pwywg12RDWA" alt="Profile" class="w-6 h-6 invert opacity-75" />
+              <span class="text-[11px] font-medium text-[#A9A197] mt-1.5">Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Asset Categories -->
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[#5C615D]">2. Asset Categories (32 × 32 px)</h2>
+        <span class="text-xs text-[#5C615D]">10 Universal Personal Asset Icons</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6h8YV69mK6KqydYt2u6SnXb1N_pMBAYTGkzpv3hEVu_Zg9dn47fj3A6uLPGkFh1Gcx4cekSdcsbZHg20n4w2AdCzRmc8Lkk7QWDbx59eap3bgaUCnUw0pZpmg9v0y1ojfx0XySV9xppb2Lku8ZL3E2CgT9ghgYdNIBu_hZVRXCu_fcfnoccYSHjoJBNt9XCUOxk5xOezTBHCYI80H8xgd_SuPv1UH2-C8fKp04Q" alt="Electronics" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Electronics</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_electronics</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyxyK9V4FUTCHkNrqyLpgThVt2kQ9IjXqWjQEqwsGtI1Gsuv0UhDebxBTRqdtrZ54XaEV1QCnJbdr1tyGKAcQv43eh5DneQlJMNBy34foR5PtcMFi7JWfrf_F5Iatl6dWYDBvpf3o8MX7e4J9QRCYcnmstcFqo4WVHNgLuBbFrQLW6oiw9aNU9MR0CsnA4L0242xyYNr-gjJIIBxj5umBXPIm1USdDqeH3p6JPNg" alt="Vehicles" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Vehicles</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_vehicles</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2WMG24mgAlg_gs7wCeERrljFZwL5Zld5GXSxoyCfPjb7irYi0CZ3blQAgq8co4vGfiFKXBmYr63sad5HanDvEpvjVWGwLEvOeLbPrPr_y1OlZDdRqJ0CDjLNScVYGvslKQnibC2l2VBSOVoRp2srlU7uvtcIZTz8lkfI5Q_M3z96liZ3F_aZ6TKjVjVqH5MujHZiJWNFpFaMznryp89WGKg_y7o_HBzsMI5wp" alt="Home & Appliances" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Appliances</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_appliances</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVPO1SvNBn_WjaeXazPe31Hf61X4iM7XU-2mwpmuKa6IODlErE7vrBoLKQPWeogT7za_IHEFQBV2FP7ZaM3tKAGec5T2CUAg16fIrpGfBpBtu47w7lSOrJGhYmkBCaUJBXlGMfNjtYq1UIpNUDWXFUbGR9dGw90tMAChxAA0BCRmVLkAWVeMF9m592DieCWs2HQF0Z1aKI-pp9hnPwu7_iKszTSbPyegukms_m3w" alt="Photography" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Photography</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_photography</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQlRKiYE4857dUiRDKUX8kVbwk02n37xMJelL4PMthS2suZ7Viv2ca0UXIQouT6gdc3f5DSC7XgTeuBYGq1HI6RQ8LZBCxIrBwNIiY94V8r6lkoUCyuoo1p_SqVA_C2pGZx6SWaZSCtqKWDPjUt2KshOthSZqQ235OrmboV5p-PN8s3K_ZqIuR-LrARoNJu70piMQu61Mg6-186BlvnaSImmo0szhkz9T88RLSoA" alt="Furniture" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Furniture</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_furniture</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtyE_Kcko_ZTwBZIJLdtf5mISilU56D9FbvU1-a6ees5ri7OkKq1RKhlx4UJhwgEbiUN6lHDbV6nYiY61G8mxbHBS3HXAjT__4xVjwiEuwGBeZ-z6CwXiuO8i33AhVx4iPt5NU1z2dzYOoC8afQ9rpzGJ7mqEWWbUd6Q3ICjQ3cSbFbhRcCiUSbbrirWvJWiCpaK3NHm8jleMzFT_H-htRYtYJyaT_qAGV7MLo2g" alt="Personal Items" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Personal Items</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_personal_items</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTKPRrexeXXYvHIagX6wQQQgwnJY1SxPhTCLUDdFqiPnebOzrFR3JrRBYrt4kq3xHan8sxWdcrd5fgW4KU0CGPMfNHWVcSG1YIfYHb1tJvmdWqGGUyxgERKK5uGaZUUbncUy-FijuycwEmvqHL6xfiIGplMvstV4IV7yGUeiVJwXwOV9aekNOYjtFKU4Eskt26Zu8dB_1AY83vzjZig2WbwMxiWO4mRgeMKZ1I" alt="Gaming" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Gaming</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_gaming</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm7CLQWBAEjsxB8FEzPAY92w01rMWpHkEwYhgw-ueIHtfOjddfsNm67bQ2YNt873yf3kqVJXOnAOlPW9yVkJLkl0zi-DhrMNaxuQ5It1-HIC2Yr_KWeWjiSjJukIqGH7c6x9xdqgWir_k8EXKplw6RKn-Z0h6rROp1TolIUqR_yyTCSJPGr6iD0uGZQCXJ6zNtFFs86f2N2u_QX85fPCDZhqmcVgnJ7u81a5WRtQ" alt="Sports" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Sports</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_sports</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpXHtzGasReIs-1zotOI3popabdLaBMQLnc65cPSET0HQrxKnAZZdAmpl8EFbdMQUgx3HDRYzxMjd0o298QR9qMaRxXq29qxiv3effBDmmT9XFRspdNPfu82RBV659yyUsD6OQmEy5DOULyA7qjd-NVY0-m1sIY2kQ8S0GAVXs6RJyRa_7TA-_DMdf-0aFRvx-bp712tG8EV9PdVHNtHBDTU1uaglIgD1kpyo-bg" alt="Tools" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Tools</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_tools</span>
+        </div>
+        <div class="icon-card bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3.5 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-xl bg-[#EFECE6] flex items-center justify-center mb-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcrQ1-mq5yV3_EjpP5lgBA-PN2LraZ2CbK9TNaKShDSoGCP0S1Ccmix4B2gfrpLHlatPU8oQSTliI6yneQZUxzU5-rL8Gdna6wN79GchR9FU-DXT1cE1oiMX8mT4hgg_Lwi6NaR6KsACA-rDjWbyI-xdg1PsTRDYY6UvNrlxEuo16Lk_z51mOrdfaJxtvaAMWwM8Y-gORCjuMwvPpDqUIE58ZPuWRPwueKmIJNZA" alt="Other" class="w-8 h-8" />
+          </div>
+          <span class="text-xs font-semibold text-[#1F2421]">Other</span>
+          <span class="text-[10px] text-[#5C615D] mt-0.5">cat_other</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Maintenance & Action Icons -->
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[#5C615D]">3. Maintenance &amp; Actions (24 × 24 px)</h2>
+        <span class="text-xs text-[#5C615D]">20 Utility &amp; Workflow Icons</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDAcHJPCmI2M6OVimTH8VMSLqfL2S1eqAVQaPtTrqMxMr5Dt0lyFBIo0HNRHKnGL17z5bDJQvMZCCTzQ3JQKdvtKzWAOVeLK7oaVN7uUiWN2vACGoai75aSiDbnceV8B_OIEU5JJV9cRgrHqY_wD1NeMXJcfVf71SN3REvud8E9TJXS-AxEv31bb9caE7C-WNaXbg_vZTnmzgEn-plGp2sWXRgXOg-gjiraTPr0VA" class="w-6 h-6" /><span class="text-xs font-medium">Add Asset</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBNggPirejkfDDFmQtFhPJbfqAwsu4_8iysOKTS3YnWJsFQxfbXYZfhPTejP6kKTF8lA5wt0e4eet-1uKXvyTNXMdetd92zu4WVzM5ePoEhWdU_CvSu0FEcPHRMJp0FFUsSG8KHK19R4FwbalJOc-5GyBRLhcRdnAgFZCa-tD0echF2NiT-rREKhUiOuaWq9Mye671m8GHbCnmcjyycgYzJI8GcSDDwdLsed3V9" class="w-6 h-6" /><span class="text-xs font-medium">Edit Asset</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDh12wUg56jP8lBJH1NL1xQ41VCe_bkO7R2x_4yUYQM0kq09xeMsKgCRzAZcjQTUbWm0thQsnaNweijFuEW2FTNK5L6kJoiwuGJ-TM445wSNp6Q7T015r3kJIQ8AqZmVwuHdhFBunFjFm3T88nTBqhs_Hb1fyJHZZbwamDlPBhdwbdyynE9moLs7-7eZ-AAI2GWPqzThXNsf9NZDJF16dxc5dYUnp-6shNniDFQ" class="w-6 h-6" /><span class="text-xs font-medium">Delete Asset</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDzSO7GmHZdFgRRErLv1_BkjURBUFDSStexUkyvCJmIYgSTNUM9EWR7yt6g6tfoyW23Ru5tz0Ce-5zxuS8HOici2-bKUBYxS6lRYY0F2dvBuhbtnFSXkPzThW8v844YpreI0RC-XS92rq0ZTlo5-GDG4nALmLbXwBV7E45wwEj7cj40fCZErvQJgrAfWpjadnABkpF9YDnr8GCI6jvvvDDYH4Z1_d90QPQrqP_kLg" class="w-6 h-6" /><span class="text-xs font-medium">Schedule</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB7ipupsI-Q76vkpZE8G8jo_gdkNQwnutSFsXljCEI552aB-WZJTBYec-6Egsg9gwQGjVsU-fxnx2d6oKKAb5AznA3pJh37U-HCTntICN_iUKFfWGjYwMxTLpbti8Ru5KJELxfM0paOiGnAeec1taHArHTWM0gTj2xFfsC7kYezrNA8c_ki3dkzAXiGyS9daLlWQPU5gpIY2usFhEtGPcNXJf2FgavlhY4EzZ61" class="w-6 h-6" /><span class="text-xs font-medium">Reminder</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBKJIKFO1pJ8jg_pEoJrW8xxvyf7ZwG9T60EjAzuetndwC4bnwJ119GhXSVzC5LNG9eo5t2YSGXCL5nnbWJRRHaEDaVflh2lN1VNd7bGr2JQosAD1CA0PHNk-QQ0ZL-XNEAF52qTcZhDzsIlWmZ8h65kcbRWQC5_HKhy1srCNix0Jcjqs107NjbCOsT4jU_sUNmdAhWOcVf3JazF4qtUXiu9xSlDIKZxxcBGEr_pg" class="w-6 h-6" /><span class="text-xs font-medium">Completed</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA5_LBGwcOBEsh1a-6KVvcMHO0cfzj9K5Z5oZ92Ri1BWbV1QPOFe7UJmfE_zNwFivfdcRh1Cd-_CNaKkRK3btQemdQTSPfWBP49HbZQ0vy0yiQDzHJrUA4Kp1vvhlDdDxEr0X-jWyhR3Cp9SfamajbiX7qvGspr6MyTNyvCb_aGsPPnbPWf3p902fG3nZcxzDbUNx1SY_TI5UKZuYpiDhsbooiBmyRwipcY19FQxw" class="w-6 h-6" /><span class="text-xs font-medium">Pending</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVbvQq5HL8iHcDXlr0tRzWo17gxYsh-h7ITkmlMGZ-rG--QZhFNFlG_X2nxu1PVyJ8D_M2dyZ9HD-D_zIXBOU_D1LjwTLB6DdIwBVYj0H6zGbMG8fyGkTrDigw0eYPS-Kxawvin7sYYRL3iyIDr7SzqZlMf46MwQyuPfB8fND2DsdhRcD46e84Al7Yx_h0bB6oZ-vZE6Kv3RxYiuYMnLQ9yeN1FAVLb7Jqpxfrg" class="w-6 h-6" /><span class="text-xs font-medium">Overdue</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCFSA1LaBdSK6vyT-7oN0BrT_aw59GMEKBImA9XScmTOe6GHBL1uONCI5jdHzNDELh2AhLwMW-dHD5OGgivUZ5xM7xKSXvuzTb4VCfEMstgIPYGYAAcyGt-yN5I5mkz3SuWSpqG_VwKOQA4c1fPU-yxieFmD5k51UXBwcG5CJNe0Kkj0XCcOHAHFuE8YgrXDDv1P2GV1eHEqtGiGyTCqcEGhZSh1n-KuOFl0PaP" class="w-6 h-6" /><span class="text-xs font-medium">History</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA2uwUnNEiUqspG9TP9KNJFfOLfwmtBnceeDjZRFgvRyNn_VtKdXuoi3o19tYfmH1KJo6CNyTXI2kNvHjj64xPN4Depc5TfxH6OJhyVj4LP1amUxLUw2C9PJ-QAEaDTUGBTkGlYIT9Q-HUTLvF3KTJQOJywjtCKOb9VDx8CMCDh-sU1EFouA498oczuB_nsO0uClWGZoIxD0ZEAWLGAf5Q7i4BXaTcsUrPr8d_CLQ" class="w-6 h-6" /><span class="text-xs font-medium">Service</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDmONL4G_AW2DY0XVf3cZYpq8EdKLJHE1TsC_z9YsyJMU4GwMzu_xQXvc2R7XG8bvFMZOeZPR8kl30S2lcCIczlCkTX1YLHqsYXJasS_7YWBs2oMuO4opsk5pkB4CkBV7kvknXpOqwh5AXL7IiMIOT6OkuKx94N386sM2Ld5TbDlQ6hy4Unjo4slc5JwtelSaqMtuXi6laKgzdIK50aFUbdZQNIH6HgPjQLLP3ARQ" class="w-6 h-6" /><span class="text-xs font-medium">Warranty</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCUV-WheWjgINDkpipUAPZzD2d1S9NYzOopU-004S5P26xkL_VTP7_GjPpWz_qyry5klD_ieMzGIrQsy8VISsyTzwhEGHkFI6CDCYNzRTHxhZDd7egeynmDfIBsbrHC0_2IEJABPytzDLQawMeYngzQwRer4woK-NJAlMbjMBCyLOX54mMv2WCUWdxJRCp-xylp6D78EcA7gWlMJaQRhPqdUFGvtuLlZSmynB9R" class="w-6 h-6" /><span class="text-xs font-medium">Cost</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrChqMw1sgDsjaKKljcsyZCLF3C6rFHeZaZBoK25UjxyG82kpvDij-BPgSZzNalUJlN_MZe6LuSJoueB0AglExYKf4isrBYejGKD-1mE40P-V5zkyjsP8OMZlLx55dv3UpLmrOX5wa2M8IFyL76OiPbEpbOWzIOMUY98sMuavmVsY_nf0anKP9ThQibQwyPq7pPgcywDvBa6_RYPZqYeVKq9gefOXXyuSE-QybJPww" class="w-6 h-6" /><span class="text-xs font-medium">Calendar</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBjx7m8krSEhVwwSBvEIpqbWS2oX_xpDRSjbhWpc7-UNBhOLNdvePqkKkCTy-nShejnf-T6Rk-bm9I_Txr0VnEGLFVsfp9odgjKm36vuvgfnDgMCGwK0PFwFS8qPim3KvykdZf9JXmnyqRpxuNIvI9dj-irVowL9JVBSmy-uHNPUllipX6yhAPKCHjwUjY15iuMHSNIbcaVxEaqwtqjX1UY8dEHTI3SBULOvOv5yA" class="w-6 h-6" /><span class="text-xs font-medium">Clock</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBU8LOuOQFoZSTlHW276-70yX-WqK5cF6M6gsDd7gxoJh3m5UYx2B4HfLxumyr_2VYuS0aAw5KsLhEY1hHx8dn8jlHw8AbEQhl67D6nijgSlFBqs-9QEyBZypoP18J7Ksnv6K4WUnprMnSInH1WHY3DlUxS7CA1_ZZftQ5CKnZ7L7MOBM-uedH55Bozj0la8VVT4u1TSLjSAMoegmP7GxBaYU_gProLCZO6Lv3eQQ" class="w-6 h-6" /><span class="text-xs font-medium">Checklist</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDc90wRFBDBq1N5qLtsurI4wQggKVitXlSKOxF3-8fjoDtsZDj5BnqLNMcpp3tD0GSskYEc2JZXlUIfyBuQBZMiUCvl0-p6kM_5QFhaKpLKKugQVmr1bvvLCY2KEapgtrz-TEnIp8eGT3lpdp7a7SqjJsuWSQIuVlvhHf8ynnOqPtFIb7Qeb0BbBKWvJefVsGlB9oHV5gFCtS-Y5S6qOaD2WQzhkFydxq_VzbBRUA" class="w-6 h-6" /><span class="text-xs font-medium">Search</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCLdCFYCV3R1kOY3GrAAPwIniG7iN8sNHRYC_vdGe3wyUHGrbl-Yq2atibaL9PAo4ydQQeySiZ9uBu5bHhIldQqw7_21ugHbXSk18MyMD8tWuQn2NLTK2pl2fUhFAZTmvFK54DQeVVYCozok0sLaeVblwFqOq2SIOlfkEqGVUECiMcm7yrTPYcCpqOPZIUiE7jAlAAB-4mmqf3w4OvDRliSj0WvuBxy1QCPB9lT" class="w-6 h-6" /><span class="text-xs font-medium">Filter</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCYkanq_FxqGTjqHttrhuUM25fEkvifzBXp78-YL1CvGChl-i1fuEvl6gFtfTdnmBomrfihn-v06s2hp611kxKvFFP0QvOSDfDD5SYbofWxI4q1c2Bvwat8dGkV_pQ9IKYmrdR_qkqCWqGnNYrJf5tXoavxivwKom8Z_YbPLELT7coccAmUot8PjBbJjzk4_DO3hahcS1SNaqZq3IpmKXyDfyJcUF5a5Zv_20riLQ" class="w-6 h-6" /><span class="text-xs font-medium">Sort</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBWJVgbotrDqQYuWtMBjCwSqqM3go-b9vLmS9Q0FhjRXDVO78sBezjvYH61Ixw50khUYzRyU1FGDe3kFrj2QornNNwyx-8xS9WiyPGiDhDaGzO2aErYIHQRy3cWFoVFYZeXdTNHNBz8ioEWdoiW7g_io6YHiTd56KA2Dw0uun2vo0mq-9lDAfPhOrG1PSqBhwTpolthBOLxu2BoypOdV_I0DUL_XkC_2SMVocHF" class="w-6 h-6" /><span class="text-xs font-medium">Notifications</span></div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex items-center gap-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB-WB6Gs5R-7vVZo96unk-TwLuU9aH-AuGnPWyDHdHwxRoJ-hrVbXvIwB6SfrMeq_NirQkFyccjGJQoX8iZrT9WAwn_hxTgEo6ZGZ2fr2KGrLWekxcCHrxXamommGtP0gMYbUY8Z2Pezz7kPAFLUd6JiFJ-oUNuSCSiFnSXCkvPDQDaCYpcxvBJo0gdTGE39WKFQPnYZkFryqPwf6Feb3DMYj1ljjbBxoWxPanepQ" class="w-6 h-6" /><span class="text-xs font-medium">More Options</span></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Status Indicators -->
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[#5C615D]">4. Status Indicators (24 × 24 px)</h2>
+        <span class="text-xs text-[#5C615D]">Shape + Color Accessible Semantics</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9QSxbHl6b3b97-mQ-NN5Nm656KA7Ry-bOCB2SBNrIhkxFLiLgUDjsYnE_nyaUcLPsVgeEwi2jp40ls0d2G9XSkfBeYAD57AYVl2IS_qkuqbmOlQEAnHuv_djgsTfUOf0eqa_brKKpGAh0fmPkMRLwfsu9Kf_GQOlM1_tC4rkctIO9WxDSpX5HunI4VvdTxC5X-b_i7hW_PyXh5hBtyOjF-E--3m7LPcWrN6Ig" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#2E6F40]">Good Condition</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjYD14qn_e0f6AiZ7_n6Fzqpmo5_Ua2cEEHVpV4TP7RrKvSnUVOAznh3gBKjTq1RSzd9Hr0OiOivuwyF7JKoCiFkYaVNFc5J94U5N_7XMcBMLro4iVdMZ6HFVdHmjgS20hW3_dcH2PF2l27fWHzpUgJOj6oP8ySSsQIP8kDKhcktHttGy125WmcDfku71TUXeKAp_l_6oYl23NR1bp65DLVHVkv_Gf_GYKItR_xg" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#B87333]">Needs Attention</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxAu5sXMi4M46K1rxL8WpelFz_WhWmniKbd6_rC0UsAzmTH8o7g7JTKU7qfUImiXeewAhUwwpRZGn8S1pz_Jk4554O7nlIw215WwdyBuD0xGp-40oc04iSeOCRfC7X4T8Debd1AfrmA83I5nncftEB8dRT7iu8iTSa7vfOKm7yYXVPMt-tzwbLuR746M2jQlDItYvzHZ-_G_A_KqBqt0QnZgvhA1wtRmWfWXNh" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#C4623D]">Under Maintenance</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBziOuZZ5Lr-la5wl-rS4Rn11JSScJVylPWM30zRrc9Ctc0qtx1UMo-Rvm6qJJlIUWXGORFYGm_oLY4vc_dCYbol4P-joe8GpxWOHhkHIUDg07j_TXgQuD9ia9yN9yOJ8u358rsmipCvWtcpdJT8DDPJiyCt4LNaV2ArkE4lGDqwj-7T9X4vuV9jshvYCZya6faer2bPI4_PxnlJak7LyVX-1AHCoJELQtc2xpnvA" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#B53838]">Overdue</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeV3AEOYOQq9cGahtjrzc360sqTCpiJrRn1xeb7soaNqlVeMb9zE5ZxTeTA-5vatzpkHNzrXNqieoV_bkl8I7y7svWV_0-pRTkRGPgTiSObdxchkKmVevp46eyC3pvlZ56fJOkLry8pAip6jpgYQGZmJ6zpvqyxM0hUvYXM2tSygqKWu0uX70GsZRNZ2uQ5zIuhloj5YMHnWH-cqekIQU7VirZQcm-THcUoyJsbw" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#2E6F40]">Recently Serviced</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5E8p17Eobybt7d_fq7a7o4HTk3DDuduHJ2NRXsW2BgVQj-qJadKcxrWndoRqNpnD8ML07SmebYhdvfKbrDobe73-gYPVTLVnbAYLE4WWHf0PwFv6J5YtxvQ-E1qqQjXf8SFLE6UBc-dAw9sBQDadmwc7lfgUH4ZV4CUkr5pKN_brWz5xh35E2FdQArLaHWu_n6cLacmEXYZe8QZBi5jdxGnv_BA2RlbePmmB1" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#2E6F40]">Warranty Active</span>
+        </div>
+        <div class="bg-[#FFFFFF] border border-[#EAE5DD] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsLVePvo8FcaJhQbALCBeS-rPdGY0Hc00UIGKV8UyOeS6_EW_kL4bHhy-Ejy8fdPYEodDnAGKRBI42_lcYyp6qMdYaGM1AdUp8wrQZIJaS7IqV1GxMbVjxSYtKPTqOKpPxqK1U_WNXvQjqbbTcAqwx96LjxzSxjLN_kw5sMu_JG-ajAKSg28b0lNV-X0fFVrj9vNe-h8iOnKLDbHXzybJ6jYE50svKLxj2oiNajQ" class="w-6 h-6 mb-1.5" />
+          <span class="text-[11px] font-semibold text-[#B53838]">Warranty Expired</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

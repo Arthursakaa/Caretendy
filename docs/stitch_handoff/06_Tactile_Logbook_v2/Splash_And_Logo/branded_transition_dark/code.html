@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caretendy — Care for what matters</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#4b463e",
+            "on-surface": "#e8e1dd",
+            "on-secondary": "#353028",
+            "tertiary-fixed": "#bce9ff",
+            "inverse-surface": "#e8e1dd",
+            "on-tertiary": "#003545",
+            "surface-tint": "#ffb5a0",
+            "surface-container-high": "#2c2927",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#872100",
+            "tertiary-fixed-dim": "#67d3fd",
+            "primary": "#ffb5a0",
+            "secondary-fixed-dim": "#cec5ba",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#ebe1d6",
+            "on-tertiary-container": "#002e3c",
+            "background": "#151311",
+            "on-primary-container": "#541100",
+            "on-error": "#690005",
+            "tertiary-container": "#1b9cc4",
+            "on-tertiary-fixed": "#001f29",
+            "on-tertiary-fixed-variant": "#004d63",
+            "outline": "#a88a82",
+            "primary-container": "#f1643b",
+            "inverse-on-surface": "#33302e",
+            "secondary-container": "#4e4840",
+            "surface": "#151311",
+            "on-primary": "#601400",
+            "primary-fixed": "#ffdbd1",
+            "surface-container-highest": "#373432",
+            "surface-bright": "#3c3936",
+            "surface-container-lowest": "#100e0c",
+            "tertiary": "#67d3fd",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#3b0900",
+            "on-secondary-container": "#c0b7ad",
+            "inverse-primary": "#ad330c",
+            "on-secondary-fixed": "#1f1b14",
+            "surface-container-low": "#1d1b19",
+            "outline-variant": "#59413b",
+            "secondary": "#cec5ba",
+            "on-surface-variant": "#e1bfb6",
+            "primary-fixed-dim": "#ffb5a0",
+            "surface-dim": "#151311",
+            "surface-variant": "#373432",
+            "on-background": "#e8e1dd",
+            "surface-container": "#211f1d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": [
+              "Courier Prime"
+            ],
+            "title-lg": [
+              "Bricolage Grotesque"
+            ],
+            "label-md": [
+              "Courier Prime"
+            ],
+            "headline-md": [
+              "Bricolage Grotesque"
+            ],
+            "body-lg": [
+              "Courier Prime"
+            ],
+            "body-md": [
+              "Courier Prime"
+            ],
+            "headline-lg": [
+              "Bricolage Grotesque"
+            ],
+            "label-lg": [
+              "Courier Prime"
+            ],
+            "headline-lg-mobile": [
+              "Bricolage Grotesque"
+            ],
+            "body-sm": [
+              "Courier Prime"
+            ],
+            "headline-sm": [
+              "Bricolage Grotesque"
+            ]
+          },
+          "fontSize": {
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.08em",
+                "fontWeight": "700"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .fade-in-symbol {
+      opacity: 0;
+      animation: fadeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+    }
+
+    .fade-in-wordmark {
+      opacity: 0;
+      animation: fadeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 320ms forwards;
+    }
+
+    .fade-in-tagline {
+      opacity: 0;
+      animation: fadeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 480ms forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in-symbol,
+      .fade-in-wordmark,
+      .fade-in-tagline {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<main class="min-h-dvh w-full p-5 flex items-stretch justify-center bg-background">
+<section aria-label="Caretendy" class="w-full flex flex-col items-center justify-center bg-surface-container-low border border-outline-variant/40 rounded-2xl px-space-lg py-space-xl">
+<div class="flex flex-col items-center text-center">
+<div class="fade-in-symbol mb-space-lg">
+<img alt="Caretendy brand symbol" class="w-24 h-24 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA1boJTBvLsHlmjDkFcn5HM_qa9UU-IYUVBqbvV3XbrRa5IoxMWk0i9Veu3rtJXvIuxBzhwUNdRgZlsR4pb5DHej7K2htxOvnqL9Dhjvc5Iobcg3UY-qSJcmRvTLeGrJwMbEDfU_pxpuG9QxBXv407yadwfTI4sZcWrmrJj1687bIt6mAg83q_Q7L5oGi8RYreNTUG77V8GP-6-NjwPhjDf58bgoBxBJIBtmlX7vA"/>
+</div>
+<h1 class="fade-in-wordmark font-headline-md text-headline-md text-on-surface">
+          Caretendy
+        </h1>
+<p class="fade-in-tagline font-body-md text-body-md text-on-secondary-container mt-space-xs">
+          Care for what matters.
+        </p>
+</div>
+</section>
+</main>
+</body></html>

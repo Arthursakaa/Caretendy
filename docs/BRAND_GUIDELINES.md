@@ -1,5 +1,7 @@
 # Brand Guidelines — Caretendy
 
+> **v2.0 Approved Brand Identity Update (2026-12-14 — "Tactile Logbook"):** Approved brand palette upgraded to **Warm Stone & Terracotta** (Deep Pine-Charcoal `#1F2421`, Terracotta Clay `#C4623D` / Warm Terracotta `#E07A54`, Warm Alabaster `#F6F4F0`, Warm Espresso Obsidian `#151311`), typography upgraded to **Bricolage Grotesque** (headings) + **Onest** (body/UI), and logo mark updated to **Concept B ("The Care Signature")** (`docs/stitch_handoff/06_Tactile_Logbook_v2/`).
+
 ## 1. Brand foundation
 
 **Name:** Caretendy  
