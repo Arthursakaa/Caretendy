@@ -18,12 +18,14 @@ FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 
 COPY --from=build /app/publish .
+RUN chmod -R a+rX /app
 
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV HttpsRedirection__Enabled=false
+ENV HOME=/tmp
 ENV PORT=8080
 
 EXPOSE 8080
 
-# Bind dynamically to $PORT (8080 on ClawCloud Run, or injected PORT on other PaaS)
+# Bind dynamically to $PORT (matches app_port: 8080 on Hugging Face Spaces)
 CMD ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-8080} dotnet Caretendy.Api.dll"]

@@ -33,27 +33,24 @@ cd backend
 dotnet test Caretendy.sln
 ```
 
-## Deploy to Cloud (ClawCloud Run — Free without Credit Card)
-The workflow `.github/workflows/deploy-backend-ghcr.yml` builds and publishes `backend/Dockerfile` to GitHub Container Registry (`ghcr.io/<github-username>/caretendy-api:latest`).
+## Deploy to Cloud (Hugging Face Spaces — Free, No Credit Card)
+The repository includes `backend/Dockerfile`, `backend/SPACE_README.md`, and `.github/workflows/deploy-backend-hf.yml` for deploying to Hugging Face Spaces (`Docker` SDK, 2 vCPU / 16 GB RAM free, no credit card required).
 
-1. Push the repository to GitHub on `main` (and check the **Actions** tab until the workflow finishes green).
-2. In GitHub **Profile → Packages → `caretendy-api` → Package settings**, change visibility to **Public** (or create a PAT with `read:packages` if you prefer private).
-3. Sign in to [run.claw.cloud](https://run.claw.cloud) with your GitHub account (>180 days old, no credit card needed).
-4. Create an **App Launchpad** container in **Singapore**:
-   - **Image:** `ghcr.io/<github-username>/caretendy-api:latest`
-   - **CPU / Memory:** `0.5 vCPU` / `512 MB` (fits inside the \$5/month free credit)
-   - **Container Port:** `8080` (enable **Public Access** for HTTPS URL)
-   - **Environment Variables:**
-     - `ASPNETCORE_ENVIRONMENT` = `Production`
-     - `HttpsRedirection__Enabled` = `false`
-     - `Jwt__Issuer` = `Caretendy.Api`
-     - `Jwt__Audience` = `Caretendy.Mobile`
-     - `Jwt__SigningKey` = `<32+ char random secret>`
-     - `ConnectionStrings__DefaultConnection` = `<Supabase Session Pooler Npgsql string>`
-5. Open `https://<your-clawcloud-domain>/api/v1/health/ready` and verify `{"status":"ready"}`, then build the Android APK with:
+1. Create a Space at `https://huggingface.co/new-space` with **Space SDK: Docker (Blank)** (e.g., `caretendy-api`).
+2. In your Space **Settings → Variables and secrets**, add Secrets:
+   - `ConnectionStrings__DefaultConnection` = `<Supabase Session Pooler Npgsql string>`
+   - `Jwt__SigningKey` = `<32+ char random secret>`
+   And Variables:
+   - `ASPNETCORE_ENVIRONMENT` = `Production`
+   - `HttpsRedirection__Enabled` = `false`
+   - `Jwt__Issuer` = `Caretendy.Api`
+   - `Jwt__Audience` = `Caretendy.Mobile`
+3. Add `HF_TOKEN` (GitHub Repository Secret, Hugging Face Write token) and `HF_SPACE_ID` (GitHub Repository Variable, e.g. `<hf-username>/caretendy-api`), then run the **Deploy Caretendy API to Hugging Face Spaces** workflow in GitHub Actions.
+4. Once Running, verify `https://<hf-username>-caretendy-api.hf.space/api/v1/health/ready` returns `{"status":"ready"}`, then build the Android APK with:
    ```powershell
    cd mobile/caretendy_app
-   flutter build apk --release --dart-define=API_BASE_URL=https://<your-clawcloud-domain>
+   flutter build apk --release --dart-define=API_BASE_URL=https://<hf-username>-caretendy-api.hf.space
    ```
+
 
 
