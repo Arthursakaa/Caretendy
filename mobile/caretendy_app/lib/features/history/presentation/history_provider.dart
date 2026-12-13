@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../assets/domain/asset_item.dart';
 import '../../schedules/domain/maintenance_schedule.dart';
+import '../data/http_maintenance_log_repository.dart';
 import '../data/maintenance_log_repository.dart';
 import '../domain/maintenance_log.dart';
 
@@ -145,12 +146,16 @@ class HistoryProvider extends ChangeNotifier {
     }
   }
 
-  /// Records a log produced by completing a maintenance schedule so Insights
-  /// updates immediately without requiring a manual refresh.
+  /// Syncs a log produced by completing a maintenance schedule so Insights
+  /// updates immediately without duplicating server-side atomic log creation.
   Future<void> recordFromScheduleCompletion(
     CompletedMaintenanceLog completed, {
     AssetIllustrationType illustration = AssetIllustrationType.none,
   }) async {
+    if (repository is HttpMaintenanceLogRepository) {
+      await loadLogs(force: true);
+      return;
+    }
     await createLog(
       MaintenanceLogInput(
         assetId: completed.assetId,
