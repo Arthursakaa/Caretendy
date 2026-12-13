@@ -1,6 +1,7 @@
 import 'package:caretendy_app/app/app.dart';
 import 'package:caretendy_app/features/assets/data/asset_repository.dart';
 import 'package:caretendy_app/features/auth/data/auth_repository.dart';
+import 'package:caretendy_app/features/history/data/maintenance_log_repository.dart';
 import 'package:caretendy_app/features/schedules/data/schedule_repository.dart';
 import 'package:caretendy_app/features/auth/presentation/auth_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,6 +75,9 @@ void main() {
               scheduleRepository: MockScheduleRepository(
                 simulatedDelay: Duration.zero,
               ),
+              historyRepository: MockMaintenanceLogRepository(
+                simulatedDelay: Duration.zero,
+              ),
             ),
           );
           await tester.pumpAndSettle();
@@ -138,7 +142,7 @@ void main() {
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-insights')));
           await tester.pumpAndSettle();
-          expect(find.text('No care history recorded yet'), findsOneWidget);
+          expect(find.text('Care History'), findsOneWidget);
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-profile')));
           await tester.pumpAndSettle();

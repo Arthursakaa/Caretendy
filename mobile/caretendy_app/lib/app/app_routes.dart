@@ -33,6 +33,16 @@ abstract final class AppRoutes {
   static String editSchedulePath(String id) => '/schedules/$id/edit';
   static String completeSchedulePath(String id) => '/schedules/$id/complete';
 
+  // History / Maintenance Log routes (outside bottom nav shell)
+  static const String addLog = '/history/new';
+  static const String logDetail = '/history/:id';
+  static const String editLog = '/history/:id/edit';
+
+  static String addLogForAssetPath(String assetId) =>
+      '/history/new?assetId=$assetId';
+  static String logDetailPath(String id) => '/history/$id';
+  static String editLogPath(String id) => '/history/$id/edit';
+
   // Utility / QA
   static const String designSystem = '/design-system';
 }

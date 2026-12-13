@@ -7,6 +7,8 @@ import '../features/assets/data/asset_repository.dart';
 import '../features/assets/presentation/assets_provider.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/presentation/auth_provider.dart';
+import '../features/history/data/maintenance_log_repository.dart';
+import '../features/history/presentation/history_provider.dart';
 import '../features/schedules/data/schedule_repository.dart';
 import '../features/schedules/presentation/schedules_provider.dart';
 import 'app_routes.dart';
@@ -20,6 +22,7 @@ class CaretendyApp extends StatefulWidget {
     this.authRepository,
     this.assetRepository,
     this.scheduleRepository,
+    this.historyRepository,
     this.initialLocation = AppRoutes.splash,
     this.home,
   });
@@ -28,6 +31,7 @@ class CaretendyApp extends StatefulWidget {
   final AuthRepository? authRepository;
   final AssetRepository? assetRepository;
   final ScheduleRepository? scheduleRepository;
+  final MaintenanceLogRepository? historyRepository;
   final String initialLocation;
 
   /// Optional override used by isolated widget tests (e.g. Design System preview).
@@ -42,6 +46,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
   late final AuthProvider _authProvider;
   late final AssetsProvider _assetsProvider;
   late final SchedulesProvider _schedulesProvider;
+  late final HistoryProvider _historyProvider;
   late final GoRouter _router;
 
   @override
@@ -57,6 +62,9 @@ class _CaretendyAppState extends State<CaretendyApp> {
     _schedulesProvider = SchedulesProvider(
       repository: widget.scheduleRepository ?? MockScheduleRepository(),
     );
+    _historyProvider = HistoryProvider(
+      repository: widget.historyRepository ?? MockMaintenanceLogRepository(),
+    );
     _router = createAppRouter(
       _authProvider,
       initialLocation: widget.initialLocation,
@@ -66,6 +74,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
   @override
   void dispose() {
     _router.dispose();
+    _historyProvider.dispose();
     _schedulesProvider.dispose();
     _assetsProvider.dispose();
     _authProvider.dispose();
@@ -83,6 +92,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
         ChangeNotifierProvider<SchedulesProvider>.value(
           value: _schedulesProvider,
         ),
+        ChangeNotifierProvider<HistoryProvider>.value(value: _historyProvider),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {

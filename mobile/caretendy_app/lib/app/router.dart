@@ -10,6 +10,9 @@ import '../features/auth/presentation/screens/sign_in_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/auth/presentation/screens/welcome_screen.dart';
 import '../features/dashboard/presentation/home_dashboard_screen.dart';
+import '../features/history/presentation/screens/add_edit_log_screen.dart';
+import '../features/history/presentation/screens/insights_history_screen.dart';
+import '../features/history/presentation/screens/maintenance_log_detail_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/schedules/presentation/screens/add_edit_schedule_screen.dart';
 import '../features/schedules/presentation/screens/complete_schedule_screen.dart';
@@ -17,7 +20,6 @@ import '../features/schedules/presentation/screens/schedule_detail_screen.dart';
 import '../features/schedules/presentation/screens/schedule_list_screen.dart';
 import 'app_routes.dart';
 import 'main_shell_screen.dart';
-import 'tab_placeholder_screens.dart';
 
 /// Builds Caretendy's declarative [GoRouter] synchronized with [AuthProvider].
 GoRouter createAppRouter(
@@ -113,6 +115,23 @@ GoRouter createAppRouter(
         builder: (context, state) =>
             CompleteScheduleScreen(scheduleId: state.pathParameters['id']!),
       ),
+      // Full-screen Maintenance Log CRUD & Detail routes
+      GoRoute(
+        path: AppRoutes.addLog,
+        builder: (context, state) => AddEditLogScreen(
+          initialAssetId: state.uri.queryParameters['assetId'],
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.logDetail,
+        builder: (context, state) =>
+            MaintenanceLogDetailScreen(logId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.editLog,
+        builder: (context, state) =>
+            AddEditLogScreen(logId: state.pathParameters['id']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return MainShellScreen(navigationShell: navigationShell);
@@ -146,7 +165,7 @@ GoRouter createAppRouter(
             routes: [
               GoRoute(
                 path: AppRoutes.insights,
-                builder: (context, state) => const InsightsTabShellScreen(),
+                builder: (context, state) => const InsightsHistoryScreen(),
               ),
             ],
           ),

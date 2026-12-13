@@ -1,0 +1,168 @@
+import 'package:flutter/foundation.dart';
+
+import '../../assets/domain/asset_item.dart';
+import '../../schedules/domain/maintenance_schedule.dart';
+import '../data/maintenance_log_repository.dart';
+import '../domain/maintenance_log.dart';
+
+/// Centralized state controller for Maintenance History & Spending Insights.
+class HistoryProvider extends ChangeNotifier {
+  HistoryProvider({required this.repository, DateTime? referenceDate})
+    : _referenceDateOverride = referenceDate;
+
+  final MaintenanceLogRepository repository;
+  final DateTime? _referenceDateOverride;
+
+  List<MaintenanceLog> _allLogs = const [];
+  String? _selectedAssetId;
+  bool _isLoading = false;
+  bool _isSaving = false;
+  bool _hasLoaded = false;
+  String? _errorMessage;
+
+  DateTime get now => _referenceDateOverride ?? DateTime.now();
+
+  List<MaintenanceLog> get allLogs => _allLogs;
+  String? get selectedAssetId => _selectedAssetId;
+  bool get isLoading => _isLoading;
+  bool get isSaving => _isSaving;
+  bool get hasLoaded => _hasLoaded;
+  String? get errorMessage => _errorMessage;
+
+  List<MaintenanceLog> get filteredLogs {
+    if (_selectedAssetId == null) return _allLogs;
+    return _allLogs
+        .where((log) => log.assetId == _selectedAssetId)
+        .toList(growable: false);
+  }
+
+  /// Distinct `(assetId, assetName)` pairs present in recorded logs for filter chips.
+  List<(String, String)> get filterableAssets {
+    final seen = <String, String>{};
+    for (final log in _allLogs) {
+      seen.putIfAbsent(log.assetId, () => log.assetName);
+    }
+    return seen.entries.map((e) => (e.key, e.value)).toList(growable: false);
+  }
+
+  int get totalSpending =>
+      filteredLogs.fold<int>(0, (sum, log) => sum + (log.cost ?? 0));
+
+  int get currentMonthSpending => filteredLogs
+      .where(
+        (log) =>
+            log.performedDate.year == now.year &&
+            log.performedDate.month == now.month,
+      )
+      .fold<int>(0, (sum, log) => sum + (log.cost ?? 0));
+
+  int get logCount => filteredLogs.length;
+
+  MaintenanceLog? findById(String id) {
+    for (final log in _allLogs) {
+      if (log.id == id) return log;
+    }
+    return null;
+  }
+
+  void setSelectedAssetId(String? assetId) {
+    if (_selectedAssetId == assetId) return;
+    _selectedAssetId = assetId;
+    notifyListeners();
+  }
+
+  Future<void> loadLogs({bool force = false}) async {
+    if (_isLoading || (_hasLoaded && !force)) return;
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _allLogs = await repository.listLogs();
+      _hasLoaded = true;
+    } catch (_) {
+      _errorMessage = 'Unable to load maintenance history. Please try again.';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<MaintenanceLog?> createLog(MaintenanceLogInput input) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final created = await repository.createLog(input);
+      _allLogs = await repository.listLogs();
+      return created;
+    } catch (_) {
+      _errorMessage = 'Unable to save maintenance log right now.';
+      return null;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<MaintenanceLog?> updateLog(
+    String id,
+    MaintenanceLogInput input,
+  ) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final updated = await repository.updateLog(id, input);
+      _allLogs = await repository.listLogs();
+      return updated;
+    } catch (_) {
+      _errorMessage = 'Unable to update maintenance log right now.';
+      return null;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> deleteLog(String id) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await repository.deleteLog(id);
+      _allLogs = await repository.listLogs();
+      return true;
+    } catch (_) {
+      _errorMessage = 'Unable to delete maintenance log right now.';
+      return false;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  /// Records a log produced by completing a maintenance schedule so Insights
+  /// updates immediately without requiring a manual refresh.
+  Future<void> recordFromScheduleCompletion(
+    CompletedMaintenanceLog completed, {
+    AssetIllustrationType illustration = AssetIllustrationType.none,
+  }) async {
+    await createLog(
+      MaintenanceLogInput(
+        assetId: completed.assetId,
+        assetName: completed.assetName,
+        scheduleId: completed.scheduleId,
+        title: completed.title,
+        performedDate: completed.performedDate,
+        cost: completed.cost,
+        providerName: completed.providerName,
+        notes: completed.notes,
+        illustration: illustration,
+      ),
+    );
+  }
+}

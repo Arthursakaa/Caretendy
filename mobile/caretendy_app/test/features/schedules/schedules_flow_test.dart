@@ -2,6 +2,7 @@ import 'package:caretendy_app/app/app.dart';
 import 'package:caretendy_app/features/assets/data/asset_repository.dart';
 import 'package:caretendy_app/features/auth/data/auth_repository.dart';
 import 'package:caretendy_app/features/auth/domain/auth_user.dart';
+import 'package:caretendy_app/features/history/data/maintenance_log_repository.dart';
 import 'package:caretendy_app/features/schedules/data/schedule_repository.dart';
 import 'package:caretendy_app/features/schedules/domain/maintenance_schedule.dart';
 import 'package:caretendy_app/features/schedules/presentation/schedules_provider.dart';
@@ -115,6 +116,9 @@ void main() {
                 simulatedDelay: Duration.zero,
               ),
               scheduleRepository: MockScheduleRepository(
+                simulatedDelay: Duration.zero,
+              ),
+              historyRepository: MockMaintenanceLogRepository(
                 simulatedDelay: Duration.zero,
               ),
             ),

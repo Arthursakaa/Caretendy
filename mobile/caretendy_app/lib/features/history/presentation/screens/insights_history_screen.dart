@@ -1,0 +1,407 @@
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../app/app_routes.dart';
+import '../../../../core/constants/app_assets.dart';
+import '../../../../core/theme/theme.dart';
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/widgets.dart';
+import '../../../assets/domain/asset_item.dart';
+import '../../domain/maintenance_log.dart';
+import '../history_provider.dart';
+
+/// Caretendy Insights & Maintenance History tab (`UX_FLOW.md` §7).
+class InsightsHistoryScreen extends StatefulWidget {
+  const InsightsHistoryScreen({super.key});
+
+  @override
+  State<InsightsHistoryScreen> createState() => _InsightsHistoryScreenState();
+}
+
+class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<HistoryProvider>().loadLogs();
+    });
+  }
+
+  String? _resolveThumb(
+    AssetIllustrationType illustration,
+    Brightness brightness,
+  ) {
+    return switch (illustration) {
+      AssetIllustrationType.laptop => AppAssets.assetLaptop(brightness),
+      AssetIllustrationType.bicycle => AppAssets.assetBicycle(brightness),
+      AssetIllustrationType.airConditioner => AppAssets.assetAirConditioner(
+        brightness,
+      ),
+      AssetIllustrationType.camera => AppAssets.assetCamera(brightness),
+      AssetIllustrationType.none => null,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final brightness = Theme.of(context).brightness;
+    final provider = context.watch<HistoryProvider>();
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: AppSpacing.lg,
+        title: Row(
+          children: [
+            SvgPicture.asset(
+              AppAssets.brandMarkSvg(brightness),
+              width: AppSpacing.xxxl,
+              height: AppSpacing.xxxl,
+              excludeFromSemantics: true,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Text(
+              'Caretendy',
+              style: AppTypography.title.copyWith(color: colors.textPrimary),
+            ),
+          ],
+        ),
+      ),
+      body: SafeArea(child: _buildBody(context, provider, brightness)),
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    HistoryProvider provider,
+    Brightness brightness,
+  ) {
+    final colors = context.colors;
+
+    if (provider.isLoading && !provider.hasLoaded) {
+      return const LoadingState(message: 'Loading maintenance history...');
+    }
+
+    if (provider.errorMessage != null && !provider.hasLoaded) {
+      return ErrorState(
+        title: 'Unable to load history',
+        message: provider.errorMessage!,
+        onRetry: () => provider.loadLogs(force: true),
+      );
+    }
+
+    final logs = provider.filteredLogs;
+    final filterableAssets = provider.filterableAssets;
+
+    return RefreshIndicator(
+      color: colors.warmAccent,
+      onRefresh: () => provider.loadLogs(force: true),
+      child: ListView(
+        padding: AppSpacing.screenAll,
+        children: [
+          // Header + Log care CTA
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  'Insights',
+                  style: AppTypography.displayMobile.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+              ),
+              PrimaryButton(
+                key: const ValueKey<String>('history-add-log-btn'),
+                label: 'Log care',
+                icon: Icons.add_rounded,
+                expand: false,
+                onPressed: () => context.push(AppRoutes.addLog),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+
+          // Spending Summary Card
+          _SpendingSummaryCard(
+            totalSpending: provider.totalSpending,
+            currentMonthSpending: provider.currentMonthSpending,
+            logCount: provider.logCount,
+            isFiltered: provider.selectedAssetId != null,
+          ),
+
+          // Asset Filter Chips
+          if (filterableAssets.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.lg),
+            SizedBox(
+              height: AppSpacing.minTouchTarget,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  AppFilterChip(
+                    key: const ValueKey<String>('history-filter-all'),
+                    label: 'All assets',
+                    selected: provider.selectedAssetId == null,
+                    onTap: () => provider.setSelectedAssetId(null),
+                  ),
+                  for (final (assetId, assetName) in filterableAssets) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    AppFilterChip(
+                      key: ValueKey<String>('history-filter-$assetId'),
+                      label: assetName,
+                      selected: provider.selectedAssetId == assetId,
+                      onTap: () => provider.setSelectedAssetId(assetId),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+
+          // Care History List
+          SectionHeader(
+            title: 'Care History',
+            trailingLabel:
+                '${logs.length} ${logs.length == 1 ? 'log' : 'logs'}',
+          ),
+          const SizedBox(height: AppSpacing.md),
+
+          if (logs.isEmpty)
+            EmptyState(
+              title: 'No care history yet',
+              message: 'Record a completed service or complete a schedule to track your maintenance logbook.',
+              icon: Icons.receipt_long_outlined,
+              actionLabel: 'Log care',
+              onAction: () => context.push(AppRoutes.addLog),
+            )
+          else
+            for (var i = 0; i < logs.length; i++) ...[
+              _MaintenanceLogCard(
+                log: logs[i],
+                thumbnailPath: _resolveThumb(logs[i].illustration, brightness),
+                onTap: () => context.push(AppRoutes.logDetailPath(logs[i].id)),
+              ),
+              if (i < logs.length - 1) const SizedBox(height: AppSpacing.md),
+            ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SpendingSummaryCard extends StatelessWidget {
+  const _SpendingSummaryCard({
+    required this.totalSpending,
+    required this.currentMonthSpending,
+    required this.logCount,
+    required this.isFiltered,
+  });
+
+  final int totalSpending;
+  final int currentMonthSpending;
+  final int logCount;
+  final bool isFiltered;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: BoxDecoration(
+        color: colors.surfaceWarm,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: colors.warmAccent.withValues(alpha: 0.22)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            isFiltered ? 'FILTERED CARE SPENDING' : 'TOTAL CARE SPENDING',
+            style: AppTypography.caption.copyWith(
+              color: colors.warmAccent,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.8,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            AppFormatters.idr(totalSpending),
+            style: AppTypography.tabular(
+              AppTypography.displayMobile.copyWith(color: colors.textPrimary),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Divider(height: 1, color: colors.border),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'This month',
+                      style: AppTypography.caption.copyWith(
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      AppFormatters.idr(currentMonthSpending),
+                      style: AppTypography.tabular(
+                        AppTypography.cardTitle.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Completed logs',
+                      style: AppTypography.caption.copyWith(
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$logCount',
+                      style: AppTypography.tabular(
+                        AppTypography.cardTitle.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MaintenanceLogCard extends StatelessWidget {
+  const _MaintenanceLogCard({
+    required this.log,
+    required this.thumbnailPath,
+    required this.onTap,
+  });
+
+  final MaintenanceLog log;
+  final String? thumbnailPath;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return AppPressable(
+      key: ValueKey<String>('history-log-${log.id}'),
+      onPressed: onTap,
+      borderRadius: AppRadius.card,
+      child: Container(
+        padding: AppSpacing.cardPadding,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: AppRadius.card,
+          border: Border.all(color: colors.border),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              padding: const EdgeInsets.all(AppSpacing.xs),
+              decoration: BoxDecoration(
+                color: colors.surfaceElevated,
+                borderRadius: AppRadius.cardCompact,
+              ),
+              alignment: Alignment.center,
+              child: thumbnailPath != null
+                  ? Image.asset(
+                      thumbnailPath!,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    )
+                  : Icon(
+                      Icons.build_outlined,
+                      size: 20,
+                      color: colors.warmAccent,
+                    ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    log.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.cardTitle.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    log.assetName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    AppFormatters.shortDate(log.performedDate),
+                    style: AppTypography.caption.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  log.cost != null && log.cost! > 0
+                      ? AppFormatters.idr(log.cost!)
+                      : 'No cost',
+                  style: AppTypography.tabular(
+                    AppTypography.labelLarge.copyWith(
+                      color: log.cost != null && log.cost! > 0
+                          ? colors.textPrimary
+                          : colors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 18,
+                  color: colors.textDisabled,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -296,15 +296,8 @@ class AssetDetailScreen extends StatelessWidget {
                   PrimaryButton(
                     label: 'Record maintenance',
                     icon: Icons.check_circle_outline_rounded,
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Maintenance logging will be wired in Milestone 7–8.',
-                          ),
-                        ),
-                      );
-                    },
+                    onPressed: () =>
+                        context.push(AppRoutes.addLogForAssetPath(asset.id)),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   SecondaryButton(

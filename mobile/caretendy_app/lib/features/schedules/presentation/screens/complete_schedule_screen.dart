@@ -6,6 +6,7 @@ import '../../../../app/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../history/presentation/history_provider.dart';
 import '../../domain/maintenance_schedule.dart';
 import '../schedules_provider.dart';
 
@@ -77,6 +78,11 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
 
     if (!mounted) return;
     if (result != null) {
+      await context.read<HistoryProvider>().recordFromScheduleCompletion(
+        result.createdLog,
+        illustration: schedule.illustration,
+      );
+      if (!mounted) return;
       final msg = schedule.isRecurring
           ? 'Maintenance logged. Next due date updated to ${AppFormatters.shortDate(result.updatedSchedule.dueDate)}.'
           : 'Maintenance logged and one-time schedule marked inactive.';
