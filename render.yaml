@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: caretendy-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: HttpsRedirection__Enabled
+        value: "false"
+      - key: Jwt__Issuer
+        value: Caretendy.Api
+      - key: Jwt__Audience
+        value: Caretendy.Mobile
+      - key: Jwt__SigningKey
+        generateValue: true
+      - key: ConnectionStrings__DefaultConnection
+        sync: false

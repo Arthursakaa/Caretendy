@@ -32,3 +32,16 @@
 cd backend
 dotnet test Caretendy.sln
 ```
+
+## Deploy to Render (Cloud 24/7 with Supabase PostgreSQL)
+The repository includes `render.yaml` at the root and `backend/Dockerfile` for one-click Blueprint or manual Docker Web Service deployment on Render:
+1. Push your repository to GitHub.
+2. On Render Dashboard, click **New → Blueprint** (or **New → Web Service** with **Root Directory:** `backend` and **Language:** `Docker`).
+3. Set `ConnectionStrings__DefaultConnection` to your Supabase **Session Pooler** connection string (`SSL Mode=Require;Trust Server Certificate=true`).
+4. Ensure `Jwt__SigningKey` is set (generated automatically if using `render.yaml`).
+5. Once live at `https://<your-service>.onrender.com`, verify `/api/v1/health/ready` returns `{"status":"ready"}`, then build the Android APK with:
+   ```powershell
+   cd mobile/caretendy_app
+   flutter build apk --release --dart-define=API_BASE_URL=https://<your-service>.onrender.com
+   ```
+
