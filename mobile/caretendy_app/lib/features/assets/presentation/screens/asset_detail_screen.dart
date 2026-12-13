@@ -310,7 +310,9 @@ class AssetDetailScreen extends StatelessWidget {
                   SecondaryButton(
                     label: 'Add schedule',
                     icon: Icons.add_rounded,
-                    onPressed: () => context.go(AppRoutes.schedule),
+                    onPressed: () => context.push(
+                      AppRoutes.addScheduleForAssetPath(asset.id),
+                    ),
                   ),
                 ],
               ),

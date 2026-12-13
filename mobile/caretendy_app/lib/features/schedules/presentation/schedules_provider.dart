@@ -1,0 +1,181 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../core/widgets/status_badge.dart';
+import '../data/schedule_repository.dart';
+import '../domain/maintenance_schedule.dart';
+
+/// Centralized state controller for Maintenance Schedules & completion logs.
+class SchedulesProvider extends ChangeNotifier {
+  SchedulesProvider({required this.repository, DateTime? referenceDate})
+    : _referenceDateOverride = referenceDate;
+
+  final ScheduleRepository repository;
+  final DateTime? _referenceDateOverride;
+
+  List<MaintenanceSchedule> _allSchedules = const [];
+  List<CompletedMaintenanceLog> _completedLogs = const [];
+  ScheduleFilter _filter = ScheduleFilter.all;
+  bool _isLoading = false;
+  bool _isSaving = false;
+  bool _hasLoaded = false;
+  String? _errorMessage;
+
+  DateTime get now => _referenceDateOverride ?? DateTime.now();
+
+  List<MaintenanceSchedule> get allSchedules => _allSchedules;
+  List<CompletedMaintenanceLog> get completedLogs => _completedLogs;
+  ScheduleFilter get filter => _filter;
+  bool get isLoading => _isLoading;
+  bool get isSaving => _isSaving;
+  bool get hasLoaded => _hasLoaded;
+  String? get errorMessage => _errorMessage;
+
+  List<MaintenanceSchedule> get overdueSchedules => _sortedByDue(
+    _allSchedules.where((s) => s.statusAt(now) == CareStatus.overdue),
+  );
+
+  List<MaintenanceSchedule> get todaySchedules => _sortedByDue(
+    _allSchedules.where((s) => s.statusAt(now) == CareStatus.dueToday),
+  );
+
+  List<MaintenanceSchedule> get upcomingSchedules => _sortedByDue(
+    _allSchedules.where((s) {
+      final status = s.statusAt(now);
+      return status == CareStatus.dueSoon || status == CareStatus.upcoming;
+    }),
+  );
+
+  List<MaintenanceSchedule> get inactiveSchedules =>
+      _sortedByDue(_allSchedules.where((s) => !s.isActive));
+
+  bool get hasAnyForCurrentFilter {
+    return switch (_filter) {
+      ScheduleFilter.all =>
+        overdueSchedules.isNotEmpty ||
+            todaySchedules.isNotEmpty ||
+            upcomingSchedules.isNotEmpty,
+      ScheduleFilter.overdue => overdueSchedules.isNotEmpty,
+      ScheduleFilter.today => todaySchedules.isNotEmpty,
+      ScheduleFilter.upcoming => upcomingSchedules.isNotEmpty,
+      ScheduleFilter.inactive => inactiveSchedules.isNotEmpty,
+    };
+  }
+
+  MaintenanceSchedule? findById(String id) {
+    for (final s in _allSchedules) {
+      if (s.id == id) return s;
+    }
+    return null;
+  }
+
+  static List<MaintenanceSchedule> _sortedByDue(
+    Iterable<MaintenanceSchedule> items,
+  ) {
+    final list = items.toList();
+    list.sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return list;
+  }
+
+  void setFilter(ScheduleFilter nextFilter) {
+    if (_filter == nextFilter) return;
+    _filter = nextFilter;
+    notifyListeners();
+  }
+
+  Future<void> loadSchedules({bool force = false}) async {
+    if (_isLoading || (_hasLoaded && !force)) return;
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _allSchedules = await repository.listSchedules();
+      _completedLogs = await repository.listLogs();
+      _hasLoaded = true;
+    } catch (_) {
+      _errorMessage = 'Unable to load maintenance schedules. Please try again.';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<MaintenanceSchedule?> createSchedule(ScheduleUpsertInput input) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final created = await repository.createSchedule(input);
+      _allSchedules = await repository.listSchedules();
+      return created;
+    } catch (_) {
+      _errorMessage = 'Unable to create schedule right now.';
+      return null;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<MaintenanceSchedule?> updateSchedule(
+    String id,
+    ScheduleUpsertInput input,
+  ) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final updated = await repository.updateSchedule(id, input);
+      _allSchedules = await repository.listSchedules();
+      return updated;
+    } catch (_) {
+      _errorMessage = 'Unable to update schedule right now.';
+      return null;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> deactivateSchedule(String id) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await repository.deactivateSchedule(id);
+      _allSchedules = await repository.listSchedules();
+      return true;
+    } catch (_) {
+      _errorMessage = 'Unable to deactivate schedule right now.';
+      return false;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<ScheduleCompletionResult?> completeSchedule(
+    String id,
+    ScheduleCompletionInput input,
+  ) async {
+    _isSaving = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final result = await repository.completeSchedule(id, input);
+      _allSchedules = await repository.listSchedules();
+      _completedLogs = await repository.listLogs();
+      return result;
+    } catch (_) {
+      _errorMessage = 'Unable to complete schedule right now.';
+      return null;
+    } finally {
+      _isSaving = false;
+      notifyListeners();
+    }
+  }
+}

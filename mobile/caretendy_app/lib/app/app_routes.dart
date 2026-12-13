@@ -21,6 +21,18 @@ abstract final class AppRoutes {
   static String assetDetailPath(String id) => '/assets/$id';
   static String editAssetPath(String id) => '/assets/$id/edit';
 
+  // Schedule detail, CRUD & completion routes (outside bottom nav shell)
+  static const String addSchedule = '/schedules/new';
+  static const String scheduleDetail = '/schedules/:id';
+  static const String editSchedule = '/schedules/:id/edit';
+  static const String completeSchedule = '/schedules/:id/complete';
+
+  static String addScheduleForAssetPath(String assetId) =>
+      '/schedules/new?assetId=$assetId';
+  static String scheduleDetailPath(String id) => '/schedules/$id';
+  static String editSchedulePath(String id) => '/schedules/$id/edit';
+  static String completeSchedulePath(String id) => '/schedules/$id/complete';
+
   // Utility / QA
   static const String designSystem = '/design-system';
 }

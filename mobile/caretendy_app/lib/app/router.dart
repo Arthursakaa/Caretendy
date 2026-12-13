@@ -11,6 +11,10 @@ import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/auth/presentation/screens/welcome_screen.dart';
 import '../features/dashboard/presentation/home_dashboard_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/schedules/presentation/screens/add_edit_schedule_screen.dart';
+import '../features/schedules/presentation/screens/complete_schedule_screen.dart';
+import '../features/schedules/presentation/screens/schedule_detail_screen.dart';
+import '../features/schedules/presentation/screens/schedule_list_screen.dart';
 import 'app_routes.dart';
 import 'main_shell_screen.dart';
 import 'tab_placeholder_screens.dart';
@@ -72,7 +76,7 @@ GoRouter createAppRouter(
         path: AppRoutes.designSystem,
         builder: (context, state) => const DesignSystemPreviewScreen(),
       ),
-      // Full-screen Asset CRUD & Detail routes (no bottom bar)
+      // Full-screen Asset CRUD & Detail routes
       GoRoute(
         path: AppRoutes.addAsset,
         builder: (context, state) => const AddEditAssetScreen(),
@@ -86,6 +90,28 @@ GoRouter createAppRouter(
         path: AppRoutes.editAsset,
         builder: (context, state) =>
             AddEditAssetScreen(assetId: state.pathParameters['id']!),
+      ),
+      // Full-screen Schedule CRUD, Detail & Completion routes
+      GoRoute(
+        path: AppRoutes.addSchedule,
+        builder: (context, state) => AddEditScheduleScreen(
+          initialAssetId: state.uri.queryParameters['assetId'],
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.scheduleDetail,
+        builder: (context, state) =>
+            ScheduleDetailScreen(scheduleId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.editSchedule,
+        builder: (context, state) =>
+            AddEditScheduleScreen(scheduleId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.completeSchedule,
+        builder: (context, state) =>
+            CompleteScheduleScreen(scheduleId: state.pathParameters['id']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -112,7 +138,7 @@ GoRouter createAppRouter(
             routes: [
               GoRoute(
                 path: AppRoutes.schedule,
-                builder: (context, state) => const ScheduleTabShellScreen(),
+                builder: (context, state) => const ScheduleListScreen(),
               ),
             ],
           ),

@@ -1,6 +1,7 @@
 import 'package:caretendy_app/app/app.dart';
 import 'package:caretendy_app/features/assets/data/asset_repository.dart';
 import 'package:caretendy_app/features/auth/data/auth_repository.dart';
+import 'package:caretendy_app/features/schedules/data/schedule_repository.dart';
 import 'package:caretendy_app/features/auth/presentation/auth_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,6 +71,9 @@ void main() {
               assetRepository: MockAssetRepository(
                 simulatedDelay: Duration.zero,
               ),
+              scheduleRepository: MockScheduleRepository(
+                simulatedDelay: Duration.zero,
+              ),
             ),
           );
           await tester.pumpAndSettle();
@@ -130,7 +134,7 @@ void main() {
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-schedule')));
           await tester.pumpAndSettle();
-          expect(find.text('No maintenance schedules yet'), findsOneWidget);
+          expect(find.text('Clean camera sensor'), findsOneWidget);
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-insights')));
           await tester.pumpAndSettle();
