@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme/theme.dart';
+import '../features/assets/data/asset_repository.dart';
+import '../features/assets/presentation/assets_provider.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/presentation/auth_provider.dart';
 import 'app_routes.dart';
@@ -14,12 +16,14 @@ class CaretendyApp extends StatefulWidget {
     super.key,
     this.initialThemeMode = ThemeMode.system,
     this.authRepository,
+    this.assetRepository,
     this.initialLocation = AppRoutes.splash,
     this.home,
   });
 
   final ThemeMode initialThemeMode;
   final AuthRepository? authRepository;
+  final AssetRepository? assetRepository;
   final String initialLocation;
 
   /// Optional override used by isolated widget tests (e.g. Design System preview).
@@ -32,6 +36,7 @@ class CaretendyApp extends StatefulWidget {
 class _CaretendyAppState extends State<CaretendyApp> {
   late final ThemeProvider _themeProvider;
   late final AuthProvider _authProvider;
+  late final AssetsProvider _assetsProvider;
   late final GoRouter _router;
 
   @override
@@ -40,6 +45,9 @@ class _CaretendyAppState extends State<CaretendyApp> {
     _themeProvider = ThemeProvider(initialMode: widget.initialThemeMode);
     _authProvider = AuthProvider(
       repository: widget.authRepository ?? MockAuthRepository(),
+    );
+    _assetsProvider = AssetsProvider(
+      repository: widget.assetRepository ?? MockAssetRepository(),
     );
     _router = createAppRouter(
       _authProvider,
@@ -50,6 +58,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
   @override
   void dispose() {
     _router.dispose();
+    _assetsProvider.dispose();
     _authProvider.dispose();
     _themeProvider.dispose();
     super.dispose();
@@ -61,6 +70,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
       providers: [
         ChangeNotifierProvider<ThemeProvider>.value(value: _themeProvider),
         ChangeNotifierProvider<AuthProvider>.value(value: _authProvider),
+        ChangeNotifierProvider<AssetsProvider>.value(value: _assetsProvider),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {

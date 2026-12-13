@@ -13,6 +13,14 @@ abstract final class AppRoutes {
   static const String insights = '/insights';
   static const String profile = '/profile';
 
+  // Asset detail & CRUD routes (outside bottom nav shell)
+  static const String addAsset = '/assets/new';
+  static const String assetDetail = '/assets/:id';
+  static const String editAsset = '/assets/:id/edit';
+
+  static String assetDetailPath(String id) => '/assets/$id';
+  static String editAssetPath(String id) => '/assets/$id/edit';
+
   // Utility / QA
   static const String designSystem = '/design-system';
 }

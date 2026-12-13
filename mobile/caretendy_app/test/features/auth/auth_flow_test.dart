@@ -1,4 +1,5 @@
 import 'package:caretendy_app/app/app.dart';
+import 'package:caretendy_app/features/assets/data/asset_repository.dart';
 import 'package:caretendy_app/features/auth/data/auth_repository.dart';
 import 'package:caretendy_app/features/auth/presentation/auth_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,6 +67,9 @@ void main() {
             CaretendyApp(
               initialThemeMode: ThemeMode.light,
               authRepository: MockAuthRepository(simulatedDelay: Duration.zero),
+              assetRepository: MockAssetRepository(
+                simulatedDelay: Duration.zero,
+              ),
             ),
           );
           await tester.pumpAndSettle();
@@ -115,13 +119,14 @@ void main() {
           await tester.tap(registerSubmitBtn);
           await tester.pumpAndSettle();
 
-          // Authenticated -> Home tab
-          expect(find.text('Good day, Arthur'), findsOneWidget);
+          // Authenticated -> Home Dashboard tab
+          expect(find.text('Active Assets'), findsOneWidget);
+          expect(find.text('Next action'), findsOneWidget);
 
           // Navigate across 5 tabs
           await tester.tap(find.byKey(const ValueKey<String>('nav-assets')));
           await tester.pumpAndSettle();
-          expect(find.text('No assets added yet'), findsOneWidget);
+          expect(find.text('4 personal items'), findsOneWidget);
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-schedule')));
           await tester.pumpAndSettle();
@@ -191,7 +196,7 @@ void main() {
             find.byKey(const ValueKey<String>('sign-in-submit-btn')),
           );
           await tester.pumpAndSettle();
-          expect(find.text('Good day, Arthur'), findsOneWidget);
+          expect(find.text('Active Assets'), findsOneWidget);
         } finally {
           semantics.dispose();
         }

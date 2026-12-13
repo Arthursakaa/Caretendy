@@ -37,7 +37,7 @@ class EmptyState extends StatelessWidget {
             : null);
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.xl,
           vertical: AppSpacing.xxl,
@@ -127,7 +127,7 @@ class ErrorState extends StatelessWidget {
     final colors = context.colors;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.xl,
           vertical: AppSpacing.xxl,

@@ -1,11 +1,15 @@
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/design_system_preview.dart';
+import '../features/assets/presentation/screens/add_edit_asset_screen.dart';
+import '../features/assets/presentation/screens/asset_detail_screen.dart';
+import '../features/assets/presentation/screens/assets_list_screen.dart';
 import '../features/auth/presentation/auth_provider.dart';
 import '../features/auth/presentation/screens/register_screen.dart';
 import '../features/auth/presentation/screens/sign_in_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/auth/presentation/screens/welcome_screen.dart';
+import '../features/dashboard/presentation/home_dashboard_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import 'app_routes.dart';
 import 'main_shell_screen.dart';
@@ -68,6 +72,21 @@ GoRouter createAppRouter(
         path: AppRoutes.designSystem,
         builder: (context, state) => const DesignSystemPreviewScreen(),
       ),
+      // Full-screen Asset CRUD & Detail routes (no bottom bar)
+      GoRoute(
+        path: AppRoutes.addAsset,
+        builder: (context, state) => const AddEditAssetScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.assetDetail,
+        builder: (context, state) =>
+            AssetDetailScreen(assetId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.editAsset,
+        builder: (context, state) =>
+            AddEditAssetScreen(assetId: state.pathParameters['id']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return MainShellScreen(navigationShell: navigationShell);
@@ -77,7 +96,7 @@ GoRouter createAppRouter(
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => const HomeTabShellScreen(),
+                builder: (context, state) => const HomeDashboardScreen(),
               ),
             ],
           ),
@@ -85,7 +104,7 @@ GoRouter createAppRouter(
             routes: [
               GoRoute(
                 path: AppRoutes.assets,
-                builder: (context, state) => const AssetsTabShellScreen(),
+                builder: (context, state) => const AssetsListScreen(),
               ),
             ],
           ),
