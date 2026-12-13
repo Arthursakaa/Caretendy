@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caretendy - Asset Detail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bac8d3",
+            "tertiary-container": "#3b3723",
+            "tertiary": "#25220f",
+            "surface-tint": "#575d78",
+            "on-tertiary-container": "#a7a085",
+            "on-primary": "#ffffff",
+            "outline": "#76767e",
+            "on-surface": "#1b1d10",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#c0c5e4",
+            "primary-fixed": "#dce1ff",
+            "on-secondary-container": "#59666f",
+            "surface-container-low": "#f5f5e0",
+            "on-secondary": "#ffffff",
+            "surface-container": "#efefda",
+            "inverse-primary": "#c0c5e4",
+            "secondary": "#536069",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e9e9d5",
+            "on-background": "#1b1d10",
+            "surface": "#fbfbe5",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#3b4951",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#141a32",
+            "secondary-container": "#d6e4ef",
+            "on-surface-variant": "#46464d",
+            "error": "#ba1a1a",
+            "primary": "#1a2138",
+            "surface-dim": "#dbdbc7",
+            "surface-bright": "#fbfbe5",
+            "on-tertiary-fixed": "#1f1c0a",
+            "secondary-fixed": "#d6e4ef",
+            "tertiary-fixed": "#ebe2c5",
+            "primary-container": "#30364f",
+            "inverse-surface": "#303224",
+            "on-primary-fixed-variant": "#40465f",
+            "inverse-on-surface": "#f2f2dd",
+            "on-secondary-fixed": "#101d25",
+            "background": "#fbfbe5",
+            "tertiary-fixed-dim": "#cec7aa",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e4e4cf",
+            "on-tertiary-fixed-variant": "#4b4731",
+            "surface-variant": "#e4e4cf",
+            "on-primary-container": "#999fbd",
+            "outline-variant": "#c7c6ce"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex justify-center antialiased selection:bg-secondary-container selection:text-primary">
+<!-- Mobile Viewport Container (393px) -->
+<div class="w-full max-w-[393px] min-h-screen bg-background flex flex-col relative pb-8">
+<!-- Top Header -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-primary hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Asset Detail</h1>
+</div>
+<div class="relative">
+<button aria-label="More options" class="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-primary hover:bg-surface-container active:scale-95 transition-all duration-200" id="menuBtn" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<!-- Overflow Menu -->
+<div class="hidden absolute right-0 mt-1 w-44 bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant/40 py-1.5 z-50" id="overflowMenu">
+<button class="w-full px-4 py-2.5 text-left font-body-md text-body-md text-on-surface hover:bg-surface-container flex items-center gap-2.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span>
+            Edit asset
+          </button>
+<button class="w-full px-4 py-2.5 text-left font-body-md text-body-md text-error hover:bg-error-container/40 flex items-center gap-2.5" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete asset
+          </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 space-y-4 flex-1">
+<!-- Prominent Asset Identity Hero -->
+<section class="bg-tertiary-fixed rounded-xl p-5 flex flex-col items-center text-center relative overflow-hidden">
+<div class="w-40 h-40 mb-3 flex items-center justify-center">
+<img alt="ASUS Vivobook Laptop illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCsuGSLrp8Q4sm95wqmI4Wi2HmACGUWiSRUme-JO8n_GxcxeOCuied3r00u-SPhalJygRa6Rr6u4_dw7TRqa79rRsGgzpW5AOMkXtIxI1z_yNhRNVv0mVjy-zkBum4UoGKkk0B4uCSjWwXoOpV7P8nSIi2C495-7c1Ph9FS1XjK84ypqP02Pv_KI5oOTZhN_KUdfGqaErDbyFwqG7TVIXbcA2UP0mQq_HzSi11z"/>
+</div>
+<span class="font-label-md text-label-md text-on-tertiary-fixed-variant mb-1">Electronics</span>
+<h2 class="font-headline-lg text-headline-lg text-primary-container mb-3">ASUS Vivobook Laptop</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-primary-container font-label-sm text-label-sm border border-secondary-fixed-dim/60">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Due soon
+        </span>
+</section>
+<!-- Asset Details Open Key-Value Section -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-secondary-fixed-dim/45">
+<h3 class="font-title-lg text-title-lg text-primary mb-3">Asset Details</h3>
+<dl class="divide-y divide-secondary-fixed-dim/30">
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-on-surface-variant">Brand</dt>
+<dd class="font-title-md text-title-md text-on-surface text-right">ASUS</dd>
+</div>
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-on-surface-variant">Model</dt>
+<dd class="font-title-md text-title-md text-on-surface text-right">Vivobook 14 OLED</dd>
+</div>
+<div class="py-2.5 flex justify-between items-center gap-4">
+<dt class="font-body-md text-body-md text-on-surface-variant">Purchase date</dt>
+<dd class="font-title-md text-title-md text-on-surface text-right">March 15, 2025</dd>
+</div>
+<div class="pt-2.5 flex flex-col gap-1">
+<dt class="font-body-md text-body-md text-on-surface-variant">Notes</dt>
+<dd class="font-body-md text-body-md text-on-surface">Primary work laptop, keep vents dust-free.</dd>
+</div>
+</dl>
+</section>
+<!-- Next Maintenance Focal Card -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-secondary-fixed-dim/45">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-lg text-title-lg text-primary">Next Maintenance</h3>
+<span class="px-2.5 py-0.5 rounded-lg bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm">Upcoming</span>
+</div>
+<div class="flex items-center gap-3.5 mb-4 bg-surface-container-low rounded-xl p-3">
+<div class="w-16 h-16 shrink-0 rounded-lg bg-surface-container-lowest p-1.5 flex items-center justify-center border border-secondary-fixed-dim/30">
+<img alt="Maintenance tools illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAa-WnlIeCWoUAc9HUoUNh8RQYVHzQmsoDe89n9xqT5r01A0fYDVonGUBrVglAJDpVjo0pORp3OlsnEqO48ewv1BkSbDnF6vvkvJ9U9sjeBZ-4WXJszIaTPlH60PjfBTFp1PFLULC3tUhMGNAXhLnGNrWSLH1DbSJVs6cTRKjPNykt-VNTfxAZMIkHC40GgYADc8fQqoCpGz-uq7FIvtWwqltk-qkFczXrME7C1xw"/>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md text-primary-container mb-0.5">Clean fan and ventilation</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mb-0.5">
+<span class="material-symbols-outlined text-[14px]">event</span>
+              Due December 18, 2026
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">autorenew</span>
+              Recurring (Every 6 months)
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-2.5">
+<button class="w-full min-h-[48px] bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary active:scale-[0.98] transition-all duration-200" id="recordBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+            Record maintenance
+          </button>
+<button class="w-full min-h-[48px] bg-surface-container-lowest text-primary-container border border-secondary-fixed-dim rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            Add schedule
+          </button>
+</div>
+</section>
+<!-- Recent Maintenance History Section -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-secondary-fixed-dim/45">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-title-lg text-title-lg text-primary">Recent Maintenance History</h3>
+<button class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" type="button">View all</button>
+</div>
+<div class="divide-y divide-secondary-fixed-dim/30">
+<div class="pb-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[18px]">build</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Routine cleaning</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">June 18, 2026</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-primary-container">Rp150,000</span>
+</div>
+<div class="pt-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant">Total maintenance cost:</span>
+<span class="font-headline-sm text-headline-sm text-primary">Rp150,000</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Feedback -->
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary px-4 py-2.5 rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 z-50" id="toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Maintenance recorded</span>
+</div>
+</div>
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const overflowMenu = document.getElementById('overflowMenu');
+    const recordBtn = document.getElementById('recordBtn');
+    const toast = document.getElementById('toast');
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      overflowMenu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      overflowMenu.classList.add('hidden');
+    });
+
+    recordBtn.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    });
+  </script>
+</body></html>

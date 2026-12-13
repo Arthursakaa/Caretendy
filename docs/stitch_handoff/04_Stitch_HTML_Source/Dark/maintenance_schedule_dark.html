@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caretendy - Maintenance Schedule</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#191B23",
+            "surface": "#242731",
+            "surface-container": "#242731",
+            "surface-container-low": "#242731",
+            "surface-container-lowest": "#191B23",
+            "surface-container-high": "#2D303B",
+            "surface-container-highest": "#3C3A34",
+            "surface-variant": "#2D303B",
+            "on-background": "#F0F0DB",
+            "on-surface": "#F0F0DB",
+            "on-surface-variant": "#ACBAC4",
+            "primary": "#F0F0DB",
+            "primary-container": "#E1D9BC",
+            "on-primary": "#191B23",
+            "on-primary-container": "#191B23",
+            "secondary": "#ACBAC4",
+            "secondary-container": "#2D303B",
+            "on-secondary": "#191B23",
+            "on-secondary-container": "#F0F0DB",
+            "secondary-fixed-dim": "#ACBAC4",
+            "on-secondary-fixed-variant": "#E1D9BC",
+            "tertiary": "#E1D9BC",
+            "tertiary-container": "#E1D9BC",
+            "tertiary-fixed": "#2D303B",
+            "tertiary-fixed-dim": "#50535E",
+            "on-tertiary-fixed": "#F0F0DB",
+            "on-tertiary-fixed-variant": "#ACBAC4",
+            "outline": "#50535E",
+            "outline-variant": "#50535E",
+            "error": "#E57373",
+            "error-container": "#3D262A",
+            "on-error": "#191B23",
+            "on-error-container": "#E57373"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#191B23] text-[#F0F0DB] min-h-screen flex justify-center">
+<div class="w-full max-w-[393px] min-h-screen bg-[#191B23] relative flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#242731]/95 backdrop-blur-sm flex justify-between items-center w-full px-4 py-3 sticky top-0 z-40 border-b border-[#50535E]/40">
+<div class="flex items-center gap-2.5">
+<img alt="Caretendy" class="w-8 h-8 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA-fPM0tiOh24K0jeD72urDjFz60jnPaXNLaHv79_DyyuPKJbTxu_3q_85ZEr_QoMsqEPWOV9JMGXSDVvoWviEB3RVWYfAhTfIHboMmV03szWdMJQYwIQq3yiH9OfwL6Dj5iP3xBGz1uRpdVcQwMbihc0WHokDvQ4D7_AE2PLkGk0Rqtxfso67folrAFzrAy3aiUblEhdVha914ShOPowLgn7riRx6pdnBjGla8"/>
+<span class="font-headline-md text-headline-md text-[#F0F0DB] font-bold tracking-tight">Caretendy</span>
+</div>
+<button aria-label="Notifications" class="p-2 rounded-full text-[#ACBAC4] hover:bg-[#2D303B] hover:text-[#F0F0DB] active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#E57373]"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-3 flex flex-col gap-5">
+<!-- Page Header & Actions -->
+<div class="flex items-center justify-between gap-2">
+<h1 class="font-headline-lg text-headline-lg text-[#F0F0DB]">Schedule</h1>
+<div class="flex items-center gap-2">
+<button aria-label="Toggle calendar view" class="w-10 h-10 rounded-lg bg-[#2D303B] border border-[#50535E] flex items-center justify-center text-[#F0F0DB] hover:bg-[#3C3A34] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="h-10 px-3.5 rounded-lg bg-[#E1D9BC] text-[#191B23] font-label-lg text-label-lg font-semibold flex items-center gap-1.5 shadow-sm hover:bg-[#F0F0DB] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Add schedule</span>
+</button>
+</div>
+</div>
+<!-- Interactive Filter Pills -->
+<div aria-label="Schedule filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" role="tablist">
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-[#E1D9BC] text-[#191B23] font-semibold transition-all duration-200 whitespace-nowrap active:scale-95" data-filter="all" type="button">
+          All
+        </button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-[#2D303B] text-[#ACBAC4] border border-[#50535E] hover:bg-[#3C3A34] hover:text-[#F0F0DB] transition-all duration-200 whitespace-nowrap active:scale-95" data-filter="overdue" type="button">
+          Overdue
+        </button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-[#2D303B] text-[#ACBAC4] border border-[#50535E] hover:bg-[#3C3A34] hover:text-[#F0F0DB] transition-all duration-200 whitespace-nowrap active:scale-95" data-filter="today" type="button">
+          Today
+        </button>
+<button class="filter-pill px-4 py-1.5 rounded-full font-label-lg text-label-lg bg-[#2D303B] text-[#ACBAC4] border border-[#50535E] hover:bg-[#3C3A34] hover:text-[#F0F0DB] transition-all duration-200 whitespace-nowrap active:scale-95" data-filter="upcoming" type="button">
+          Upcoming
+        </button>
+</div>
+<!-- Grouped Agenda Timeline -->
+<div class="flex flex-col gap-6">
+<!-- 1) Overdue Section -->
+<section class="schedule-group flex flex-col gap-2.5" data-group="overdue">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#E57373]"></span>
+<h2 class="font-title-md text-title-md text-[#E57373]">Overdue</h2>
+</div>
+<span class="font-label-sm text-label-sm text-[#ACBAC4]">1 item</span>
+</div>
+<!-- Overdue Card -->
+<div class="task-card bg-[#2D303B] rounded-xl p-4 border border-[#E57373]/40 shadow-sm flex items-start gap-3 transition-all duration-200">
+<button aria-checked="false" aria-label="Mark Clean camera sensor as complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-md border-2 border-[#E57373]/70 flex items-center justify-center shrink-0 transition-colors duration-200 hover:bg-[#3D262A]" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#191B23] hidden" data-icon="check">check</span>
+</button>
+<div class="w-12 h-12 rounded-lg bg-[#3D262A] p-1.5 shrink-0 flex items-center justify-center border border-[#E57373]/30">
+<img alt="Sony Alpha A6400" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBCP1xS1xVLp2Tovm7-IQkNtU4twbW4xMVNNXpnFy085DFVfZ-Y5mfniefihffAGBypC-cxGGZ5YnIxD4BDbRn32j5IYXMcWPHxeXGpvG2OujHOXBPwAgdRWtXpMliEZ8gFX8NWQnPPPWdTGroWUKEn8gHT-0m7PGP9CXrzROh6UJwq0pyuMsCRBMOBSJvnBAO2mrA73LnGXrcRu69N150wZrs68xU_Qu-FGjzzBw"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title font-title-md text-title-md text-[#F0F0DB] truncate">Clean camera sensor</h3>
+<span class="px-2 py-0.5 rounded-lg bg-[#3D262A] text-[#E57373] border border-[#E57373]/30 font-label-sm text-label-sm shrink-0">Overdue</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Sony Alpha A6400</p>
+<div class="flex items-center gap-1.5 mt-1 text-[#E57373]">
+<span class="material-symbols-outlined text-[14px]" data-icon="event_busy">event_busy</span>
+<span class="font-label-sm text-label-sm">Due Dec 8, 2026</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2) Today Section -->
+<section class="schedule-group flex flex-col gap-2.5" data-group="today">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#E1D9BC]"></span>
+<h2 class="font-title-md text-title-md text-[#F0F0DB]">Today</h2>
+</div>
+<span class="font-label-sm text-label-sm text-[#ACBAC4]">1 item</span>
+</div>
+<!-- Today Card (Warm Surface + Warm Sand accent) -->
+<div class="task-card bg-[#3C3A34] rounded-xl p-4 border border-[#E1D9BC]/40 shadow-sm flex items-start gap-3 transition-all duration-200">
+<button aria-checked="false" aria-label="Mark Check tire pressure as complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-md border-2 border-[#E1D9BC]/80 bg-[#242731]/60 flex items-center justify-center shrink-0 transition-colors duration-200 hover:bg-[#242731]" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#191B23] hidden" data-icon="check">check</span>
+</button>
+<div class="w-12 h-12 rounded-lg bg-[#242731] p-1.5 shrink-0 flex items-center justify-center border border-[#50535E]">
+<img alt="Polygon Bicycle" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDTFKTeP3UnIoyT50ayNDklUGaj2DJ7FGKK4tLr4ijEpNFgOcVn-Yv6nhnJw8MTtsNI01AR_EfbXtDrFTNAY_x2KWC0L4Umkum3BbBI0CElSm5_4Ju8cDGk8u1ZLCu9_PwOv_Bf09X22p-woO5kuihkT-REJsWhPfaRaNz8w5Ny_3Xoo3MJkK_C4p-bwkYouteqPJbYl2yD51JJIMUXb-Mh_-oXQnmVNUWwVyL4kQ"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title font-title-md text-title-md text-[#F0F0DB] truncate">Check tire pressure</h3>
+<span class="px-2 py-0.5 rounded-lg bg-[#E1D9BC] text-[#191B23] font-semibold font-label-sm text-label-sm shrink-0">Due today</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Polygon Bicycle</p>
+<div class="flex items-center gap-1.5 mt-1 text-[#E1D9BC]">
+<span class="material-symbols-outlined text-[14px]" data-icon="today">today</span>
+<span class="font-label-sm text-label-sm">Due Dec 11, 2026</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3) Upcoming Section -->
+<section class="schedule-group flex flex-col gap-2.5" data-group="upcoming">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#ACBAC4]"></span>
+<h2 class="font-title-md text-title-md text-[#F0F0DB]">Upcoming</h2>
+</div>
+<span class="font-label-sm text-label-sm text-[#ACBAC4]">2 items</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Upcoming Card 1 -->
+<div class="task-card bg-[#242731] rounded-xl p-4 border border-[#50535E] shadow-sm flex items-start gap-3 transition-all duration-200">
+<button aria-checked="false" aria-label="Mark Clean fan and ventilation as complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-md border-2 border-[#ACBAC4]/70 flex items-center justify-center shrink-0 transition-colors duration-200 hover:bg-[#2D303B]" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#191B23] hidden" data-icon="check">check</span>
+</button>
+<div class="w-12 h-12 rounded-lg bg-[#2D303B] p-1.5 shrink-0 flex items-center justify-center border border-[#50535E]">
+<img alt="ASUS Vivobook Laptop" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCJI0sqTGYz5Dyq0HNLsSWyJcDhiTEaCXX0vDa2OgS-HU0_Rs6tXSZQxCo6orZ1ubiTHZuppmgqHKzLvYE-AhwAUMN0u8cnHggfcm6pIQQwvack7HPdXhE5jMfx-EWZoJQc5Y86MdxjyFvfpaAagjw8tAapnyBSKkIH2hgO9Gww1CTos3eLTrS1c871ygyP-FC_4YB5m8SZFvnBZY0697Oso3NzY1HbErb0g5sQaA"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title font-title-md text-title-md text-[#F0F0DB] truncate">Clean fan and ventilation</h3>
+<span class="px-2 py-0.5 rounded-lg bg-[#2D303B] text-[#ACBAC4] border border-[#50535E] font-label-sm text-label-sm shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="autorenew">autorenew</span>
+                    Recurring
+                  </span>
+</div>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">ASUS Vivobook Laptop</p>
+<div class="flex items-center gap-1.5 mt-1 text-[#ACBAC4]">
+<span class="material-symbols-outlined text-[14px]" data-icon="event">event</span>
+<span class="font-label-sm text-label-sm">Due Dec 18, 2026</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Card 2 -->
+<div class="task-card bg-[#242731] rounded-xl p-4 border border-[#50535E] shadow-sm flex items-start gap-3 transition-all duration-200">
+<button aria-checked="false" aria-label="Mark Filter cleaning as complete" class="task-checkbox mt-0.5 w-6 h-6 rounded-md border-2 border-[#ACBAC4]/70 flex items-center justify-center shrink-0 transition-colors duration-200 hover:bg-[#2D303B]" role="checkbox" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#191B23] hidden" data-icon="check">check</span>
+</button>
+<div class="w-12 h-12 rounded-lg bg-[#2D303B] p-1.5 shrink-0 flex items-center justify-center border border-[#50535E]">
+<img alt="Daikin Inverter AC" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAx4ugQ16xG2Dzk3VUFkeTDo10OMhvW4bGDcPjj55Tszi1jzTeT9qBVBJYXAGEc_X-D0Do_1UikdSINn035dO23M6S1nILN-De10p7qr22twIarGSWbAFTaCylUUzFg5So7R6Mjnj_APQj5a91uzbdWdkP2EdwuNLUY4ioZcOkBvOQ1opE8OHK6iKy-eBXrl3H4PSzAb7b3pOzF6hPD3K9gj6F9wvy3nSW9c139Eg"/>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title font-title-md text-title-md text-[#F0F0DB] truncate">Filter cleaning</h3>
+</div>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Daikin Inverter AC</p>
+<div class="flex items-center gap-1.5 mt-1 text-[#ACBAC4]">
+<span class="material-symbols-outlined text-[14px]" data-icon="event">event</span>
+<span class="font-label-sm text-label-sm">Due Jan 5, 2027</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Bottom Navigation" class="bg-[#242731] border-t border-[#50535E] fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<img alt="Home" class="w-6 h-6 object-contain opacity-80" src="https://lh3.googleusercontent.com/aida/ALJJyrDdLJJj9QJUEOg2myP2bQwbg1alesXKEM4dxWf9RXngGtqqUH8gQcPDIK9B13YPNKl_Ye_j22x8icQoadBGJvDZSOsjI6j2bj2QgUFPaF_xpJ89BqnzDHWl5T_6eiokTB7BoKpUcQwsCHY9ZglcpfQZOlz56OIRt4Z3fzxCLTJTfzhP0iF6QzMd6WLo5NJPSYviTXw8BfSTxLCYMAGHFIZjB6doT9d4aFzS_5UTBA"/>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<img alt="Assets" class="w-6 h-6 object-contain opacity-80" src="https://lh3.googleusercontent.com/aida/ALJJyrDlAChWLYTI1WjPCOt4JNLDZpPfU2mtrzulYaA-ySygKABQbYCG3WGEZ07CR1oTCD0Zsod-cYRMbWmJ4vO4UM6Sx8uvVrr0mEvoedM756mhuX00_NIxcB0YqKQZ_VXuiCix_iCXIsi8mIKnRRI1cF8djIqI0t7IRf5Fj4HM_PUQ2_zNtKRPdwWocM5y2BrimiV69kgP9uAhTYkDQHIn-Q-X0sHlk9NuWMKsRdKAHw"/>
+<span class="font-label-sm text-label-sm mt-0.5">Assets</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-[#2D303B] text-[#E1D9BC] rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<img alt="Schedule" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCyf3TWwfqUuMeqOGel0HpyYUhL__O7D3DvJPaYXN2iWsufd_TMHGH1Z08CmJekdVc-wE9HaLDw3WHOUCJD_1l4KoD04FBtfbjRe30nb5EeN0hhGN8R2cxCzjkEfHcw6Huk0t-37xAnbNgBuBZoEe-RCF30lPtY4XOvAgtUQhWkS9qycQME7YZPZt4aVuqywMFW0a-O53VqUBHYrh84Cgjs1HMcK1b9ye-nsHnkqw"/>
+<span class="font-label-sm text-label-sm mt-0.5 font-semibold">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<img alt="Insights" class="w-6 h-6 object-contain opacity-80" src="https://lh3.googleusercontent.com/aida/ALJJyrBoURXZvZM-NsvO-bZdIj7m8-Db8Tc9H8P7PxGkjiJ_kCs9bLhNfNvIJRdpFwradqTf7LSMBulGSb0TYjWjP5IzSRj4DNApZCT11L-qX7V2q2caQbyqLEeGw17nCUZ_SA7c3eur8iMXpZ0Abia84l3V2ny1iAyqiSOBOgfr7sT3GFxgrpQfnFpQVTuPVYY_L4jU__AIQPTjE5ED8BDv_rOkG94hh3uSTQI80USdGw"/>
+<span class="font-label-sm text-label-sm mt-0.5">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] active:scale-95 transition-all duration-200 rounded-xl" href="#">
+<img alt="Profile" class="w-6 h-6 object-contain opacity-80" src="https://lh3.googleusercontent.com/aida/ALJJyrDWrlgL0ANwB1l1gCMvbNvLlzzpr6WqO0GdbtHQImoFvG2hS8hSir83-7BRhLBaeztB4UCwzxsNp_yWunRNfliNOt8V9vZdfI7cTTixFO6CuUgOTzjdYwpEoizjPU77AX5wWEegb8UWbto7NhEvYW9JDmooMv0APUQCOdogciRJNZxsKh3JpNbNfFN95ZErTK5z0yrvfSCysnvx2e5PVuBJzfeUSNrM5GdypqH-"/>
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Filter pills interaction
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const scheduleGroups = document.querySelectorAll('.schedule-group');
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const selectedFilter = pill.getAttribute('data-filter');
+
+          filterPills.forEach(p => {
+            p.classList.remove('bg-[#E1D9BC]', 'text-[#191B23]', 'font-semibold');
+            p.classList.add('bg-[#2D303B]', 'text-[#ACBAC4]', 'border', 'border-[#50535E]');
+          });
+          pill.classList.remove('bg-[#2D303B]', 'text-[#ACBAC4]', 'border', 'border-[#50535E]');
+          pill.classList.add('bg-[#E1D9BC]', 'text-[#191B23]', 'font-semibold');
+
+          scheduleGroups.forEach(group => {
+            const groupType = group.getAttribute('data-group');
+            if (selectedFilter === 'all' || selectedFilter === groupType) {
+              group.classList.remove('hidden');
+            } else {
+              group.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Interactive checkboxes
+      const checkboxes = document.querySelectorAll('.task-checkbox');
+      checkboxes.forEach(box => {
+        box.addEventListener('click', () => {
+          const isChecked = box.getAttribute('aria-checked') === 'true';
+          const card = box.closest('.task-card');
+          const title = card.querySelector('.task-title');
+          const checkIcon = box.querySelector('span');
+
+          if (!isChecked) {
+            box.setAttribute('aria-checked', 'true');
+            box.classList.add('bg-[#E1D9BC]', 'border-[#E1D9BC]');
+            checkIcon.classList.remove('hidden');
+            title.classList.add('line-through', 'text-[#ACBAC4]');
+            card.classList.add('opacity-60');
+          } else {
+            box.setAttribute('aria-checked', 'false');
+            box.classList.remove('bg-[#E1D9BC]', 'border-[#E1D9BC]');
+            checkIcon.classList.add('hidden');
+            title.classList.remove('line-through', 'text-[#ACBAC4]');
+            card.classList.remove('opacity-60');
+          }
+        });
+      });
+    });
+  </script>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span>
+</body></html>

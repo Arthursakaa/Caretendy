@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Caretendy — Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bac8d3",
+            "tertiary-container": "#3b3723",
+            "tertiary": "#25220f",
+            "surface-tint": "#575d78",
+            "on-tertiary-container": "#a7a085",
+            "on-primary": "#ffffff",
+            "outline": "#76767e",
+            "on-surface": "#1b1d10",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#c0c5e4",
+            "primary-fixed": "#dce1ff",
+            "on-secondary-container": "#59666f",
+            "surface-container-low": "#f5f5e0",
+            "on-secondary": "#ffffff",
+            "surface-container": "#efefda",
+            "inverse-primary": "#c0c5e4",
+            "secondary": "#536069",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e9e9d5",
+            "on-background": "#1b1d10",
+            "surface": "#fbfbe5",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#3b4951",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#141a32",
+            "secondary-container": "#d6e4ef",
+            "on-surface-variant": "#46464d",
+            "error": "#ba1a1a",
+            "primary": "#1a2138",
+            "surface-dim": "#dbdbc7",
+            "surface-bright": "#fbfbe5",
+            "on-tertiary-fixed": "#1f1c0a",
+            "secondary-fixed": "#d6e4ef",
+            "tertiary-fixed": "#ebe2c5",
+            "primary-container": "#30364f",
+            "inverse-surface": "#303224",
+            "on-primary-fixed-variant": "#40465f",
+            "inverse-on-surface": "#f2f2dd",
+            "on-secondary-fixed": "#101d25",
+            "background": "#fbfbe5",
+            "tertiary-fixed-dim": "#cec7aa",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e4e4cf",
+            "on-tertiary-fixed-variant": "#4b4731",
+            "surface-variant": "#e4e4cf",
+            "on-primary-container": "#999fbd",
+            "outline-variant": "#c7c6ce"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2.5">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrBYqTJAeTQVfTHh-dUAhb702Fr_7xJdFjEJMV0u4p4rcFrNu46wdhlOMip3bpFgtp-Otm5i-sx736B9HZDEAvY6OrxoHyf8taEd_y1U2lWUWtHTdX2nfGoPLULkj9OLxIyi_u6S4F5gIL9_G7jKtz2y6DRvk4QqDPhhgjqpgvh-ZQP0tiS11Yym3w56I6bUx5dkwSGBmIEK8nenpTFsSc_SNQgSOeF59XfbOpFW" alt="Caretendy" class="w-8 h-8 rounded-lg object-cover">
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Caretendy</span>
+</div>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-2 space-y-6 max-w-md mx-auto">
+<!-- Expressive Greeting -->
+<section class="space-y-0.5">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">Good morning</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Friday, December 11, 2026</p>
+</section>
+<!-- Integrated Maintenance Overview Banner -->
+<section class="bg-primary-container text-surface rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-5">
+<div>
+<p class="font-headline-lg text-headline-lg text-on-primary">4</p>
+<p class="font-label-sm text-label-sm text-on-primary-container">Active Assets</p>
+</div>
+<div class="w-px h-8 bg-on-primary-container/30"></div>
+<div>
+<p class="font-headline-lg text-headline-lg text-tertiary-fixed">2</p>
+<p class="font-label-sm text-label-sm text-on-primary-container">Due Soon</p>
+</div>
+</div>
+<button class="bg-tertiary-fixed text-primary font-label-lg text-label-lg px-4 py-2.5 rounded-full flex items-center gap-1.5 active:scale-95 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Add asset</span>
+</button>
+</div>
+</section>
+<!-- Featured Next Action Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Next action</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Priority</span>
+</div>
+<!-- Warm Sand Featured Card -->
+<div class="bg-tertiary-fixed rounded-2xl p-4 border border-tertiary-fixed-dim/50">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1.5 flex-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm">
+              Due soon
+            </span>
+<h3 class="font-title-lg text-title-lg text-primary pt-1">Clean fan and ventilation</h3>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">ASUS Vivobook Laptop • Electronics</p>
+</div>
+<div class="w-20 h-20 rounded-xl bg-surface-container-lowest/70 p-2 flex items-center justify-center shrink-0">
+<img alt="ASUS Vivobook Laptop" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCsuGSLrp8Q4sm95wqmI4Wi2HmACGUWiSRUme-JO8n_GxcxeOCuied3r00u-SPhalJygRa6Rr6u4_dw7TRqa79rRsGgzpW5AOMkXtIxI1z_yNhRNVv0mVjy-zkBum4UoGKkk0B4uCSjWwXoOpV7P8nSIi2C495-7c1Ph9FS1XjK84ypqP02Pv_KI5oOTZhN_KUdfGqaErDbyFwqG7TVIXbcA2UP0mQq_HzSi11z">
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-tertiary-fixed-dim/60 flex items-center justify-between gap-3">
+<div class="flex items-center gap-1.5 text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+<span class="font-label-md text-label-md">Due December 18, 2026</span>
+</div>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg active:scale-95 transition-all duration-200" type="button">
+            View details
+          </button>
+</div>
+</div>
+<!-- Second Upcoming Item -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/45 flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low p-1.5 flex items-center justify-center shrink-0">
+<img alt="Polygon Bicycle" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCjGeysnUN6XaVypM3jW0CuF850YF1hSvfVz9Xh2RNo2-eqDvyFAiuslUPKgi6_4P8uqMEBxEoAu0MION8NMmuNmDRuF5pvmyci1wxRKcRF32we6A4MPUUijFbCIohGgPDMSBVLVAfWzY60rQhwGPHqlIvEukB0uW65D-3rt1HwBeyoFl30Dv0tvF_tOcIoqltgqHzsQOHUg5gCCHstUjDJ-osFgSzT8BzDbe_m4Q">
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-primary truncate">Chain lubrication &amp; brake check</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Polygon Bicycle • Mobility</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Recently Accessed Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Recently accessed</h2>
+<button class="font-label-md text-label-md text-secondary" type="button">See all</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/45 divide-y divide-outline-variant/30">
+<!-- Row 1: ASUS Vivobook Laptop -->
+<button class="w-full p-3.5 flex items-center gap-3 text-left hover:bg-surface-container-low/60 transition-colors rounded-t-2xl" type="button">
+<div class="w-11 h-11 rounded-xl bg-surface-container-low p-1.5 flex items-center justify-center shrink-0">
+<img alt="ASUS Vivobook Laptop" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCsuGSLrp8Q4sm95wqmI4Wi2HmACGUWiSRUme-JO8n_GxcxeOCuied3r00u-SPhalJygRa6Rr6u4_dw7TRqa79rRsGgzpW5AOMkXtIxI1z_yNhRNVv0mVjy-zkBum4UoGKkk0B4uCSjWwXoOpV7P8nSIi2C495-7c1Ph9FS1XjK84ypqP02Pv_KI5oOTZhN_KUdfGqaErDbyFwqG7TVIXbcA2UP0mQq_HzSi11z">
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-primary truncate">ASUS Vivobook Laptop</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Electronics • 1 task due</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Row 2: Polygon Bicycle -->
+<button class="w-full p-3.5 flex items-center gap-3 text-left hover:bg-surface-container-low/60 transition-colors rounded-b-2xl" type="button">
+<div class="w-11 h-11 rounded-xl bg-surface-container-low p-1.5 flex items-center justify-center shrink-0">
+<img alt="Polygon Bicycle" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCjGeysnUN6XaVypM3jW0CuF850YF1hSvfVz9Xh2RNo2-eqDvyFAiuslUPKgi6_4P8uqMEBxEoAu0MION8NMmuNmDRuF5pvmyci1wxRKcRF32we6A4MPUUijFbCIohGgPDMSBVLVAfWzY60rQhwGPHqlIvEukB0uW65D-3rt1HwBeyoFl30Dv0tvF_tOcIoqltgqHzsQOHUg5gCCHstUjDJ-osFgSzT8BzDbe_m4Q">
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-primary truncate">Polygon Bicycle</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Mobility • Up to date</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Main navigation" class="bg-surface-container-lowest shadow-sm fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrAB31gSRZCKXNvtvdi6iX3VhnX-endGIx5Y95YAyc0sC1jqkXo47rqfZf7E5g9Pk0WF7RXsEu3XsQbryl3ZuDHp9xpKO84k6_wDH0jtH4dGFcGB4JDE3h8lkhYjUELymlwwRh28-73lL4VFwzElzP5uOSNk3_JAU8cWYu3N1phckkUZRM5HtlrvNq1T0rKKdodK2vkN64fYoI9ARc-TRh1By1s1iKfmxb8QmP5G" alt="Home" class="w-6 h-6 object-contain">
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-primary rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrAX1qfxgZAaFFzuqbqeAypWhp4y205qUi-MoOw48JwyDu6ZxcAN-eW303vXN8R1oEDsoyYIFdm1Xpdqsh7A02qhrfgxRTN-97rHL_TGp4a0LXZIsKVvuoCXb_k9s2EKubYIcl6I27Bsl-vuHgkx7BkIMr10Q55ncrP_x0xUPG1l5-W3O8g45vHKH8DijHDM7ywWKlpku75pVnI7peoNGXCdLk_TlH0CglqaHDL4Kw" alt="Assets" class="w-6 h-6 object-contain opacity-75">
+<span class="font-label-sm text-label-sm mt-0.5">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-primary rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrDVZFpz3BHXx4BWCpDj8E9AjOYaIMOIHd19zXcuPt-VdMJv19z3CdBGH-Jxy8uKxqHQ0JiD0NW1VFyG9Vkv3F5uA7k_I1MqpzwGMCnQMQ-Bz0Xitg6jk89a12nVDU_16AXAuDhdojU43CRJiGTKnKgOkk0I046RgC8ayQS-B6hU-y7JuyXYngdujzXH5U3wqAU0ja1ItQIeVObKcJ5Ik2kQSH7K45GIwRyVdb0zNg" alt="Schedule" class="w-6 h-6 object-contain opacity-75">
+<span class="font-label-sm text-label-sm mt-0.5">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-primary rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrBaoYjcZnqoPTs0-E9ycZnX1fIOWZvN02h1uaRvuCNXLR51qext3cI_5dNUg6JuNlvhfioYbUZOT-o0b5B_C3izOjOYOwqke-jS7OD1V7EVTbCT82mRdyiWqIuYB-L9HUi2Q7JCD3VfMoTTs4VxDxNpcLID9U7uzoy-n92XRJn54OUvBS_obeOtrpTL5DJ-7jTJLfXqQb92qsclhuXnZ1jk2mFvLFA852siy3EL5Q" alt="Insights" class="w-6 h-6 object-contain opacity-75">
+<span class="font-label-sm text-label-sm mt-0.5">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container hover:text-primary rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img src="https://lh3.googleusercontent.com/aida/ALJJyrC26DpdR9O79gGbZzVn05GvIZyOHJ7LFoDHZiDEQhjXVGBLAzw1yO5XIg0eHs_xNbmcXIEy0_-J_tKp1MN912WJCNpMz9_UFH-WN0Nq3vOgzinCO4Nq8yBQYPjoI4tmGWWLFG1vxOZiPtyY2PlOCiJVuGdX-bOvgxObBqUWRT5qyG6I7aD3Q8RHHJ62lS6cbZ5n9pL9m66I4WfOXg6e_Gb46qhpKk9mG99hTIvrvA" alt="Profile" class="w-6 h-6 object-contain opacity-75">
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span>
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

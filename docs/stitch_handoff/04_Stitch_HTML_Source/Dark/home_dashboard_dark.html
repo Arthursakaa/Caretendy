@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caretendy — Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#bac8d3",
+            "tertiary-container": "#3b435c",
+            "tertiary": "#e1d9bc",
+            "surface-tint": "#e1d9bc",
+            "on-tertiary-container": "#f0f0db",
+            "on-primary": "#252b43",
+            "outline": "#49536b",
+            "on-surface": "#f0f0db",
+            "on-tertiary": "#252b43",
+            "primary-fixed-dim": "#c0c5e4",
+            "primary-fixed": "#dce1ff",
+            "on-secondary-container": "#f0f0db",
+            "surface-container-low": "#252b43",
+            "on-secondary": "#252b43",
+            "surface-container": "#252b43",
+            "inverse-primary": "#30364f",
+            "secondary": "#acbac4",
+            "on-error-container": "#ffdad6",
+            "surface-container-high": "#3b435c",
+            "on-background": "#f0f0db",
+            "surface": "#30364f",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#3b4951",
+            "surface-container-lowest": "#252b43",
+            "on-primary-fixed": "#141a32",
+            "secondary-container": "#3b435c",
+            "on-surface-variant": "#acbac4",
+            "error": "#ffb4ab",
+            "primary": "#f0f0db",
+            "surface-dim": "#252b43",
+            "surface-bright": "#3b435c",
+            "on-tertiary-fixed": "#252b43",
+            "secondary-fixed": "#d6e4ef",
+            "tertiary-fixed": "#e1d9bc",
+            "primary-container": "#252b43",
+            "inverse-surface": "#f0f0db",
+            "on-primary-fixed-variant": "#40465f",
+            "inverse-on-surface": "#252b43",
+            "on-secondary-fixed": "#101d25",
+            "background": "#30364f",
+            "tertiary-fixed-dim": "#cec7aa",
+            "on-error": "#690005",
+            "surface-container-highest": "#3b435c",
+            "on-tertiary-fixed-variant": "#30364f",
+            "surface-variant": "#3b435c",
+            "on-primary-container": "#acbac4",
+            "outline-variant": "#49536b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-[#191B23] text-[#F0F0DB] antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-[#242731] border-b border-[#50535E] flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2.5">
+<img alt="Caretendy" class="w-8 h-8 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA-fPM0tiOh24K0jeD72urDjFz60jnPaXNLaHv79_DyyuPKJbTxu_3q_85ZEr_QoMsqEPWOV9JMGXSDVvoWviEB3RVWYfAhTfIHboMmV03szWdMJQYwIQq3yiH9OfwL6Dj5iP3xBGz1uRpdVcQwMbihc0WHokDvQ4D7_AE2PLkGk0Rqtxfso67folrAFzrAy3aiUblEhdVha914ShOPowLgn7riRx6pdnBjGla8"/>
+<span class="font-headline-md text-headline-md text-[#F0F0DB] font-bold tracking-tight">Caretendy</span>
+</div>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-[#ACBAC4] hover:bg-[#2D303B] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-4 space-y-6 max-w-md mx-auto">
+<!-- Expressive Greeting -->
+<section class="space-y-0.5">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-[#F0F0DB]">Good morning</h1>
+<p class="font-body-md text-body-md text-[#ACBAC4]">Friday, December 11, 2026</p>
+</section>
+<!-- Integrated Maintenance Overview Banner -->
+<section class="bg-[#242731] text-[#F0F0DB] rounded-2xl p-4 border border-[#50535E] shadow-sm">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-5">
+<div>
+<p class="font-headline-lg text-headline-lg text-[#E1D9BC]">4</p>
+<p class="font-label-sm text-label-sm text-[#ACBAC4]">Active Assets</p>
+</div>
+<div class="w-px h-8 bg-[#50535E]"></div>
+<div>
+<p class="font-headline-lg text-headline-lg text-[#E1D9BC]">2</p>
+<p class="font-label-sm text-label-sm text-[#ACBAC4]">Due Soon</p>
+</div>
+</div>
+<button class="bg-[#E1D9BC] text-[#191B23] font-label-lg text-label-lg font-semibold px-4 py-2.5 rounded-full flex items-center gap-1.5 active:scale-95 transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Add asset</span>
+</button>
+</div>
+</section>
+<!-- Featured Next Action Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-[#F0F0DB]">Next action</h2>
+<span class="font-label-sm text-label-sm text-[#ACBAC4]">Priority</span>
+</div>
+<!-- Warm Sand Featured Card -->
+<div class="bg-[#3C3A34] rounded-2xl p-4 border border-[#E1D9BC]/30">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1.5 flex-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E1D9BC] text-[#191B23] font-label-sm text-label-sm font-semibold">
+              Due soon
+            </span>
+<h3 class="font-title-lg text-title-lg text-[#F0F0DB] pt-1">Clean fan and ventilation</h3>
+<p class="font-body-sm text-body-sm text-[#ACBAC4]">ASUS Vivobook Laptop • Electronics</p>
+</div>
+<div class="w-20 h-20 rounded-xl bg-[#2D303B] p-2 flex items-center justify-center shrink-0">
+<img alt="ASUS Vivobook Laptop" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCJI0sqTGYz5Dyq0HNLsSWyJcDhiTEaCXX0vDa2OgS-HU0_Rs6tXSZQxCo6orZ1ubiTHZuppmgqHKzLvYE-AhwAUMN0u8cnHggfcm6pIQQwvack7HPdXhE5jMfx-EWZoJQc5Y86MdxjyFvfpaAagjw8tAapnyBSKkIH2hgO9Gww1CTos3eLTrS1c871ygyP-FC_4YB5m8SZFvnBZY0697Oso3NzY1HbErb0g5sQaA"/>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#E1D9BC]/20 flex items-center justify-between gap-3">
+<div class="flex items-center gap-1.5 text-[#ACBAC4]">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+<span class="font-label-md text-label-md">Due December 18, 2026</span>
+</div>
+<button class="bg-[#F0F0DB] text-[#191B23] font-label-lg text-label-lg font-semibold px-4 py-2 rounded-lg active:scale-95 transition-all duration-200" type="button">
+            View details
+          </button>
+</div>
+</div>
+<!-- Second Upcoming Item -->
+<div class="bg-[#2D303B] rounded-2xl p-4 border border-[#50535E] flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-xl bg-[#242731] p-1.5 flex items-center justify-center shrink-0">
+<img alt="Polygon Bicycle" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDTFKTeP3UnIoyT50ayNDklUGaj2DJ7FGKK4tLr4ijEpNFgOcVn-Yv6nhnJw8MTtsNI01AR_EfbXtDrFTNAY_x2KWC0L4Umkum3BbBI0CElSm5_4Ju8cDGk8u1ZLCu9_PwOv_Bf09X22p-woO5kuihkT-REJsWhPfaRaNz8w5Ny_3Xoo3MJkK_C4p-bwkYouteqPJbYl2yD51JJIMUXb-Mh_-oXQnmVNUWwVyL4kQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-[#F0F0DB] truncate">Chain lubrication &amp; brake check</h3>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Polygon Bicycle • Mobility</p>
+</div>
+<span class="material-symbols-outlined text-[#ACBAC4] text-[20px] shrink-0" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Recently Accessed Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-[#F0F0DB]">Recently accessed</h2>
+<button class="font-label-md text-label-md text-[#ACBAC4]" type="button">See all</button>
+</div>
+<div class="bg-[#2D303B] rounded-2xl border border-[#50535E] divide-y divide-[#50535E]">
+<!-- Row 1: ASUS Vivobook Laptop -->
+<button class="w-full p-3.5 flex items-center gap-3 text-left hover:bg-[#3C3A34]/60 transition-colors rounded-t-2xl" type="button">
+<div class="w-11 h-11 rounded-xl bg-[#242731] p-1.5 flex items-center justify-center shrink-0">
+<img alt="ASUS Vivobook Laptop" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCJI0sqTGYz5Dyq0HNLsSWyJcDhiTEaCXX0vDa2OgS-HU0_Rs6tXSZQxCo6orZ1ubiTHZuppmgqHKzLvYE-AhwAUMN0u8cnHggfcm6pIQQwvack7HPdXhE5jMfx-EWZoJQc5Y86MdxjyFvfpaAagjw8tAapnyBSKkIH2hgO9Gww1CTos3eLTrS1c871ygyP-FC_4YB5m8SZFvnBZY0697Oso3NzY1HbErb0g5sQaA"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-[#F0F0DB] truncate">ASUS Vivobook Laptop</p>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Electronics • 1 task due</p>
+</div>
+<span class="material-symbols-outlined text-[#ACBAC4] text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Row 2: Polygon Bicycle -->
+<button class="w-full p-3.5 flex items-center gap-3 text-left hover:bg-[#3C3A34]/60 transition-colors rounded-b-2xl" type="button">
+<div class="w-11 h-11 rounded-xl bg-[#242731] p-1.5 flex items-center justify-center shrink-0">
+<img alt="Polygon Bicycle" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDTFKTeP3UnIoyT50ayNDklUGaj2DJ7FGKK4tLr4ijEpNFgOcVn-Yv6nhnJw8MTtsNI01AR_EfbXtDrFTNAY_x2KWC0L4Umkum3BbBI0CElSm5_4Ju8cDGk8u1ZLCu9_PwOv_Bf09X22p-woO5kuihkT-REJsWhPfaRaNz8w5Ny_3Xoo3MJkK_C4p-bwkYouteqPJbYl2yD51JJIMUXb-Mh_-oXQnmVNUWwVyL4kQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-title-md text-[#F0F0DB] truncate">Polygon Bicycle</p>
+<p class="font-body-sm text-body-sm text-[#ACBAC4] truncate">Mobility • Due today</p>
+</div>
+<span class="material-symbols-outlined text-[#ACBAC4] text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Main navigation" class="bg-[#242731] border-t border-[#50535E] shadow-sm fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2">
+<a class="flex flex-col items-center justify-center bg-[#3C3A34] text-[#E1D9BC] rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<img alt="Home" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDdLJJj9QJUEOg2myP2bQwbg1alesXKEM4dxWf9RXngGtqqUH8gQcPDIK9B13YPNKl_Ye_j22x8icQoadBGJvDZSOsjI6j2bj2QgUFPaF_xpJ89BqnzDHWl5T_6eiokTB7BoKpUcQwsCHY9ZglcpfQZOlz56OIRt4Z3fzxCLTJTfzhP0iF6QzMd6WLo5NJPSYviTXw8BfSTxLCYMAGHFIZjB6doT9d4aFzS_5UTBA"/>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img alt="Assets" class="w-6 h-6 object-contain opacity-75" src="https://lh3.googleusercontent.com/aida/ALJJyrDlAChWLYTI1WjPCOt4JNLDZpPfU2mtrzulYaA-ySygKABQbYCG3WGEZ07CR1oTCD0Zsod-cYRMbWmJ4vO4UM6Sx8uvVrr0mEvoedM756mhuX00_NIxcB0YqKQZ_VXuiCix_iCXIsi8mIKnRRI1cF8djIqI0t7IRf5Fj4HM_PUQ2_zNtKRPdwWocM5y2BrimiV69kgP9uAhTYkDQHIn-Q-X0sHlk9NuWMKsRdKAHw"/>
+<span class="font-label-sm text-label-sm mt-0.5">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img alt="Schedule" class="w-6 h-6 object-contain opacity-75" src="https://lh3.googleusercontent.com/aida/ALJJyrCyf3TWwfqUuMeqOGel0HpyYUhL__O7D3DvJPaYXN2iWsufd_TMHGH1Z08CmJekdVc-wE9HaLDw3WHOUCJD_1l4KoD04FBtfbjRe30nb5EeN0hhGN8R2cxCzjkEfHcw6Huk0t-37xAnbNgBuBZoEe-RCF30lPtY4XOvAgtUQhWkS9qycQME7YZPZt4aVuqywMFW0a-O53VqUBHYrh84Cgjs1HMcK1b9ye-nsHnkqw"/>
+<span class="font-label-sm text-label-sm mt-0.5">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img alt="Insights" class="w-6 h-6 object-contain opacity-75" src="https://lh3.googleusercontent.com/aida/ALJJyrBoURXZvZM-NsvO-bZdIj7m8-Db8Tc9H8P7PxGkjiJ_kCs9bLhNfNvIJRdpFwradqTf7LSMBulGSb0TYjWjP5IzSRj4DNApZCT11L-qX7V2q2caQbyqLEeGw17nCUZ_SA7c3eur8iMXpZ0Abia84l3V2ny1iAyqiSOBOgfr7sT3GFxgrpQfnFpQVTuPVYY_L4jU__AIQPTjE5ED8BDv_rOkG94hh3uSTQI80USdGw"/>
+<span class="font-label-sm text-label-sm mt-0.5">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ACBAC4] px-3 py-1.5 hover:bg-[#2D303B] hover:text-[#F0F0DB] rounded-xl active:scale-95 transition-all duration-200" href="#">
+<img alt="Profile" class="w-6 h-6 object-contain opacity-75" src="https://lh3.googleusercontent.com/aida/ALJJyrDWrlgL0ANwB1l1gCMvbNvLlzzpr6WqO0GdbtHQImoFvG2hS8hSir83-7BRhLBaeztB4UCwzxsNp_yWunRNfliNOt8V9vZdfI7cTTixFO6CuUgOTzjdYwpEoizjPU77AX5wWEegb8UWbto7NhEvYW9JDmooMv0APUQCOdogciRJNZxsKh3JpNbNfFN95ZErTK5z0yrvfSCysnvx2e5PVuBJzfeUSNrM5GdypqH-"/>
+<span class="font-label-sm text-label-sm mt-0.5">Profile</span>
+</a>
+</nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

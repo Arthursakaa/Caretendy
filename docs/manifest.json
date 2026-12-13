@@ -1,0 +1,36 @@
+{
+  "project": "Caretendy",
+  "version": "1.2",
+  "platform_scope": "Android only",
+  "development_os": "Windows",
+  "tagline": "Keep What Matters in Good Shape.",
+  "updated": "2026-12-14",
+  "files": [
+    "ANTIGRAVITY_INSTRUCTIONS.md",
+    "API_SPECIFICATION.md",
+    "BRAND_GUIDELINES.md",
+    "DATABASE_SCHEMA.md",
+    "DESIGN_ASSET_GUIDELINES.md",
+    "DESIGN_SYSTEM.md",
+    "DEVELOPMENT_ROADMAP.md",
+    "FOLDER_STRUCTURE.md",
+    "PALETTE_CHANGELOG_v1.2.md",
+    "PRD.md",
+    "PROJECT_BRIEF.md",
+    "README.md",
+    "TECHNICAL_ARCHITECTURE.md",
+    "TESTING_STRATEGY.md",
+    "UX_FLOW.md",
+    "manifest.json"
+  ],
+  "notes": [
+    "Palette v1.2: approved core colors are Deep Slate #30364F, Soft Blue Gray #ACBAC4, Warm Sand #E1D9BC, and Soft Ivory #F0F0DB.",
+    "Light Theme remains warm Slate & Porcelain; Dark Theme is updated to layered Warm Slate charcoal surfaces.",
+    "Previous dark navy tokens are superseded for new implementation work.",
+    "Approved Stitch wireframe structure and custom navigation icon family remain unchanged.",
+    "iOS/macOS/Xcode/Codemagic/TestFlight/App Store work deferred.",
+    "Design and asset quality rules are documented in DESIGN_ASSET_GUIDELINES.md.",
+    "Recommended agent skills are documented in ANTIGRAVITY_INSTRUCTIONS.md and installed only after compatibility/license checks.",
+    "Do not implement beyond the approved milestone."
+  ]
+}

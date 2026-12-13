@@ -1,0 +1,418 @@
+{
+  "package": "Caretendy Stitch Design Handoff",
+  "version": "1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 2956
+    },
+    {
+      "path": "05_Antigravity_Handoff/ANTIGRAVITY_ASSET_HANDOFF_PROMPT.md",
+      "size_bytes": 3947
+    },
+    {
+      "path": "01_Design_References/android_launcher_preview.png",
+      "size_bytes": 472542,
+      "dimensions": [
+        696,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/asset_detail_dark.png",
+      "size_bytes": 183003,
+      "dimensions": [
+        530,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/maintenance_schedule_dark.png",
+      "size_bytes": 235092,
+      "dimensions": [
+        706,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/splash_screen_warm_slate_dark.png",
+      "size_bytes": 385987,
+      "dimensions": [
+        706,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/home_dashboard_dark.png",
+      "size_bytes": 257893,
+      "dimensions": [
+        703,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/add_asset_dark.png",
+      "size_bytes": 153707,
+      "dimensions": [
+        566,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Dark/assets_dark.png",
+      "size_bytes": 271061,
+      "dimensions": [
+        671,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/splash_screen_light.png",
+      "size_bytes": 47965,
+      "dimensions": [
+        706,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/assets.png",
+      "size_bytes": 196508,
+      "dimensions": [
+        487,
+        1152
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/home_dashboard.png",
+      "size_bytes": 211258,
+      "dimensions": [
+        487,
+        1105
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/maintenance_schedule.png",
+      "size_bytes": 188145,
+      "dimensions": [
+        487,
+        1105
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/asset_detail.png",
+      "size_bytes": 164113,
+      "dimensions": [
+        554,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "01_Design_References/Light/add_asset.png",
+      "size_bytes": 145454,
+      "dimensions": [
+        602,
+        1600
+      ],
+      "mode": "RGB",
+      "has_alpha": false
+    },
+    {
+      "path": "04_Stitch_HTML_Source/android_launcher_preview.html",
+      "size_bytes": 17337
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/assets_dark.html",
+      "size_bytes": 18662
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/home_dashboard_dark.html",
+      "size_bytes": 15982
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/asset_detail_dark.html",
+      "size_bytes": 12606
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/add_asset_dark.html",
+      "size_bytes": 13897
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/maintenance_schedule_dark.html",
+      "size_bytes": 22181
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Dark/splash_screen_warm_slate_dark.html",
+      "size_bytes": 8912
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/add_asset.html",
+      "size_bytes": 16127
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/asset_detail.html",
+      "size_bytes": 14280
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/assets.html",
+      "size_bytes": 21724
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/home_dashboard.html",
+      "size_bytes": 16383
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/maintenance_schedule.html",
+      "size_bytes": 24065
+    },
+    {
+      "path": "04_Stitch_HTML_Source/Light/splash_screen_light.html",
+      "size_bytes": 8985
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Dark/asset_laptop_dark.png",
+      "size_bytes": 19740,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Dark/asset_camera_dark.png",
+      "size_bytes": 37230,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Dark/asset_air_conditioner_dark.png",
+      "size_bytes": 26658,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Dark/maintenance_tools_dark.png",
+      "size_bytes": 42319,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Dark/asset_bicycle_dark.png",
+      "size_bytes": 55436,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/asset_laptop.png",
+      "size_bytes": 17238,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/asset_water_dispenser.png",
+      "size_bytes": 21365,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/asset_camera.png",
+      "size_bytes": 34023,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/asset_bicycle.png",
+      "size_bytes": 56937,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/asset_air_conditioner.png",
+      "size_bytes": 26551,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Asset_Illustrations/Light/maintenance_tools.png",
+      "size_bytes": 39861,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Navigation_Icons/Dark/nav_insights_dark.png",
+      "size_bytes": 1151,
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Navigation_Icons/Dark/nav_profile_dark.png",
+      "size_bytes": 1402,
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Navigation_Icons/Dark/nav_assets_dark.png",
+      "size_bytes": 964,
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Navigation_Icons/Dark/nav_schedule_dark.png",
+      "size_bytes": 1376,
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Navigation_Icons/Dark/nav_home_dark.png",
+      "size_bytes": 1460,
+      "dimensions": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Branding/caretendy_adaptive_foreground.png",
+      "size_bytes": 41607,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Branding/caretendy_monochrome_icon.png",
+      "size_bytes": 43076,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Branding/caretendy_app_icon_master.png",
+      "size_bytes": 92450,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Empty_States/empty_assets_dark.png",
+      "size_bytes": 18363,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "03_Assets/Empty_States/empty_assets_light.png",
+      "size_bytes": 18052,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "has_alpha": true
+    },
+    {
+      "path": "02_Design_System/light_caretendy_design.md",
+      "size_bytes": 10195
+    },
+    {
+      "path": "02_Design_System/dark_warm_slate_design.md",
+      "size_bytes": 9507
+    },
+    {
+      "path": "02_Design_System/light_slate_porcelain_design.md",
+      "size_bytes": 9238
+    }
+  ]
+}
