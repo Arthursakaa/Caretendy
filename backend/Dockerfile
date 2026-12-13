@@ -21,6 +21,9 @@ COPY --from=build /app/publish .
 
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV HttpsRedirection__Enabled=false
+ENV PORT=8080
 
-# Render injects PORT (default 10000); bind dynamically to 0.0.0.0:$PORT
-CMD ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-10000} dotnet Caretendy.Api.dll"]
+EXPOSE 8080
+
+# Bind dynamically to $PORT (8080 on ClawCloud Run, or injected PORT on other PaaS)
+CMD ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-8080} dotnet Caretendy.Api.dll"]
