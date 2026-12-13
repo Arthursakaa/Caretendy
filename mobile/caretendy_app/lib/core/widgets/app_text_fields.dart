@@ -21,6 +21,7 @@ class AppTextField extends StatelessWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.keyboardType,
+    this.textCapitalization = TextCapitalization.none,
     this.textInputAction,
     this.autofillHints,
     this.autovalidateMode = AutovalidateMode.onUserInteractionIfError,
@@ -48,6 +49,7 @@ class AppTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final TextInputType? keyboardType;
+  final TextCapitalization textCapitalization;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
   final AutovalidateMode autovalidateMode;
@@ -102,6 +104,7 @@ class AppTextField extends StatelessWidget {
           onChanged: onChanged,
           onFieldSubmitted: onFieldSubmitted,
           keyboardType: keyboardType,
+          textCapitalization: textCapitalization,
           textInputAction: textInputAction,
           autofillHints: autofillHints,
           autovalidateMode: autovalidateMode,
@@ -143,8 +146,10 @@ class PasswordField extends StatefulWidget {
     this.forceErrorText,
     this.validator,
     this.onSaved,
+    this.onChanged,
     this.onFieldSubmitted,
     this.textInputAction = TextInputAction.done,
+    this.autofillHints,
     this.isNewPassword = false,
     this.isRequired = true,
   });
@@ -157,8 +162,10 @@ class PasswordField extends StatefulWidget {
   final String? forceErrorText;
   final FormFieldValidator<String>? validator;
   final FormFieldSetter<String>? onSaved;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final TextInputAction textInputAction;
+  final Iterable<String>? autofillHints;
   final bool isNewPassword;
   final bool isRequired;
 
@@ -182,12 +189,15 @@ class _PasswordFieldState extends State<PasswordField> {
       forceErrorText: widget.forceErrorText,
       validator: widget.validator,
       onSaved: widget.onSaved,
+      onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,
       keyboardType: TextInputType.visiblePassword,
       textInputAction: widget.textInputAction,
-      autofillHints: widget.isNewPassword
-          ? const [AutofillHints.newPassword]
-          : const [AutofillHints.password],
+      autofillHints:
+          widget.autofillHints ??
+          (widget.isNewPassword
+              ? const [AutofillHints.newPassword]
+              : const [AutofillHints.password]),
       obscureText: _obscure,
       isRequired: widget.isRequired,
       suffixIcon: IconButton(

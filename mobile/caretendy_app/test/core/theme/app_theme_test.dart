@@ -1,5 +1,6 @@
 import 'package:caretendy_app/app/app.dart';
 import 'package:caretendy_app/core/constants/app_assets.dart';
+import 'package:caretendy_app/core/theme/design_system_preview.dart';
 import 'package:caretendy_app/core/theme/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -101,7 +102,10 @@ void main() {
         final semantics = tester.ensureSemantics();
         try {
           await tester.pumpWidget(
-            const CaretendyApp(initialThemeMode: ThemeMode.light),
+            const CaretendyApp(
+              initialThemeMode: ThemeMode.light,
+              home: DesignSystemPreviewScreen(),
+            ),
           );
           await tester.pumpAndSettle();
 

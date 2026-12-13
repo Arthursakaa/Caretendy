@@ -1,33 +1,87 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme/theme.dart';
-import '../core/theme/design_system_preview.dart';
+import '../features/auth/data/auth_repository.dart';
+import '../features/auth/presentation/auth_provider.dart';
+import 'app_routes.dart';
+import 'router.dart';
 
 /// Root widget for the Caretendy Android application.
-class CaretendyApp extends StatelessWidget {
+class CaretendyApp extends StatefulWidget {
   const CaretendyApp({
     super.key,
     this.initialThemeMode = ThemeMode.system,
+    this.authRepository,
+    this.initialLocation = AppRoutes.splash,
     this.home,
   });
 
   final ThemeMode initialThemeMode;
+  final AuthRepository? authRepository;
+  final String initialLocation;
+
+  /// Optional override used by isolated widget tests (e.g. Design System preview).
   final Widget? home;
 
   @override
+  State<CaretendyApp> createState() => _CaretendyAppState();
+}
+
+class _CaretendyAppState extends State<CaretendyApp> {
+  late final ThemeProvider _themeProvider;
+  late final AuthProvider _authProvider;
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _themeProvider = ThemeProvider(initialMode: widget.initialThemeMode);
+    _authProvider = AuthProvider(
+      repository: widget.authRepository ?? MockAuthRepository(),
+    );
+    _router = createAppRouter(
+      _authProvider,
+      initialLocation: widget.initialLocation,
+    );
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    _authProvider.dispose();
+    _themeProvider.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<ThemeProvider>(
-      create: (_) => ThemeProvider(initialMode: initialThemeMode),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<ThemeProvider>.value(value: _themeProvider),
+        ChangeNotifierProvider<AuthProvider>.value(value: _authProvider),
+      ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {
-          return MaterialApp(
+          if (widget.home != null) {
+            return MaterialApp(
+              title: 'Caretendy',
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              themeMode: themeProvider.themeMode,
+              home: widget.home,
+            );
+          }
+
+          return MaterialApp.router(
             title: 'Caretendy',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: themeProvider.themeMode,
-            home: home ?? const DesignSystemPreviewScreen(),
+            routerConfig: _router,
           );
         },
       ),
