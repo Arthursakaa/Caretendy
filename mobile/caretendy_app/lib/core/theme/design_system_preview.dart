@@ -3,13 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../constants/app_assets.dart';
-import '../widgets/app_pressable.dart';
-import '../widgets/caretendy_nav_icon.dart';
+import '../widgets/widgets.dart';
 import 'theme.dart';
 
-/// Design system verification surface for Caretendy v2.0 ("Tactile Logbook"):
-/// Warm Stone & Terracotta Light/Dark themes, Bricolage Grotesque + Onest
-/// typography, Concept B Care Signature mark, and Terracotta duotone nav SVGs.
+/// Interactive Design System & Reusable Component Gallery for Caretendy v2.0
+/// ("Tactile Logbook": Warm Stone & Terracotta, Bricolage Grotesque + Onest).
 class DesignSystemPreviewScreen extends StatefulWidget {
   const DesignSystemPreviewScreen({super.key});
 
@@ -20,6 +18,26 @@ class DesignSystemPreviewScreen extends StatefulWidget {
 
 class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
   CaretendyNavDestination _selectedDestination = CaretendyNavDestination.home;
+  int _selectedFilterIndex = 0;
+  int _selectedCategoryIndex = 0;
+  bool _taskCompleted = false;
+
+  final _searchController = TextEditingController();
+  final _costController = TextEditingController(text: '150000');
+
+  static const _filters = <String>['All', 'Electronics', 'Home', 'Vehicles'];
+  static const _categories = <(String, IconData)>[
+    ('Electronics', Icons.laptop_mac_outlined),
+    ('Home', Icons.home_outlined),
+    ('Vehicles', Icons.pedal_bike_outlined),
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _costController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +122,8 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
               style: AppTypography.body.copyWith(color: colors.textSecondary),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            // Featured Tactile Highlight Card (uses surfaceWarm + warmAccent)
+
+            // Featured Tactile Highlight Card
             Container(
               padding: AppSpacing.cardPadding,
               decoration: BoxDecoration(
@@ -125,10 +144,9 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
                           letterSpacing: 0.8,
                         ),
                       ),
-                      _StatusPill(
-                        label: 'Due soon',
-                        foreground: colors.statusDueSoon,
-                        background: colors.surface,
+                      StatusBadge(
+                        status: CareStatus.dueSoon,
+                        backgroundColor: colors.surface,
                       ),
                     ],
                   ),
@@ -150,52 +168,25 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: AppPressable(
+                        child: PrimaryButton(
                           key: const ValueKey<String>('preview-primary-btn'),
-                          borderRadius: AppRadius.control,
-                          onPressed: () {},
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const EdgeInsets.symmetric(
-                              vertical: AppSpacing.md,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.actionPrimary,
-                              borderRadius: AppRadius.control,
-                            ),
-                            child: Text(
-                              'Record care',
-                              style: AppTypography.labelLarge.copyWith(
-                                color: colors.onActionPrimary,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
+                          label: 'Record care',
+                          onPressed: () async {
+                            await ConfirmDialog.show(
+                              context,
+                              title: 'Record maintenance?',
+                              message: 'Mark "Clean fan and ventilation" as completed for today.',
+                              confirmLabel: 'Mark done',
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
-                        child: AppPressable(
+                        child: SecondaryButton(
                           key: const ValueKey<String>('preview-secondary-btn'),
-                          borderRadius: AppRadius.control,
+                          label: 'Details',
                           onPressed: () {},
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const EdgeInsets.symmetric(
-                              vertical: AppSpacing.md,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.surface,
-                              borderRadius: AppRadius.control,
-                            ),
-                            child: Text(
-                              'Details',
-                              style: AppTypography.labelLarge.copyWith(
-                                color: colors.textPrimary,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
                         ),
                       ),
                     ],
@@ -204,106 +195,149 @@ class _DesignSystemPreviewScreenState extends State<DesignSystemPreviewScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            _SectionBlock(
-              title: 'Surface & Accent Ramp',
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  _TokenSwatch(label: 'Canvas', color: colors.background),
-                  _TokenSwatch(label: 'Surface', color: colors.surface),
-                  _TokenSwatch(
-                    label: 'Elevated',
-                    color: colors.surfaceElevated,
-                  ),
-                  _TokenSwatch(label: 'Warm', color: colors.surfaceWarm),
-                  _TokenSwatch(label: 'Terracotta', color: colors.warmAccent),
-                ],
+
+            // Filter Chips + Asset Card
+            SectionHeader(
+              title: 'Assets & Filters',
+              trailingLabel: 'See all',
+              onTrailingPressed: () {},
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SizedBox(
+              height: AppSpacing.minTouchTarget,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _filters.length,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(width: AppSpacing.sm),
+                itemBuilder: (context, index) => AppFilterChip(
+                  label: _filters[index],
+                  selected: _selectedFilterIndex == index,
+                  onTap: () => setState(() => _selectedFilterIndex = index),
+                ),
               ),
             ),
+            const SizedBox(height: AppSpacing.md),
+            AssetCard(
+              name: 'ASUS Vivobook Laptop',
+              category: 'Electronics',
+              nextCareLabel: 'Next: Clean fan • Dec 18',
+              status: CareStatus.dueSoon,
+              thumbnailAssetPath: AppAssets.assetLaptop(brightness),
+              onTap: () {},
+            ),
             const SizedBox(height: AppSpacing.xxl),
+
+            // Schedule List Tile
+            SectionHeader(
+              title: 'Schedule Tiles',
+              leadingDotColor: colors.statusDueToday,
+              trailingLabel: '2 tasks',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            ScheduleListTile(
+              title: 'Clean AC filter',
+              assetName: 'Living Room AC',
+              dueLabel: 'Due today',
+              status: CareStatus.dueToday,
+              isHighlighted: !_taskCompleted,
+              isCompleted: _taskCompleted,
+              thumbnailAssetPath: AppAssets.assetAirConditioner(brightness),
+              onToggleComplete: (value) {
+                setState(() => _taskCompleted = value);
+              },
+              onTap: () {},
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            ScheduleListTile(
+              title: 'Check tire pressure & chain',
+              assetName: 'Polygon Road Bike',
+              dueLabel: 'Overdue by 2 days',
+              status: CareStatus.overdue,
+              thumbnailAssetPath: AppAssets.assetBicycle(brightness),
+              onTap: () {},
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
+            // Category Selector Grid
+            const SectionHeader(title: 'Category Selector'),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: List.generate(_categories.length, (index) {
+                final (label, icon) = _categories[index];
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      right: index < _categories.length - 1 ? AppSpacing.sm : 0,
+                    ),
+                    child: CategoryTile(
+                      label: label,
+                      icon: icon,
+                      selected: _selectedCategoryIndex == index,
+                      onTap: () {
+                        setState(() => _selectedCategoryIndex = index);
+                      },
+                    ),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
+            // Form Inputs
             _SectionBlock(
-              title: 'Bricolage Grotesque + Onest',
+              title: 'Form Inputs',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Keep What Matters in Good Shape.',
-                    style: AppTypography.titleSmall.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    'Warm humanist headings paired with crisp Onest UI body copy and aligned tabular numerals.',
-                    style: AppTypography.body.copyWith(
-                      color: colors.textSecondary,
-                    ),
+                  SearchField(
+                    controller: _searchController,
+                    hintText: 'Search assets or schedules',
+                    onClear: () => setState(() {}),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Divider(color: colors.divider),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total maintenance cost',
-                        style: AppTypography.body.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                      Text(
-                        'Rp150,000',
-                        style: AppTypography.tabular(
-                          AppTypography.titleSmall.copyWith(
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
+                  MoneyInputField(
+                    label: 'Maintenance cost',
+                    controller: _costController,
+                    helperText: 'Logged in IDR with tabular numerals.',
                   ),
                 ],
               ),
             ),
             const SizedBox(height: AppSpacing.xxl),
-            _SectionBlock(
+
+            // Semantic Statuses
+            const _SectionBlock(
               title: 'Semantic Statuses',
               child: Wrap(
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  _StatusPill(
-                    label: 'Overdue',
-                    foreground: colors.statusOverdue,
-                    background: colors.statusOverdueContainer,
-                  ),
-                  _StatusPill(
-                    label: 'Due today',
-                    foreground: colors.statusDueToday,
-                    background: colors.statusDueTodayContainer,
-                  ),
-                  _StatusPill(
-                    label: 'Due soon',
-                    foreground: colors.statusDueSoon,
-                    background: colors.statusDueSoonContainer,
-                  ),
-                  _StatusPill(
-                    label: 'Upcoming',
-                    foreground: colors.statusUpcoming,
-                    background: colors.statusUpcomingContainer,
-                  ),
-                  _StatusPill(
-                    label: 'Completed',
-                    foreground: colors.statusCompleted,
-                    background: colors.statusCompletedContainer,
-                  ),
+                  StatusBadge(status: CareStatus.overdue),
+                  StatusBadge(status: CareStatus.dueToday),
+                  StatusBadge(status: CareStatus.dueSoon),
+                  StatusBadge(status: CareStatus.upcoming),
+                  StatusBadge(status: CareStatus.completed),
+                  StatusBadge(status: CareStatus.inactive),
                 ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
+            // Empty State Preview
+            _SectionBlock(
+              title: 'Empty State',
+              child: EmptyState(
+                title: 'No assets yet',
+                message: 'Add your first personal asset to start tracking care schedules.',
+                actionLabel: 'Add asset',
+                onAction: () {},
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: _PreviewBottomNav(
+      bottomNavigationBar: CaretendyBottomNav(
         selected: _selectedDestination,
         onSelected: (destination) {
           setState(() => _selectedDestination = destination);
@@ -394,165 +428,6 @@ class _SectionBlock extends StatelessWidget {
           child: child,
         ),
       ],
-    );
-  }
-}
-
-class _TokenSwatch extends StatelessWidget {
-  const _TokenSwatch({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 52,
-          height: AppSpacing.space40,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: AppRadius.control,
-            border: Border.all(color: colors.border),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          label,
-          style: AppTypography.caption.copyWith(color: colors.textSecondary),
-        ),
-      ],
-    );
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  const _StatusPill({
-    required this.label,
-    required this.foreground,
-    required this.background,
-  });
-
-  final String label;
-  final Color foreground;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: AppRadius.control,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(
-              color: foreground,
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.xs),
-          Text(label, style: AppTypography.label.copyWith(color: foreground)),
-        ],
-      ),
-    );
-  }
-}
-
-class _PreviewBottomNav extends StatelessWidget {
-  const _PreviewBottomNav({required this.selected, required this.onSelected});
-
-  final CaretendyNavDestination selected;
-  final ValueChanged<CaretendyNavDestination> onSelected;
-
-  static const _labels = <CaretendyNavDestination, String>{
-    CaretendyNavDestination.home: 'Home',
-    CaretendyNavDestination.assets: 'Assets',
-    CaretendyNavDestination.schedule: 'Schedule',
-    CaretendyNavDestination.insights: 'Insights',
-    CaretendyNavDestination.profile: 'Profile',
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.navBackground,
-        border: Border(top: BorderSide(color: colors.border)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: CaretendyNavDestination.values.map((destination) {
-              final isSelected = destination == selected;
-              final label = _labels[destination]!;
-              return Expanded(
-                child: AppPressable(
-                  key: ValueKey<String>('nav-${destination.name}'),
-                  isSelected: isSelected,
-                  borderRadius: AppRadius.cardCompact,
-                  onPressed: () => onSelected(destination),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                      vertical: AppSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? colors.navActiveIndicator
-                          : Colors.transparent,
-                      borderRadius: AppRadius.cardCompact,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CaretendyNavIcon(
-                          destination: destination,
-                          isActive: isSelected,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.caption.copyWith(
-                            fontWeight: isSelected
-                                ? FontWeight.w600
-                                : FontWeight.w500,
-                            color: isSelected
-                                ? colors.navActiveLabel
-                                : colors.navInactiveLabel,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ),
-      ),
     );
   }
 }

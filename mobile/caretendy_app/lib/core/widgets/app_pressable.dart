@@ -86,6 +86,7 @@ class _AppPressableState extends State<AppPressable> {
     }
 
     return Semantics(
+      container: true,
       button: true,
       enabled: _interactive,
       selected: widget.isSelected,
