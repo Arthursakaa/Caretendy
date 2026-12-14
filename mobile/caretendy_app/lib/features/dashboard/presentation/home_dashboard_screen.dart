@@ -1,3 +1,5 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +13,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../assets/domain/asset_item.dart';
 import '../../assets/presentation/assets_provider.dart';
 import '../../auth/presentation/auth_provider.dart';
+import '../../schedules/presentation/schedules_provider.dart';
 
 /// Caretendy Home Dashboard (`home_dashboard.png` & `UX_FLOW.md` §4).
 class HomeDashboardScreen extends StatefulWidget {
@@ -27,6 +30,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<AssetsProvider>().loadAssets();
+      context.read<SchedulesProvider>().loadSchedules();
     });
   }
 
@@ -101,7 +105,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final colors = context.colors;
 
     if (assetsProvider.isLoading && !assetsProvider.hasLoaded) {
-      return const LoadingState(message: 'Loading your care logbook...');
+      return const CardListSkeleton(showHeroSummary: true, itemCount: 3);
     }
 
     if (assetsProvider.errorMessage != null && !assetsProvider.hasLoaded) {
@@ -266,98 +270,200 @@ class _DashboardSummaryBanner extends StatelessWidget {
         : colors.onActionPrimary.withValues(alpha: 0.18);
     final ctaBg = isDark ? colors.actionPrimary : colors.background;
     final ctaFg = isDark ? colors.onActionPrimary : colors.textPrimary;
+    final onTrackCount = (activeAssetCount - dueSoonCount).clamp(
+      0,
+      activeAssetCount,
+    );
+    final healthPercent = activeAssetCount > 0
+        ? ((onTrackCount / activeAssetCount) * 100).round()
+        : 100;
+    final ringTrackColor = isDark
+        ? colors.border
+        : colors.onActionPrimary.withValues(alpha: 0.2);
+    final ringFillColor = dueSoonCount == 0
+        ? colors.statusCompleted
+        : colors.warmAccent;
+    final disableAnim = MediaQuery.disableAnimationsOf(context);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.lg,
-      ),
+    final card = Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: cardBg,
+        gradient: isDark
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colors.surfaceElevated, colors.surface],
+              )
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.brandPrimary,
+                  colors.brandPrimary.withValues(alpha: 0.92),
+                ],
+              ),
         borderRadius: AppRadius.card,
         border: isDark ? Border.all(color: colors.border) : null,
       ),
-      child: Row(
+      child: Column(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$activeAssetCount',
-                  style: AppTypography.tabular(
-                    AppTypography.title.copyWith(color: primaryText),
+          Row(
+            children: [
+              // Care Health Ring
+              Semantics(
+                label: 'Care health score $healthPercent percent on track',
+                child: SizedBox(
+                  width: 56,
+                  height: 56,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      PieChart(
+                        PieChartData(
+                          startDegreeOffset: -90,
+                          sectionsSpace: 0,
+                          centerSpaceRadius: 21,
+                          pieTouchData: PieTouchData(enabled: false),
+                          sections: [
+                            PieChartSectionData(
+                              value: healthPercent.toDouble().clamp(1, 100),
+                              color: ringFillColor,
+                              radius: 6,
+                              showTitle: false,
+                            ),
+                            if (healthPercent < 100)
+                              PieChartSectionData(
+                                value: (100 - healthPercent).toDouble(),
+                                color: ringTrackColor,
+                                radius: 6,
+                                showTitle: false,
+                              ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        '$healthPercent%',
+                        style: AppTypography.tabular(
+                          AppTypography.caption.copyWith(
+                            color: primaryText,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  'Active Assets',
-                  style: AppTypography.caption.copyWith(color: secondaryText),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 1,
-            height: 36,
-            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            color: dividerColor,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$dueSoonCount',
-                  style: AppTypography.tabular(
-                    AppTypography.title.copyWith(
-                      color: dueSoonCount > 0 && isDark
-                          ? colors.warmAccent
-                          : primaryText,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Due Soon',
-                  style: AppTypography.caption.copyWith(color: secondaryText),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          AppPressable(
-            key: const ValueKey<String>('home-add-asset-btn'),
-            onPressed: onAddAsset,
-            borderRadius: AppRadius.full,
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
               ),
-              decoration: BoxDecoration(
-                color: ctaBg,
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$activeAssetCount',
+                      style: AppTypography.tabular(
+                        AppTypography.title.copyWith(color: primaryText),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Active Assets',
+                      style: AppTypography.caption.copyWith(
+                        color: secondaryText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: 1,
+                height: 36,
+                margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                color: dividerColor,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$dueSoonCount',
+                      style: AppTypography.tabular(
+                        AppTypography.title.copyWith(
+                          color: dueSoonCount > 0 && isDark
+                              ? colors.warmAccent
+                              : primaryText,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Due Soon',
+                      style: AppTypography.caption.copyWith(
+                        color: secondaryText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Divider(height: 1, color: dividerColor),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  dueSoonCount == 0
+                      ? 'All assets on track'
+                      : '$dueSoonCount ${dueSoonCount == 1 ? 'item needs' : 'items need'} attention',
+                  style: AppTypography.caption.copyWith(
+                    color: secondaryText,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              AppPressable(
+                key: const ValueKey<String>('home-add-asset-btn'),
+                onPressed: onAddAsset,
                 borderRadius: AppRadius.full,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.add_rounded, size: 18, color: ctaFg),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    'Add asset',
-                    style: AppTypography.labelLarge.copyWith(
-                      color: ctaFg,
-                      fontWeight: FontWeight.w600,
-                    ),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
                   ),
-                ],
+                  decoration: BoxDecoration(
+                    color: ctaBg,
+                    borderRadius: AppRadius.full,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.add_rounded, size: 18, color: ctaFg),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(
+                        'Add asset',
+                        style: AppTypography.labelLarge.copyWith(
+                          color: ctaFg,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ],
       ),
     );
+
+    if (disableAnim) return card;
+    return card
+        .animate()
+        .fadeIn(duration: AppMotion.normal)
+        .slideY(begin: 0.04, end: 0, duration: AppMotion.normal);
   }
 }
 

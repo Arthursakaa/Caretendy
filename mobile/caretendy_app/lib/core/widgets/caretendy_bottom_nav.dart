@@ -13,10 +13,12 @@ class CaretendyBottomNav extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelected,
+    this.scheduleBadgeCount = 0,
   });
 
   final CaretendyNavDestination selected;
   final ValueChanged<CaretendyNavDestination> onSelected;
+  final int scheduleBadgeCount;
 
   static const _labels = <CaretendyNavDestination, String>{
     CaretendyNavDestination.home: 'Home',
@@ -47,10 +49,16 @@ class CaretendyBottomNav extends StatelessWidget {
             children: CaretendyNavDestination.values.map((destination) {
               final isSelected = destination == selected;
               final label = _labels[destination]!;
+              final showBadge =
+                  destination == CaretendyNavDestination.schedule &&
+                  scheduleBadgeCount > 0;
               return Expanded(
                 child: AppPressable(
                   key: ValueKey<String>('nav-${destination.name}'),
                   isSelected: isSelected,
+                  semanticLabel: showBadge
+                      ? '$label, $scheduleBadgeCount urgent'
+                      : label,
                   borderRadius: AppRadius.cardCompact,
                   onPressed: () => onSelected(destination),
                   child: AnimatedContainer(
@@ -70,9 +78,52 @@ class CaretendyBottomNav extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CaretendyNavIcon(
-                          destination: destination,
-                          isActive: isSelected,
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            CaretendyNavIcon(
+                              destination: destination,
+                              isActive: isSelected,
+                            ),
+                            if (showBadge)
+                              Positioned(
+                                right: -8,
+                                top: -4,
+                                child: ExcludeSemantics(
+                                  child: Container(
+                                    constraints: const BoxConstraints(
+                                      minWidth: 16,
+                                      minHeight: 16,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: colors.statusOverdue,
+                                      borderRadius: AppRadius.full,
+                                      border: Border.all(
+                                        color: colors.navBackground,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      scheduleBadgeCount > 9
+                                          ? '9+'
+                                          : '$scheduleBadgeCount',
+                                      style: AppTypography.tabular(
+                                        AppTypography.caption.copyWith(
+                                          fontSize: 10,
+                                          height: 1.1,
+                                          fontWeight: FontWeight.w700,
+                                          color: colors.onActionPrimary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                         const SizedBox(height: 2),
                         Text(

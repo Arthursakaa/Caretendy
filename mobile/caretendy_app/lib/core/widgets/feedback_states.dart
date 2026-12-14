@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../constants/app_assets.dart';
 import '../theme/theme.dart';
@@ -218,6 +219,112 @@ class LoadingState extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Warm-toned shimmer skeleton for list-based screens (Assets, Schedule,
+/// Insights) replacing plain centered spinners during initial loads.
+class CardListSkeleton extends StatelessWidget {
+  const CardListSkeleton({
+    super.key,
+    this.itemCount = 4,
+    this.showHeroSummary = false,
+  });
+
+  final int itemCount;
+  final bool showHeroSummary;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final disableAnim = MediaQuery.disableAnimationsOf(context);
+
+    return Semantics(
+      liveRegion: true,
+      label: 'Loading content',
+      child: Skeletonizer(
+        enabled: true,
+        effect: ShimmerEffect(
+          baseColor: colors.surfaceElevated,
+          highlightColor: disableAnim
+              ? colors.surfaceElevated
+              : colors.surfaceWarm,
+          duration: disableAnim
+              ? const Duration(milliseconds: 1)
+              : const Duration(milliseconds: 1200),
+        ),
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: AppSpacing.screenAll,
+          children: [
+            if (showHeroSummary) ...[
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: AppRadius.card,
+                  border: Border.all(color: colors.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('TOTAL CARE SPENDING', style: AppTypography.caption),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text('Rp 1.250.000', style: AppTypography.displayMobile),
+                    const SizedBox(height: AppSpacing.lg),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'This month: Rp 450.000',
+                            style: AppTypography.bodySmall,
+                          ),
+                        ),
+                        Text('12 logs', style: AppTypography.bodySmall),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+            ],
+            for (var i = 0; i < itemCount; i++) ...[
+              Container(
+                padding: AppSpacing.cardPadding,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: AppRadius.card,
+                  border: Border.all(color: colors.border),
+                ),
+                child: Row(
+                  children: [
+                    Bone.square(size: 52, borderRadius: AppRadius.cardCompact),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Personal Asset Item Title',
+                            style: AppTypography.cardTitle,
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            'Electronics • Next care in 12 days',
+                            style: AppTypography.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (i < itemCount - 1) const SizedBox(height: AppSpacing.md),
+            ],
+          ],
         ),
       ),
     );

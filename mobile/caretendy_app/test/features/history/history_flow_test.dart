@@ -167,6 +167,11 @@ void main() {
 
           await tester.tap(find.text('Delete'));
           await tester.pumpAndSettle();
+          await tester.scrollUntilVisible(
+            find.text('Rp355,000'),
+            -240,
+            scrollable: find.byType(Scrollable).first,
+          );
           expect(find.text('Rp355,000'), findsOneWidget);
         } finally {
           semantics.dispose();

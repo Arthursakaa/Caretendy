@@ -1,5 +1,6 @@
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -47,29 +48,10 @@ class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final brightness = Theme.of(context).brightness;
     final provider = context.watch<HistoryProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: AppSpacing.lg,
-        title: Row(
-          children: [
-            SvgPicture.asset(
-              AppAssets.brandMarkSvg(brightness),
-              width: AppSpacing.xxxl,
-              height: AppSpacing.xxxl,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              'Caretendy',
-              style: AppTypography.title.copyWith(color: colors.textPrimary),
-            ),
-          ],
-        ),
-      ),
       body: SafeArea(child: _buildBody(context, provider, brightness)),
     );
   }
@@ -82,7 +64,7 @@ class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
     final colors = context.colors;
 
     if (provider.isLoading && !provider.hasLoaded) {
-      return const LoadingState(message: 'Loading maintenance history...');
+      return const CardListSkeleton(showHeroSummary: true, itemCount: 4);
     }
 
     if (provider.errorMessage != null && !provider.hasLoaded) {
@@ -132,6 +114,21 @@ class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
             logCount: provider.logCount,
             isFiltered: provider.selectedAssetId != null,
           ),
+
+          // 6-Month Spending Bar Chart (fl_chart)
+          if (provider.totalSpending > 0) ...[
+            const SizedBox(height: AppSpacing.lg),
+            _MonthlySpendingChartCard(
+              months: provider.monthlySpendingLast6Months,
+            ),
+          ],
+
+          // Asset Spending Breakdown
+          if (provider.spendingByAsset.length > 1 &&
+              provider.selectedAssetId == null) ...[
+            const SizedBox(height: AppSpacing.lg),
+            _SpendingBreakdownCard(items: provider.spendingByAsset),
+          ],
 
           // Asset Filter Chips
           if (filterableAssets.isNotEmpty) ...[
@@ -337,7 +334,7 @@ class _MaintenanceLogCard extends StatelessWidget {
                       excludeFromSemantics: true,
                     )
                   : Icon(
-                      Icons.build_outlined,
+                      LucideIcons.wrench,
                       size: 20,
                       color: colors.warmAccent,
                     ),
@@ -401,6 +398,232 @@ class _MaintenanceLogCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _MonthlySpendingChartCard extends StatelessWidget {
+  const _MonthlySpendingChartCard({required this.months});
+
+  final List<({String label, int total, bool isCurrentMonth})> months;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final maxVal = months.fold<int>(
+      0,
+      (prev, item) => item.total > prev ? item.total : prev,
+    );
+    final maxY = maxVal > 0 ? (maxVal * 1.25) : 100.0;
+
+    return Semantics(
+      label: 'Monthly care spending chart for the last 6 months',
+      child: Container(
+        key: const ValueKey<String>('insights-spending-chart'),
+        padding: AppSpacing.cardPadding,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: AppRadius.card,
+          border: Border.all(color: colors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '6-Month Spending Trend',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.cardTitle.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(
+                  'Monthly',
+                  style: AppTypography.caption.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            SizedBox(
+              height: 148,
+              child: BarChart(
+                BarChartData(
+                  maxY: maxY,
+                  minY: 0,
+                  alignment: BarChartAlignment.spaceAround,
+                  gridData: FlGridData(
+                    show: true,
+                    drawVerticalLine: false,
+                    horizontalInterval: maxY / 3,
+                    getDrawingHorizontalLine: (_) => FlLine(
+                      color: colors.divider,
+                      strokeWidth: 1,
+                      dashArray: [4, 4],
+                    ),
+                  ),
+                  borderData: FlBorderData(show: false),
+                  titlesData: FlTitlesData(
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    leftTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 24,
+                        getTitlesWidget: (value, meta) {
+                          final idx = value.toInt();
+                          if (idx < 0 || idx >= months.length) {
+                            return const SizedBox.shrink();
+                          }
+                          final item = months[idx];
+                          return Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xs),
+                            child: Text(
+                              item.label,
+                              style: AppTypography.caption.copyWith(
+                                color: item.isCurrentMonth
+                                    ? colors.warmAccent
+                                    : colors.textSecondary,
+                                fontWeight: item.isCurrentMonth
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  barTouchData: BarTouchData(
+                    enabled: true,
+                    touchTooltipData: BarTouchTooltipData(
+                      getTooltipColor: (_) => colors.brandPrimary,
+                      tooltipBorderRadius: AppRadius.control,
+                      getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                        final item = months[group.x];
+                        return BarTooltipItem(
+                          '${item.label}\n${AppFormatters.idr(item.total)}',
+                          AppTypography.tabular(
+                            AppTypography.caption.copyWith(
+                              color: colors.onActionPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  barGroups: List.generate(months.length, (i) {
+                    final item = months[i];
+                    return BarChartGroupData(
+                      x: i,
+                      barRods: [
+                        BarChartRodData(
+                          toY: item.total.toDouble(),
+                          width: 22,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(6),
+                          ),
+                          color: item.isCurrentMonth
+                              ? colors.warmAccent
+                              : colors.warmAccent.withValues(alpha: 0.32),
+                        ),
+                      ],
+                    );
+                  }),
+                ),
+                duration: AppMotion.effective(context, AppMotion.normal),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SpendingBreakdownCard extends StatelessWidget {
+  const _SpendingBreakdownCard({required this.items});
+
+  final List<({String assetName, int total, double ratio})> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return Container(
+      key: const ValueKey<String>('insights-spending-breakdown'),
+      padding: AppSpacing.cardPadding,
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: AppRadius.card,
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Top Assets by Care Cost',
+            style: AppTypography.cardTitle.copyWith(color: colors.textPrimary),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          for (var i = 0; i < items.length; i++) ...[
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    items[i].assetName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(
+                  '${AppFormatters.idr(items[i].total)} (${(items[i].ratio * 100).round()}%)',
+                  style: AppTypography.tabular(
+                    AppTypography.caption.copyWith(
+                      color: colors.textSecondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            ClipRRect(
+              borderRadius: AppRadius.full,
+              child: LinearProgressIndicator(
+                value: items[i].ratio.clamp(0.04, 1.0),
+                minHeight: 7,
+                backgroundColor: colors.surfaceElevated,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  i == 0
+                      ? colors.warmAccent
+                      : colors.warmAccent.withValues(alpha: 0.45),
+                ),
+              ),
+            ),
+            if (i < items.length - 1) const SizedBox(height: AppSpacing.md),
+          ],
+        ],
       ),
     );
   }

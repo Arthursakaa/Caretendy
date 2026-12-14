@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme.dart';
@@ -13,7 +15,8 @@ class AssetCard extends StatelessWidget {
     this.nextCareLabel,
     this.status,
     this.thumbnailAssetPath,
-    this.fallbackIcon = Icons.inventory_2_outlined,
+    this.fallbackIcon = LucideIcons.package,
+    this.heroTag,
     this.onTap,
   });
 
@@ -23,6 +26,7 @@ class AssetCard extends StatelessWidget {
   final CareStatus? status;
   final String? thumbnailAssetPath;
   final IconData fallbackIcon;
+  final Object? heroTag;
   final VoidCallback? onTap;
 
   @override
@@ -43,6 +47,7 @@ class AssetCard extends StatelessWidget {
             assetPath: thumbnailAssetPath,
             fallbackIcon: fallbackIcon,
             size: 56,
+            heroTag: heroTag,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
@@ -225,106 +230,128 @@ class ScheduleListTile extends StatelessWidget {
       ),
     );
 
-    return Container(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: AppRadius.card,
-        border: Border.all(color: borderColor),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          if (onToggleComplete != null)
-            Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.xs),
-              child: AppPressable(
-                borderRadius: AppRadius.control,
-                semanticLabel: isCompleted
-                    ? 'Mark $title as incomplete'
-                    : 'Mark $title as completed',
-                isSelected: isCompleted,
-                onPressed: () => onToggleComplete!(!isCompleted),
-                child: Center(
-                  child: AnimatedContainer(
-                    duration: AppMotion.effective(context, AppMotion.fast),
-                    curve: AppMotion.standardCurve,
-                    width: 22,
-                    height: 22,
-                    decoration: BoxDecoration(
-                      color: isCompleted
-                          ? colors.statusCompleted
-                          : colors.surface,
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: isCompleted
-                            ? colors.statusCompleted
-                            : colors.textDisabled,
-                        width: 1.5,
-                      ),
-                    ),
-                    child: isCompleted
-                        ? Icon(
-                            Icons.check_rounded,
-                            size: 16,
-                            color: colors.onActionPrimary,
-                          )
-                        : null,
-                  ),
-                ),
-              ),
-            )
-          else
-            const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            child: onTap != null
-                ? AppPressable(
-                    onPressed: onTap,
-                    borderRadius: AppRadius.card,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.xs,
-                        AppSpacing.md,
-                        AppSpacing.lg,
-                        AppSpacing.md,
-                      ),
-                      child: Row(
-                        children: [
-                          if (thumbnailAssetPath != null) ...[
-                            _AssetThumbnail(
-                              assetPath: thumbnailAssetPath,
-                              fallbackIcon: Icons.build_outlined,
-                              size: 40,
+    final effectiveStatus = isCompleted ? CareStatus.completed : status;
+    final accentColor = switch (effectiveStatus) {
+      CareStatus.overdue => colors.statusOverdue,
+      CareStatus.dueToday => colors.statusDueToday,
+      CareStatus.dueSoon => colors.statusDueSoon,
+      CareStatus.upcoming => colors.statusUpcoming,
+      CareStatus.completed => colors.statusCompleted,
+      CareStatus.inactive => colors.textDisabled,
+    };
+
+    return ClipRRect(
+      borderRadius: AppRadius.card,
+      child: Container(
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: AppRadius.card,
+          border: Border.all(color: borderColor),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(width: 4, color: accentColor),
+              if (onToggleComplete != null)
+                Padding(
+                  padding: const EdgeInsets.only(left: AppSpacing.xs),
+                  child: Center(
+                    child: AppPressable(
+                      borderRadius: AppRadius.control,
+                      enableHaptics: false,
+                      semanticLabel: isCompleted
+                          ? 'Mark $title as incomplete'
+                          : 'Mark $title as completed',
+                      isSelected: isCompleted,
+                      onPressed: () {
+                        HapticFeedback.mediumImpact();
+                        onToggleComplete!(!isCompleted);
+                      },
+                      child: Center(
+                        child: AnimatedContainer(
+                          duration: AppMotion.effective(context, AppMotion.fast),
+                          curve: AppMotion.standardCurve,
+                          width: 22,
+                          height: 22,
+                          decoration: BoxDecoration(
+                            color: isCompleted
+                                ? colors.statusCompleted
+                                : colors.surface,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: isCompleted
+                                  ? colors.statusCompleted
+                                  : colors.textDisabled,
+                              width: 1.5,
                             ),
-                            const SizedBox(width: AppSpacing.md),
-                          ],
-                          bodyContent,
-                        ],
+                          ),
+                          child: isCompleted
+                              ? Icon(
+                                  Icons.check_rounded,
+                                  size: 16,
+                                  color: colors.onActionPrimary,
+                                )
+                              : null,
+                        ),
                       ),
                     ),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.xs,
-                      AppSpacing.md,
-                      AppSpacing.lg,
-                      AppSpacing.md,
-                    ),
-                    child: Row(
-                      children: [
-                        if (thumbnailAssetPath != null) ...[
-                          _AssetThumbnail(
-                            assetPath: thumbnailAssetPath,
-                            fallbackIcon: Icons.build_outlined,
-                            size: 40,
-                          ),
-                          const SizedBox(width: AppSpacing.md),
-                        ],
-                        bodyContent,
-                      ],
-                    ),
                   ),
+                )
+              else
+                const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: onTap != null
+                    ? AppPressable(
+                        onPressed: onTap,
+                        borderRadius: AppRadius.card,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.xs,
+                            AppSpacing.md,
+                            AppSpacing.lg,
+                            AppSpacing.md,
+                          ),
+                          child: Row(
+                            children: [
+                              if (thumbnailAssetPath != null) ...[
+                                _AssetThumbnail(
+                                  assetPath: thumbnailAssetPath,
+                                  fallbackIcon: LucideIcons.wrench,
+                                  size: 40,
+                                ),
+                                const SizedBox(width: AppSpacing.md),
+                              ],
+                              bodyContent,
+                            ],
+                          ),
+                        ),
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.xs,
+                          AppSpacing.md,
+                          AppSpacing.lg,
+                          AppSpacing.md,
+                        ),
+                        child: Row(
+                          children: [
+                            if (thumbnailAssetPath != null) ...[
+                              _AssetThumbnail(
+                                assetPath: thumbnailAssetPath,
+                                fallbackIcon: LucideIcons.wrench,
+                                size: 40,
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                            ],
+                            bodyContent,
+                          ],
+                        ),
+                      ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -390,7 +417,7 @@ class CategoryTile extends StatelessWidget {
                         fit: BoxFit.contain,
                         excludeFromSemantics: true,
                         errorBuilder: (_, _, _) => Icon(
-                          icon ?? Icons.category_outlined,
+                          icon ?? LucideIcons.shapes,
                           size: 20,
                           color: selected
                               ? colors.warmAccent
@@ -399,7 +426,7 @@ class CategoryTile extends StatelessWidget {
                       ),
                     )
                   : Icon(
-                      icon ?? Icons.category_outlined,
+                      icon ?? LucideIcons.shapes,
                       size: 20,
                       color: selected
                           ? colors.warmAccent
@@ -429,17 +456,19 @@ class _AssetThumbnail extends StatelessWidget {
     required this.assetPath,
     required this.fallbackIcon,
     required this.size,
+    this.heroTag,
   });
 
   final String? assetPath;
   final IconData fallbackIcon;
   final double size;
+  final Object? heroTag;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Container(
+    final box = Container(
       width: size,
       height: size,
       padding: const EdgeInsets.all(AppSpacing.xs),
@@ -456,10 +485,13 @@ class _AssetThumbnail extends StatelessWidget {
               errorBuilder: (_, _, _) => Icon(
                 fallbackIcon,
                 size: size * 0.45,
-                color: colors.textSecondary,
+                color: colors.warmAccent,
               ),
             )
-          : Icon(fallbackIcon, size: size * 0.45, color: colors.textSecondary),
+          : Icon(fallbackIcon, size: size * 0.45, color: colors.warmAccent),
     );
+
+    if (heroTag == null) return box;
+    return Hero(tag: heroTag!, child: box);
   }
 }

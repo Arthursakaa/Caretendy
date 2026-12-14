@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Approved MVP system asset categories (`add_asset.png` & `API_SPECIFICATION.md` §4).
@@ -5,25 +6,17 @@ enum AssetCategory {
   electronics(
     id: 'cat-electronics',
     label: 'Electronics',
-    icon: Icons.laptop_mac_outlined,
+    icon: LucideIcons.laptop,
   ),
-  vehicle(
-    id: 'cat-vehicle',
-    label: 'Vehicle',
-    icon: Icons.directions_bike_outlined,
-  ),
-  appliances(
-    id: 'cat-appliances',
-    label: 'Appliances',
-    icon: Icons.kitchen_outlined,
-  ),
+  vehicle(id: 'cat-vehicle', label: 'Vehicle', icon: LucideIcons.bike),
+  appliances(id: 'cat-appliances', label: 'Appliances', icon: LucideIcons.wind),
   furniture(
     id: 'cat-furniture',
     label: 'Furniture',
-    icon: Icons.chair_outlined,
+    icon: LucideIcons.armchair,
   ),
-  tools(id: 'cat-tools', label: 'Tools', icon: Icons.build_outlined),
-  other(id: 'cat-other', label: 'Other', icon: Icons.category_outlined);
+  tools(id: 'cat-tools', label: 'Tools', icon: LucideIcons.wrench),
+  other(id: 'cat-other', label: 'Other', icon: LucideIcons.shapes);
 
   const AssetCategory({
     required this.id,

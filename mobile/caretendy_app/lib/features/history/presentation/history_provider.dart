@@ -59,6 +59,67 @@ class HistoryProvider extends ChangeNotifier {
 
   int get logCount => filteredLogs.length;
 
+  /// Monthly spending totals for the trailing 6 months (oldest -> newest)
+  /// used by the Insights bar chart.
+  List<({String label, int total, bool isCurrentMonth})>
+  get monthlySpendingLast6Months {
+    const monthNames = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final result = <({String label, int total, bool isCurrentMonth})>[];
+    for (var offset = 5; offset >= 0; offset--) {
+      final target = DateTime(now.year, now.month - offset, 1);
+      final total = filteredLogs
+          .where(
+            (log) =>
+                log.performedDate.year == target.year &&
+                log.performedDate.month == target.month,
+          )
+          .fold<int>(0, (sum, log) => sum + (log.cost ?? 0));
+      result.add((
+        label: monthNames[target.month - 1],
+        total: total,
+        isCurrentMonth: offset == 0,
+      ));
+    }
+    return result;
+  }
+
+  /// Spending breakdown by asset (top 4 sorted descending) for proportional bars.
+  List<({String assetName, int total, double ratio})> get spendingByAsset {
+    final totals = <String, int>{};
+    for (final log in filteredLogs) {
+      final cost = log.cost ?? 0;
+      if (cost <= 0) continue;
+      totals[log.assetName] = (totals[log.assetName] ?? 0) + cost;
+    }
+    final grandTotal = totals.values.fold<int>(0, (a, b) => a + b);
+    if (grandTotal <= 0) return const [];
+    final entries = totals.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return entries
+        .take(4)
+        .map(
+          (e) => (
+            assetName: e.key,
+            total: e.value,
+            ratio: e.value / grandTotal,
+          ),
+        )
+        .toList(growable: false);
+  }
+
   MaintenanceLog? findById(String id) {
     for (final log in _allLogs) {
       if (log.id == id) return log;

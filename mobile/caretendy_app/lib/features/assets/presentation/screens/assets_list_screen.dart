@@ -1,10 +1,9 @@
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/app_routes.dart';
-import '../../../../core/constants/app_assets.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -47,64 +46,20 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
     final activeCount = provider.activeAssetCount;
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: AppSpacing.lg,
-        title: Row(
-          children: [
-            SvgPicture.asset(
-              AppAssets.brandMarkSvg(brightness),
-              width: AppSpacing.xxxl,
-              height: AppSpacing.xxxl,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              'Caretendy',
-              style: AppTypography.title.copyWith(color: colors.textPrimary),
-            ),
-          ],
-        ),
-        actions: [
-          if (provider.archivedAssets.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.sm),
-              child: AppPressable(
-                key: const ValueKey<String>('assets-archive-toggle'),
-                semanticLabel: provider.showArchived
-                    ? 'Hide archived assets'
-                    : 'Show archived assets',
-                isSelected: provider.showArchived,
-                borderRadius: AppRadius.full,
-                onPressed: () =>
-                    provider.setShowArchived(!provider.showArchived),
-                child: Center(
-                  child: Icon(
-                    provider.showArchived
-                        ? Icons.archive_rounded
-                        : Icons.archive_outlined,
-                    color: provider.showArchived
-                        ? colors.warmAccent
-                        : colors.textSecondary,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
       body: SafeArea(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
-                AppSpacing.sm,
+                AppSpacing.lg,
                 AppSpacing.lg,
                 AppSpacing.md,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header row: Assets + count + Add asset CTA
+                  // Header row: Assets + count + archive toggle + Add asset CTA
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -128,6 +83,29 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
                           ],
                         ),
                       ),
+                      if (provider.archivedAssets.isNotEmpty) ...[
+                        AppPressable(
+                          key: const ValueKey<String>('assets-archive-toggle'),
+                          semanticLabel: provider.showArchived
+                              ? 'Hide archived assets'
+                              : 'Show archived assets',
+                          isSelected: provider.showArchived,
+                          borderRadius: AppRadius.full,
+                          onPressed: () =>
+                              provider.setShowArchived(!provider.showArchived),
+                          child: Center(
+                            child: Icon(
+                              provider.showArchived
+                                  ? Icons.archive_rounded
+                                  : Icons.archive_outlined,
+                              color: provider.showArchived
+                                  ? colors.warmAccent
+                                  : colors.textSecondary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                      ],
                       PrimaryButton(
                         key: const ValueKey<String>('assets-add-btn'),
                         label: 'Add asset',
@@ -195,7 +173,7 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
     final colors = context.colors;
 
     if (provider.isLoading && !provider.hasLoaded) {
-      return const LoadingState(message: 'Loading assets...');
+      return const CardListSkeleton(itemCount: 5);
     }
 
     if (provider.errorMessage != null && !provider.hasLoaded) {
@@ -247,7 +225,7 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
               ? 'Next: ${next.title} • ${AppFormatters.shortDate(next.dueDate)}'
               : 'No schedule set';
 
-          return AssetCard(
+          final card = AssetCard(
             key: ValueKey<String>('asset-card-${asset.id}'),
             name: asset.name,
             category: asset.category.label,
@@ -255,8 +233,17 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
             status: asset.effectiveStatus,
             thumbnailAssetPath: asset.illustrationPath(brightness),
             fallbackIcon: asset.category.icon,
+            heroTag: 'asset-hero-${asset.id}',
             onTap: () => context.push(AppRoutes.assetDetailPath(asset.id)),
           );
+          if (MediaQuery.disableAnimationsOf(context)) return card;
+          return card
+              .animate()
+              .fadeIn(
+                duration: AppMotion.fast,
+                delay: Duration(milliseconds: (index * 35).clamp(0, 180)),
+              )
+              .slideY(begin: 0.04, end: 0, duration: AppMotion.fast);
         },
       ),
     );

@@ -114,26 +114,29 @@ class AssetDetailScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Container(
-                    width: 112,
-                    height: 112,
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    decoration: BoxDecoration(
-                      color: colors.surface,
-                      borderRadius: AppRadius.card,
+                  Hero(
+                    tag: 'asset-hero-${asset.id}',
+                    child: Container(
+                      width: 112,
+                      height: 112,
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: AppRadius.card,
+                      ),
+                      alignment: Alignment.center,
+                      child: thumbPath != null
+                          ? Image.asset(
+                              thumbPath,
+                              fit: BoxFit.contain,
+                              excludeFromSemantics: true,
+                            )
+                          : Icon(
+                              asset.category.icon,
+                              size: 46,
+                              color: colors.warmAccent,
+                            ),
                     ),
-                    alignment: Alignment.center,
-                    child: thumbPath != null
-                        ? Image.asset(
-                            thumbPath,
-                            fit: BoxFit.contain,
-                            excludeFromSemantics: true,
-                          )
-                        : Icon(
-                            asset.category.icon,
-                            size: 48,
-                            color: colors.warmAccent,
-                          ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(

@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -52,31 +51,13 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
     final provider = context.watch<SchedulesProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: AppSpacing.lg,
-        title: Row(
-          children: [
-            SvgPicture.asset(
-              AppAssets.brandMarkSvg(brightness),
-              width: AppSpacing.xxxl,
-              height: AppSpacing.xxxl,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              'Caretendy',
-              style: AppTypography.title.copyWith(color: colors.textPrimary),
-            ),
-          ],
-        ),
-      ),
       body: SafeArea(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
-                AppSpacing.sm,
+                AppSpacing.lg,
                 AppSpacing.lg,
                 AppSpacing.md,
               ),
@@ -140,7 +121,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
     final colors = context.colors;
 
     if (provider.isLoading && !provider.hasLoaded) {
-      return const LoadingState(message: 'Loading maintenance schedules...');
+      return const CardListSkeleton(itemCount: 4);
     }
 
     if (provider.errorMessage != null && !provider.hasLoaded) {

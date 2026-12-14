@@ -142,7 +142,7 @@ void main() {
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-insights')));
           await tester.pumpAndSettle();
-          expect(find.text('Care History'), findsOneWidget);
+          expect(find.text('TOTAL CARE SPENDING'), findsOneWidget);
 
           await tester.tap(find.byKey(const ValueKey<String>('nav-profile')));
           await tester.pumpAndSettle();

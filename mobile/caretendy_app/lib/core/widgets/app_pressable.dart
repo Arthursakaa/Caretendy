@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
@@ -20,6 +21,7 @@ class AppPressable extends StatefulWidget {
     this.pressScale = 0.975,
     this.borderRadius,
     this.enforceMinTouchTarget = true,
+    this.enableHaptics = true,
   });
 
   final Widget child;
@@ -31,6 +33,7 @@ class AppPressable extends StatefulWidget {
   final double pressScale;
   final BorderRadius? borderRadius;
   final bool enforceMinTouchTarget;
+  final bool enableHaptics;
 
   @override
   State<AppPressable> createState() => _AppPressableState();
@@ -41,6 +44,14 @@ class _AppPressableState extends State<AppPressable> {
   bool _focused = false;
 
   bool get _interactive => widget.enabled && widget.onPressed != null;
+
+  void _handleTap() {
+    if (!_interactive) return;
+    if (widget.enableHaptics) {
+      HapticFeedback.selectionClick();
+    }
+    widget.onPressed?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +129,7 @@ class _AppPressableState extends State<AppPressable> {
           onTapCancel: _interactive
               ? () => setState(() => _pressed = false)
               : null,
-          onTap: _interactive ? widget.onPressed : null,
+          onTap: _interactive ? _handleTap : null,
           child: content,
         ),
       ),
