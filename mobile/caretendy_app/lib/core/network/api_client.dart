@@ -32,14 +32,19 @@ class ApiClient {
     required this.tokenStorage,
     http.Client? httpClient,
     this.onSessionExpired,
+    this.wakePollInterval = const Duration(seconds: 3),
+    this.maxWakeAttempts = 25,
   }) : _http = httpClient ?? http.Client();
 
   final String baseUrl;
   final TokenStorage tokenStorage;
   final http.Client _http;
   void Function()? onSessionExpired;
+  final Duration wakePollInterval;
+  final int maxWakeAttempts;
 
   Completer<bool>? _refreshCompleter;
+  Completer<bool>? _wakeCompleter;
 
   Uri _buildUri(String path, [Map<String, String>? queryParameters]) {
     final normalizedBase = baseUrl.endsWith('/')
@@ -105,6 +110,7 @@ class ApiClient {
     Map<String, dynamic>? body,
     required bool authenticated,
     bool isRetry = false,
+    bool hasWokenRetry = false,
   }) async {
     final uri = _buildUri(path, queryParameters);
     final headers = <String, String>{
@@ -142,6 +148,25 @@ class ApiClient {
       );
     }
 
+    // Automatically wake sleeping SnapDeploy free-tier containers on 503
+    // and transparently retry the request once the container is live.
+    if (response.statusCode == 503 &&
+        !hasWokenRetry &&
+        _isSnapDeploySleeping(uri, response)) {
+      final woke = await _wakeSnapDeployContainer(uri);
+      if (woke) {
+        return _send(
+          method: method,
+          path: path,
+          queryParameters: queryParameters,
+          body: body,
+          authenticated: authenticated,
+          isRetry: isRetry,
+          hasWokenRetry: true,
+        );
+      }
+    }
+
     // Attempt one single-flight refresh on 401 for protected endpoints.
     if (response.statusCode == 401 && authenticated && !isRetry) {
       final refreshed = await _tryRefreshSession();
@@ -153,6 +178,7 @@ class ApiClient {
           body: body,
           authenticated: authenticated,
           isRetry: true,
+          hasWokenRetry: hasWokenRetry,
         );
       }
       onSessionExpired?.call();
@@ -234,7 +260,81 @@ class ApiClient {
     }
   }
 
+  bool _isSnapDeploySleeping(Uri uri, http.Response response) {
+    final wakeHeader = response.headers['x-wake-page']?.toLowerCase();
+    return wakeHeader == 'true' ||
+        uri.host.endsWith('.containers.snapdeploy.app') ||
+        uri.host.endsWith('.containers.snapdeploy.dev');
+  }
+
+  Future<bool> _wakeSnapDeployContainer(Uri requestUri) async {
+    if (_wakeCompleter != null) {
+      return _wakeCompleter!.future;
+    }
+
+    final completer = Completer<bool>();
+    _wakeCompleter = completer;
+
+    try {
+      final parts = requestUri.host.split('.');
+      if (parts.length < 3 || parts.first.isEmpty) {
+        completer.complete(false);
+        return false;
+      }
+
+      final subdomain = parts.first;
+      final wakeUri = Uri.https('snapdeploy.dev', '/api/public/wake/$subdomain');
+      try {
+        await _http.post(
+          wakeUri,
+          headers: const {
+            HttpHeaders.contentTypeHeader: 'application/json; charset=UTF-8',
+            HttpHeaders.acceptHeader: 'application/json',
+          },
+        );
+      } catch (_) {
+        // Continue polling health endpoint in case wake was already triggered.
+      }
+
+      final healthUri = _buildUri('/api/v1/health/live');
+      for (var attempt = 0; attempt < maxWakeAttempts; attempt++) {
+        if (wakePollInterval > Duration.zero) {
+          await Future<void>.delayed(wakePollInterval);
+        }
+        try {
+          final probe = await _http.get(
+            healthUri,
+            headers: const {HttpHeaders.acceptHeader: 'application/json'},
+          );
+          if (probe.statusCode != 503) {
+            completer.complete(true);
+            return true;
+          }
+        } catch (_) {
+          // Container still booting.
+        }
+      }
+
+      completer.complete(false);
+      return false;
+    } catch (_) {
+      completer.complete(false);
+      return false;
+    } finally {
+      _wakeCompleter = null;
+    }
+  }
+
   ApiException _parseError(http.Response response) {
+    if (response.statusCode == 503) {
+      return const ApiException(
+        statusCode: 503,
+        code: 'server_waking',
+        message:
+            'Caretendy server is waking up from sleep. Please wait a moment and try again.',
+      );
+    }
+
     try {
       final decoded = jsonDecode(response.body);
       if (decoded is Map<String, dynamic>) {

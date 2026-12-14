@@ -104,6 +104,104 @@ void main() {
         expect(await storage.readRefreshToken(), isNull);
       },
     );
+
+    test(
+      'auto-wakes sleeping SnapDeploy container on 503 and retries request',
+      () async {
+        final storage = InMemoryTokenStorage();
+        var wakeCalled = false;
+        var healthChecks = 0;
+        var loginCalls = 0;
+
+        final mockHttp = MockClient((request) async {
+          if (request.url.host == 'snapdeploy.dev' &&
+              request.url.path == '/api/public/wake/caretendy-d11c5') {
+            wakeCalled = true;
+            return http.Response(jsonEncode({'ok': true}), 200);
+          }
+
+          if (request.url.path == '/api/v1/health/live') {
+            healthChecks++;
+            if (healthChecks < 2) {
+              return http.Response('<html>Sleeping</html>', 503);
+            }
+            return http.Response(jsonEncode({'status': 'live'}), 200);
+          }
+
+          if (request.url.path == '/api/v1/auth/login') {
+            loginCalls++;
+            if (loginCalls == 1) {
+              return http.Response(
+                '<html>Container is Sleeping</html>',
+                503,
+                headers: const {'x-wake-page': 'true'},
+              );
+            }
+            return http.Response(jsonEncode({'accessToken': 'ok'}), 200);
+          }
+
+          return http.Response('Not found', 404);
+        });
+
+        final client = ApiClient(
+          baseUrl: 'https://caretendy-d11c5.containers.snapdeploy.app',
+          tokenStorage: storage,
+          httpClient: mockHttp,
+          wakePollInterval: Duration.zero,
+          maxWakeAttempts: 4,
+        );
+
+        final result =
+            await client.post(
+                  '/api/v1/auth/login',
+                  body: {'email': 'a@b.com', 'password': 'pw'},
+                  authenticated: false,
+                )
+                as Map<String, dynamic>;
+
+        expect(wakeCalled, isTrue);
+        expect(healthChecks, 2);
+        expect(loginCalls, 2);
+        expect(result['accessToken'], 'ok');
+      },
+    );
+
+    test('returns friendly 503 message when server stays asleep', () async {
+      final storage = InMemoryTokenStorage();
+      final mockHttp = MockClient((request) async {
+        return http.Response(
+          '<html>Container is Sleeping</html>',
+          503,
+          headers: const {'x-wake-page': 'true'},
+        );
+      });
+
+      final client = ApiClient(
+        baseUrl: 'https://caretendy-d11c5.containers.snapdeploy.app',
+        tokenStorage: storage,
+        httpClient: mockHttp,
+        wakePollInterval: Duration.zero,
+        maxWakeAttempts: 2,
+      );
+
+      await expectLater(
+        () => client.post(
+          '/api/v1/auth/login',
+          body: {'email': 'a@b.com', 'password': 'pw'},
+          authenticated: false,
+        ),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.statusCode, 'statusCode', 503)
+              .having((e) => e.code, 'code', 'server_waking')
+              .having(
+                (e) => e.message,
+                'message',
+                contains('waking up from sleep'),
+              ),
+        ),
+      );
+    });
   });
 
   group('HttpAuthRepository & HttpAssetRepository', () {
