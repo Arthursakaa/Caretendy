@@ -20,7 +20,6 @@ caretendy/
 │   ├── TESTING_STRATEGY.md
 │   └── ANTIGRAVITY_INSTRUCTIONS.md
 ├── mobile/
-│   └── caretendy_app/
 └── backend/
     └── Caretendy.sln
 ```
@@ -28,7 +27,7 @@ caretendy/
 ## 2. Flutter structure
 
 ``` text
-mobile/caretendy_app/
+mobile/
 ├── android/
 ├── ios/                 # Flutter-generated scaffold only; not actively developed in this phase
 ├── assets/
@@ -139,6 +138,6 @@ widget file.
 
 
 ## 7. Design and asset organization
-Keep approved reusable visual assets under `mobile/caretendy_app/assets/`: `icons/`, `images/`, `illustrations/`, `animations/`, and `fonts/` only when actually needed. Store a short `ASSET_CREDITS.md` alongside the assets or in the repository root for third-party asset source, license, author, and modification notes. Do not commit unlicensed or untraceable assets. Prefer SVG/vector assets for scalable UI icons; raster images are for photography or artwork. Keep source files where practical and export optimized app-ready assets.
+Keep approved reusable visual assets under `mobile/assets/`: `icons/`, `images/`, `illustrations/`, `animations/`, and `fonts/` only when actually needed. Store a short `ASSET_CREDITS.md` alongside the assets or in the repository root for third-party asset source, license, author, and modification notes. Do not commit unlicensed or untraceable assets. Prefer SVG/vector assets for scalable UI icons; raster images are for photography or artwork. Keep source files where practical and export optimized app-ready assets.
 
 The Flutter `ios/` directory may exist because Flutter scaffolds it, but it is inactive and is not a current development target. Do not configure it during the Android MVP.

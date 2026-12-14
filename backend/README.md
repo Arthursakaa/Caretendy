@@ -55,9 +55,10 @@ dotnet test Caretendy.sln
 
 ### Build Release Android APK
 ```powershell
-cd mobile/caretendy_app
-flutter build apk --release --dart-define=API_BASE_URL=https://<your-cloud-api-domain>
+cd mobile
+flutter build apk --release
 ```
+*(The app defaults `API_BASE_URL` to the live SnapDeploy cloud backend `https://caretendy-d11c5.containers.snapdeploy.app`. Pass `--dart-define=API_BASE_URL=https://<your-cloud-api-domain>` to override.)*
 
 
 
