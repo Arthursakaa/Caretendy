@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/design_system_preview.dart';
@@ -40,7 +41,8 @@ GoRouter createAppRouter(
       };
       final isSplash = location == AppRoutes.splash;
       final isAuthRoute = authRoutes.contains(location);
-      final isDesignSystem = location == AppRoutes.designSystem;
+      final isDesignSystem =
+          kDebugMode && location == AppRoutes.designSystem;
 
       if (status == AuthStatus.unknown) {
         return isSplash ? null : AppRoutes.splash;
@@ -74,10 +76,11 @@ GoRouter createAppRouter(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.designSystem,
-        builder: (context, state) => const DesignSystemPreviewScreen(),
-      ),
+      if (kDebugMode)
+        GoRoute(
+          path: AppRoutes.designSystem,
+          builder: (context, state) => const DesignSystemPreviewScreen(),
+        ),
       // Full-screen Asset CRUD & Detail routes
       GoRoute(
         path: AppRoutes.addAsset,

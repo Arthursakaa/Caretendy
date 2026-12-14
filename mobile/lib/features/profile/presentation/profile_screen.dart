@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/preferences/preferences_provider.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -226,11 +229,22 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Divider(height: 1, color: colors.divider),
                   _SettingsRow(
-                    icon: Icons.palette_outlined,
-                    title: 'Design System Gallery',
-                    subtitle: 'Inspect tokens & reusable components',
-                    onTap: () => context.push(AppRoutes.designSystem),
+                    key: const ValueKey<String>('profile-about-row'),
+                    icon: Icons.info_outline_rounded,
+                    title: 'About Caretendy',
+                    subtitle: 'Personal asset & maintenance logbook',
+                    trailingText: 'v1.0.0',
+                    onTap: () => _showAboutSheet(context),
                   ),
+                  if (kDebugMode) ...[
+                    Divider(height: 1, color: colors.divider),
+                    _SettingsRow(
+                      icon: Icons.palette_outlined,
+                      title: 'Design System Gallery',
+                      subtitle: 'Developer component preview (debug only)',
+                      onTap: () => context.push(AppRoutes.designSystem),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -470,6 +484,97 @@ Future<void> _showCurrencyPicker(
                     ),
                   ),
                 ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+Future<void> _showAboutSheet(BuildContext context) async {
+  final colors = context.colors;
+  final brightness = Theme.of(context).brightness;
+  await showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: colors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (sheetCtx) {
+      return SafeArea(
+        child: Padding(
+          padding: AppSpacing.screenAll,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: colors.surfaceWarm,
+                      borderRadius: AppRadius.cardCompact,
+                    ),
+                    alignment: Alignment.center,
+                    child: SvgPicture.asset(
+                      AppAssets.brandMarkSvg(brightness),
+                      width: 28,
+                      height: 28,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Caretendy',
+                          style: AppTypography.titleSmall.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          'Keep What Matters in Good Shape.',
+                          style: AppTypography.bodySmall.copyWith(
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Divider(height: 1, color: colors.divider),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Version',
+                    style: AppTypography.bodySmall.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                  Text(
+                    'Version 1.0.0',
+                    style: AppTypography.labelLarge.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Track personal belongings, warranty timelines, recurring care schedules, and maintenance costs in one calm logbook.',
+                style: AppTypography.bodySmall.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
             ],
           ),
         ),
