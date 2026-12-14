@@ -1,3 +1,7 @@
+import 'dart:math';
+
+import 'package:confetti/confetti.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -29,9 +33,18 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
   final _costController = TextEditingController();
   final _providerController = TextEditingController();
   final _notesController = TextEditingController();
+  late final ConfettiController _confettiController;
 
   DateTime _performedDate = DateTime.now();
   var _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _confettiController = ConfettiController(
+      duration: const Duration(milliseconds: 550),
+    );
+  }
 
   @override
   void didChangeDependencies() {
@@ -48,6 +61,7 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
 
   @override
   void dispose() {
+    _confettiController.dispose();
     _costController.dispose();
     _providerController.dispose();
     _notesController.dispose();
@@ -82,6 +96,13 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
         result.createdLog,
         illustration: schedule.illustration,
       );
+      if (!mounted) return;
+      final reduceMotion = MediaQuery.disableAnimationsOf(context);
+      HapticFeedback.mediumImpact();
+      if (!reduceMotion) {
+        _confettiController.play();
+        await Future<void>.delayed(const Duration(milliseconds: 650));
+      }
       if (!mounted) return;
       final msg = schedule.isRecurring
           ? 'Maintenance logged. Next due date updated to ${AppFormatters.shortDate(result.updatedSchedule.dueDate)}.'
@@ -127,7 +148,9 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
           style: AppTypography.title.copyWith(color: colors.textPrimary),
         ),
       ),
-      body: SafeArea(
+      body: Stack(
+        children: [
+          SafeArea(
         child: Form(
           key: _formKey,
           child: Column(
@@ -253,6 +276,26 @@ class _CompleteScheduleScreenState extends State<CompleteScheduleScreen> {
             ],
           ),
         ),
+      ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConfettiWidget(
+              confettiController: _confettiController,
+              blastDirection: pi / 2,
+              emissionFrequency: 0.08,
+              numberOfParticles: 18,
+              maxBlastForce: 18,
+              minBlastForce: 8,
+              gravity: 0.3,
+              colors: [
+                colors.warmAccent,
+                colors.statusCompleted,
+                AppBrandColors.warmTerracotta,
+                AppBrandColors.warmOffWhite,
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

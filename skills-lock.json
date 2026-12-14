@@ -182,6 +182,13 @@
       "source": "flutter/agent-plugins",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "a328db604d6a90b52baf19e1a9258dd468e479c1",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "no-ai-design-slop": {
       "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
       "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",

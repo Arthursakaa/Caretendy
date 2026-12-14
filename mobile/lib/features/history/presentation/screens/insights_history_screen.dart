@@ -82,7 +82,12 @@ class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
       color: colors.warmAccent,
       onRefresh: () => provider.loadLogs(force: true),
       child: ListView(
-        padding: AppSpacing.screenAll,
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.lg,
+          AppSpacing.lg,
+          112,
+        ),
         children: [
           // Header + Log care CTA
           Row(
@@ -228,10 +233,17 @@ class _SpendingSummaryCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            AppFormatters.idr(totalSpending),
-            style: AppTypography.tabular(
-              AppTypography.displayMobile.copyWith(color: colors.textPrimary),
+          TweenAnimationBuilder<int>(
+            tween: IntTween(begin: 0, end: totalSpending),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 550),
+            curve: Curves.easeOutCubic,
+            builder: (context, animatedTotal, _) => Text(
+              AppFormatters.idr(animatedTotal),
+              style: AppTypography.tabular(
+                AppTypography.displayMobile.copyWith(color: colors.textPrimary),
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

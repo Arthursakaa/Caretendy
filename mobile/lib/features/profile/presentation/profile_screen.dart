@@ -38,7 +38,12 @@ class ProfileScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: ListView(
-          padding: AppSpacing.screenAll,
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            112,
+          ),
           children: [
             // Account Identity Card
             Container(

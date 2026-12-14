@@ -31,6 +31,7 @@ class MainShellScreen extends StatelessWidget {
         schedulesProvider.todaySchedules.length;
 
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
       bottomNavigationBar: CaretendyBottomNav(
         selected: _currentDestination,

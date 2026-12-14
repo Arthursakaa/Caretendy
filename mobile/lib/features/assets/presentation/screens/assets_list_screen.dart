@@ -1,5 +1,6 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +22,7 @@ class AssetsListScreen extends StatefulWidget {
 
 class _AssetsListScreenState extends State<AssetsListScreen> {
   final _searchController = TextEditingController();
+  bool _isGridView = true;
 
   @override
   void initState() {
@@ -83,6 +85,24 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
                           ],
                         ),
                       ),
+                      AppPressable(
+                        key: const ValueKey<String>('assets-layout-toggle'),
+                        semanticLabel: _isGridView
+                            ? 'Switch to list view'
+                            : 'Switch to grid view',
+                        borderRadius: AppRadius.full,
+                        onPressed: () =>
+                            setState(() => _isGridView = !_isGridView),
+                        child: Center(
+                          child: Icon(
+                            _isGridView
+                                ? LucideIcons.list
+                                : LucideIcons.layoutGrid,
+                            size: 20,
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ),
                       if (provider.archivedAssets.isNotEmpty) ...[
                         AppPressable(
                           key: const ValueKey<String>('assets-archive-toggle'),
@@ -104,8 +124,8 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.xs),
                       ],
+                      const SizedBox(width: AppSpacing.xs),
                       PrimaryButton(
                         key: const ValueKey<String>('assets-add-btn'),
                         label: 'Add asset',
@@ -207,45 +227,92 @@ class _AssetsListScreenState extends State<AssetsListScreen> {
     return RefreshIndicator(
       color: colors.warmAccent,
       onRefresh: () => provider.loadAssets(force: true),
-      child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.lg,
-          AppSpacing.xxl,
-        ),
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-        itemBuilder: (context, index) {
-          final asset = items[index];
-          final next = asset.nextSchedule;
-          final nextLabel = asset.isArchived
-              ? 'Archived'
-              : next != null
-              ? 'Next: ${next.title} • ${AppFormatters.shortDate(next.dueDate)}'
-              : 'No schedule set';
+      child: _isGridView
+          ? GridView.builder(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                112,
+              ),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: AppSpacing.md,
+                mainAxisSpacing: AppSpacing.md,
+                childAspectRatio: 0.84,
+              ),
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final asset = items[index];
+                final next = asset.nextSchedule;
+                final nextLabel = asset.isArchived
+                    ? 'Archived'
+                    : next != null
+                    ? 'Due ${AppFormatters.shortDate(next.dueDate)}'
+                    : 'No schedule set';
 
-          final card = AssetCard(
-            key: ValueKey<String>('asset-card-${asset.id}'),
-            name: asset.name,
-            category: asset.category.label,
-            nextCareLabel: nextLabel,
-            status: asset.effectiveStatus,
-            thumbnailAssetPath: asset.illustrationPath(brightness),
-            fallbackIcon: asset.category.icon,
-            heroTag: 'asset-hero-${asset.id}',
-            onTap: () => context.push(AppRoutes.assetDetailPath(asset.id)),
-          );
-          if (MediaQuery.disableAnimationsOf(context)) return card;
-          return card
-              .animate()
-              .fadeIn(
-                duration: AppMotion.fast,
-                delay: Duration(milliseconds: (index * 35).clamp(0, 180)),
-              )
-              .slideY(begin: 0.04, end: 0, duration: AppMotion.fast);
-        },
-      ),
+                final card = AssetGridCard(
+                  key: ValueKey<String>('asset-card-${asset.id}'),
+                  name: asset.name,
+                  category: asset.category.label,
+                  nextCareLabel: nextLabel,
+                  status: asset.effectiveStatus,
+                  thumbnailAssetPath: asset.illustrationPath(brightness),
+                  fallbackIcon: asset.category.icon,
+                  heroTag: 'asset-hero-${asset.id}',
+                  onTap: () =>
+                      context.push(AppRoutes.assetDetailPath(asset.id)),
+                );
+                if (MediaQuery.disableAnimationsOf(context)) return card;
+                return card
+                    .animate()
+                    .fadeIn(
+                      duration: AppMotion.fast,
+                      delay: Duration(milliseconds: (index * 35).clamp(0, 180)),
+                    )
+                    .slideY(begin: 0.04, end: 0, duration: AppMotion.fast);
+              },
+            )
+          : ListView.separated(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                112,
+              ),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+              itemBuilder: (context, index) {
+                final asset = items[index];
+                final next = asset.nextSchedule;
+                final nextLabel = asset.isArchived
+                    ? 'Archived'
+                    : next != null
+                    ? 'Next: ${next.title} • ${AppFormatters.shortDate(next.dueDate)}'
+                    : 'No schedule set';
+
+                final card = AssetCard(
+                  key: ValueKey<String>('asset-card-${asset.id}'),
+                  name: asset.name,
+                  category: asset.category.label,
+                  nextCareLabel: nextLabel,
+                  status: asset.effectiveStatus,
+                  thumbnailAssetPath: asset.illustrationPath(brightness),
+                  fallbackIcon: asset.category.icon,
+                  heroTag: 'asset-hero-${asset.id}',
+                  onTap: () =>
+                      context.push(AppRoutes.assetDetailPath(asset.id)),
+                );
+                if (MediaQuery.disableAnimationsOf(context)) return card;
+                return card
+                    .animate()
+                    .fadeIn(
+                      duration: AppMotion.fast,
+                      delay: Duration(milliseconds: (index * 35).clamp(0, 180)),
+                    )
+                    .slideY(begin: 0.04, end: 0, duration: AppMotion.fast);
+              },
+            ),
     );
   }
 }

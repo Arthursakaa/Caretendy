@@ -145,6 +145,8 @@ void main() {
           expect(find.text('Standing Desk'), findsOneWidget);
 
           // Open Asset Detail
+          await tester.ensureVisible(find.text('Standing Desk'));
+          await tester.pumpAndSettle();
           await tester.tap(find.text('Standing Desk'));
           await tester.pumpAndSettle();
           expect(find.text('Asset Detail'), findsOneWidget);

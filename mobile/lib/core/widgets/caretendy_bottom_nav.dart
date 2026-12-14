@@ -31,52 +31,81 @@ class CaretendyBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final duration = AppMotion.effective(context, AppMotion.normal);
 
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.navBackground,
-        border: Border(top: BorderSide(color: colors.border)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
+    // Theme-adaptive floating pill dock:
+    // Light mode -> high-contrast Deep Pine Charcoal floating capsule.
+    // Dark mode  -> warm elevated Espresso capsule with subtle rim.
+    final dockBg = isDark ? colors.surfaceElevated : colors.brandPrimary;
+    final activePillBg = colors.warmAccent;
+    final activeFg = colors.onActionPrimary;
+    final inactiveFg = isDark
+        ? colors.textSecondary
+        : colors.onActionPrimary.withValues(alpha: 0.72);
+    final dockShadow = isDark
+        ? Colors.black.withValues(alpha: 0.45)
+        : colors.brandPrimary.withValues(alpha: 0.24);
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.xs,
+          AppSpacing.lg,
+          AppSpacing.md,
+        ),
+        child: Container(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.sm,
-            vertical: AppSpacing.sm,
+            vertical: 6,
+          ),
+          decoration: BoxDecoration(
+            color: dockBg,
+            borderRadius: AppRadius.full,
+            border: isDark ? Border.all(color: colors.border) : null,
+            boxShadow: [
+              BoxShadow(
+                color: dockShadow,
+                blurRadius: 24,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: CaretendyNavDestination.values.map((destination) {
               final isSelected = destination == selected;
               final label = _labels[destination]!;
               final showBadge =
                   destination == CaretendyNavDestination.schedule &&
                   scheduleBadgeCount > 0;
-              return Expanded(
+
+              return Flexible(
+                flex: isSelected ? 2 : 1,
                 child: AppPressable(
                   key: ValueKey<String>('nav-${destination.name}'),
                   isSelected: isSelected,
                   semanticLabel: showBadge
                       ? '$label, $scheduleBadgeCount urgent'
                       : label,
-                  borderRadius: AppRadius.cardCompact,
+                  borderRadius: AppRadius.full,
                   onPressed: () => onSelected(destination),
                   child: AnimatedContainer(
-                    duration: AppMotion.effective(context, AppMotion.fast),
-                    curve: AppMotion.standardCurve,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                      vertical: AppSpacing.xs,
+                    duration: duration,
+                    curve: AppMotion.pressCurve,
+                    height: 48,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isSelected ? AppSpacing.md : AppSpacing.sm,
                     ),
                     decoration: BoxDecoration(
-                      color: isSelected
-                          ? colors.navActiveIndicator
-                          : Colors.transparent,
-                      borderRadius: AppRadius.cardCompact,
+                      color: isSelected ? activePillBg : Colors.transparent,
+                      borderRadius: AppRadius.full,
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Stack(
                           clipBehavior: Clip.none,
@@ -84,11 +113,13 @@ class CaretendyBottomNav extends StatelessWidget {
                             CaretendyNavIcon(
                               destination: destination,
                               isActive: isSelected,
+                              size: 22,
+                              overrideColor: isSelected ? activeFg : inactiveFg,
                             ),
                             if (showBadge)
                               Positioned(
-                                right: -8,
-                                top: -4,
+                                right: -7,
+                                top: -5,
                                 child: ExcludeSemantics(
                                   child: Container(
                                     constraints: const BoxConstraints(
@@ -99,10 +130,14 @@ class CaretendyBottomNav extends StatelessWidget {
                                       horizontal: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: colors.statusOverdue,
+                                      color: isSelected
+                                          ? dockBg
+                                          : colors.statusOverdue,
                                       borderRadius: AppRadius.full,
                                       border: Border.all(
-                                        color: colors.navBackground,
+                                        color: isSelected
+                                            ? activePillBg
+                                            : dockBg,
                                         width: 1.5,
                                       ),
                                     ),
@@ -113,7 +148,7 @@ class CaretendyBottomNav extends StatelessWidget {
                                           : '$scheduleBadgeCount',
                                       style: AppTypography.tabular(
                                         AppTypography.caption.copyWith(
-                                          fontSize: 10,
+                                          fontSize: 9,
                                           height: 1.1,
                                           fontWeight: FontWeight.w700,
                                           color: colors.onActionPrimary,
@@ -125,20 +160,20 @@ class CaretendyBottomNav extends StatelessWidget {
                               ),
                           ],
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.caption.copyWith(
-                            fontWeight: isSelected
-                                ? FontWeight.w600
-                                : FontWeight.w500,
-                            color: isSelected
-                                ? colors.navActiveLabel
-                                : colors.navInactiveLabel,
+                        if (isSelected) ...[
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.caption.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: activeFg,
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),

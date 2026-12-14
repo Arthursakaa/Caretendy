@@ -289,7 +289,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
           AppSpacing.lg,
           AppSpacing.sm,
           AppSpacing.lg,
-          AppSpacing.xxl,
+          112,
         ),
         children: sections,
       ),

@@ -13,12 +13,14 @@ class CaretendyNavIcon extends StatelessWidget {
     required this.destination,
     this.size = 24,
     this.isActive = true,
+    this.overrideColor,
     this.semanticsLabel,
   });
 
   final CaretendyNavDestination destination;
   final double size;
   final bool isActive;
+  final Color? overrideColor;
   final String? semanticsLabel;
 
   @override
@@ -31,13 +33,17 @@ class CaretendyNavIcon extends StatelessWidget {
       isActive: isActive,
     );
 
+    final colorFilter = overrideColor != null
+        ? ColorFilter.mode(overrideColor!, BlendMode.srcIn)
+        : isActive
+        ? null
+        : ColorFilter.mode(colors.navInactiveLabel, BlendMode.srcIn);
+
     return SvgPicture.asset(
       assetPath,
       width: size,
       height: size,
-      colorFilter: isActive
-          ? null
-          : ColorFilter.mode(colors.navInactiveLabel, BlendMode.srcIn),
+      colorFilter: colorFilter,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: semanticsLabel == null,
     );
