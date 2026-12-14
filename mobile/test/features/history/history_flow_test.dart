@@ -149,9 +149,11 @@ void main() {
           final batteryCard = find.text('Battery replacement');
           await tester.scrollUntilVisible(
             batteryCard,
-            200,
+            240,
             scrollable: find.byType(Scrollable).first,
           );
+          await tester.drag(find.byType(Scrollable).first, const Offset(0, -120));
+          await tester.pumpAndSettle();
           await tester.tap(batteryCard);
           await tester.pumpAndSettle();
           expect(find.text('Care Log Detail'), findsOneWidget);

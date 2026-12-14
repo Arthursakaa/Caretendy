@@ -41,6 +41,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final colors = context.colors;
     final brightness = Theme.of(context).brightness;
     final assetsProvider = context.watch<AssetsProvider>();
+    final schedulesProvider = context.watch<SchedulesProvider>();
     final user = context.watch<AuthProvider>().user;
     final now = DateTime.now();
 
@@ -93,7 +94,13 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
         ],
       ),
       body: SafeArea(
-        child: _buildBody(context, assetsProvider, now, brightness),
+        child: _buildBody(
+          context,
+          assetsProvider,
+          schedulesProvider,
+          now,
+          brightness,
+        ),
       ),
     );
   }
@@ -101,6 +108,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   Widget _buildBody(
     BuildContext context,
     AssetsProvider assetsProvider,
+    SchedulesProvider schedulesProvider,
     DateTime now,
     Brightness brightness,
   ) {
@@ -121,9 +129,36 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final upcoming = assetsProvider.upcomingCareAssets;
     final recent = assetsProvider.recentlyAccessedAssets;
 
+    final int activeScheduleCount;
+    final int overdueCount;
+    final int dueSoonCount;
+    if (schedulesProvider.hasLoaded) {
+      final activeSchedules = schedulesProvider.allSchedules
+          .where((s) => s.isActive)
+          .toList(growable: false);
+      activeScheduleCount = activeSchedules.length;
+      overdueCount = schedulesProvider.overdueSchedules.length;
+      dueSoonCount = activeSchedules.where((s) {
+        final st = s.statusAt(schedulesProvider.now);
+        return st == CareStatus.overdue ||
+            st == CareStatus.dueToday ||
+            st == CareStatus.dueSoon;
+      }).length;
+    } else {
+      activeScheduleCount = upcoming.length;
+      overdueCount = upcoming
+          .where((a) => a.nextSchedule?.status == CareStatus.overdue)
+          .length;
+      dueSoonCount = assetsProvider.dueSoonOrOverdueCount;
+    }
+
     return RefreshIndicator(
       color: colors.warmAccent,
-      onRefresh: () => assetsProvider.loadAssets(force: true),
+      onRefresh: () => Future.wait([
+        assetsProvider.loadAssets(force: true),
+        schedulesProvider.loadSchedules(force: true),
+        context.read<HistoryProvider>().loadLogs(force: true),
+      ]),
       child: ListView(
         padding: AppSpacing.screenAll,
         children: [
@@ -143,7 +178,9 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           // Compact Asset & Due Soon Summary Banner
           _DashboardSummaryBanner(
             activeAssetCount: assetsProvider.activeAssetCount,
-            dueSoonCount: assetsProvider.dueSoonOrOverdueCount,
+            activeScheduleCount: activeScheduleCount,
+            overdueCount: overdueCount,
+            dueSoonCount: dueSoonCount,
             onAddAsset: () => context.push(AppRoutes.addAsset),
           ),
           const SizedBox(height: AppSpacing.xxl),
@@ -249,11 +286,15 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
 class _DashboardSummaryBanner extends StatelessWidget {
   const _DashboardSummaryBanner({
     required this.activeAssetCount,
+    required this.activeScheduleCount,
+    required this.overdueCount,
     required this.dueSoonCount,
     required this.onAddAsset,
   });
 
   final int activeAssetCount;
+  final int activeScheduleCount;
+  final int overdueCount;
   final int dueSoonCount;
   final VoidCallback onAddAsset;
 
@@ -272,19 +313,46 @@ class _DashboardSummaryBanner extends StatelessWidget {
         : colors.onActionPrimary.withValues(alpha: 0.18);
     final ctaBg = isDark ? colors.actionPrimary : colors.background;
     final ctaFg = isDark ? colors.onActionPrimary : colors.textPrimary;
-    final onTrackCount = (activeAssetCount - dueSoonCount).clamp(
-      0,
-      activeAssetCount,
-    );
-    final healthPercent = activeAssetCount > 0
-        ? ((onTrackCount / activeAssetCount) * 100).round()
-        : 100;
+
+    final bool hasTrackableSchedules =
+        activeAssetCount > 0 && activeScheduleCount > 0;
+    final int? healthPercent = hasTrackableSchedules
+        ? (((activeScheduleCount - dueSoonCount).clamp(
+                    0,
+                    activeScheduleCount,
+                  ) /
+                  activeScheduleCount) *
+              100)
+            .round()
+        : null;
+
     final ringTrackColor = isDark
         ? colors.border
         : colors.onActionPrimary.withValues(alpha: 0.2);
-    final ringFillColor = dueSoonCount == 0
-        ? colors.statusCompleted
-        : colors.warmAccent;
+    final ringFillColor = overdueCount > 0
+        ? colors.statusOverdue
+        : dueSoonCount > 0
+        ? colors.warmAccent
+        : colors.statusCompleted;
+
+    final String statusCaption;
+    if (activeAssetCount == 0) {
+      statusCaption = 'Add an asset to start tracking';
+    } else if (activeScheduleCount == 0) {
+      statusCaption = 'No active schedules yet';
+    } else if (overdueCount > 0 && dueSoonCount > overdueCount) {
+      statusCaption = '$overdueCount overdue • $dueSoonCount need attention';
+    } else if (overdueCount > 0) {
+      statusCaption =
+          '$overdueCount overdue ${overdueCount == 1 ? 'schedule' : 'schedules'}';
+    } else if (dueSoonCount > 0) {
+      statusCaption =
+          '$dueSoonCount ${dueSoonCount == 1 ? 'schedule' : 'schedules'} due soon';
+    } else {
+      statusCaption =
+          'All $activeScheduleCount ${activeScheduleCount == 1 ? 'schedule' : 'schedules'} on track';
+    }
+
     final disableAnim = MediaQuery.disableAnimationsOf(context);
 
     final card = Container(
@@ -314,8 +382,11 @@ class _DashboardSummaryBanner extends StatelessWidget {
             children: [
               // Care Health Ring
               Semantics(
-                label: 'Care health score $healthPercent percent on track',
+                label: healthPercent == null
+                    ? 'Care health score unavailable'
+                    : 'Care health score $healthPercent percent on track',
                 child: SizedBox(
+                  key: const ValueKey<String>('home-health-ring'),
                   width: 56,
                   height: 56,
                   child: Stack(
@@ -328,29 +399,41 @@ class _DashboardSummaryBanner extends StatelessWidget {
                             sectionsSpace: 0,
                             centerSpaceRadius: 21,
                             pieTouchData: PieTouchData(enabled: false),
-                            sections: [
-                              PieChartSectionData(
-                                value: healthPercent.toDouble().clamp(1, 100),
-                                color: ringFillColor,
-                                radius: 6,
-                                showTitle: false,
-                              ),
-                              if (healthPercent < 100)
-                                PieChartSectionData(
-                                  value: (100 - healthPercent).toDouble(),
-                                  color: ringTrackColor,
-                                  radius: 6,
-                                  showTitle: false,
-                                ),
-                            ],
+                            sections: healthPercent == null ||
+                                    healthPercent == 0
+                                ? [
+                                    PieChartSectionData(
+                                      value: 100,
+                                      color: ringTrackColor,
+                                      radius: 6,
+                                      showTitle: false,
+                                    ),
+                                  ]
+                                : [
+                                    PieChartSectionData(
+                                      value: healthPercent.toDouble(),
+                                      color: ringFillColor,
+                                      radius: 6,
+                                      showTitle: false,
+                                    ),
+                                    if (healthPercent < 100)
+                                      PieChartSectionData(
+                                        value: (100 - healthPercent).toDouble(),
+                                        color: ringTrackColor,
+                                        radius: 6,
+                                        showTitle: false,
+                                      ),
+                                  ],
                           ),
                         ),
                       ),
                       Text(
-                        '$healthPercent%',
+                        healthPercent == null ? '—' : '$healthPercent%',
                         style: AppTypography.tabular(
                           AppTypography.caption.copyWith(
-                            color: primaryText,
+                            color: healthPercent == null
+                                ? secondaryText
+                                : primaryText,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -419,9 +502,7 @@ class _DashboardSummaryBanner extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  dueSoonCount == 0
-                      ? 'All assets on track'
-                      : '$dueSoonCount ${dueSoonCount == 1 ? 'item needs' : 'items need'} attention',
+                  statusCaption,
                   style: AppTypography.caption.copyWith(
                     color: secondaryText,
                     fontWeight: FontWeight.w500,

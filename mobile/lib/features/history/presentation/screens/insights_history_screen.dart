@@ -115,11 +115,13 @@ class _InsightsHistoryScreenState extends State<InsightsHistoryScreen> {
             isFiltered: provider.selectedAssetId != null,
           ),
 
-          // 6-Month Spending Bar Chart (fl_chart)
+          // Spending Trend Bar Chart (6M / 1Y / All)
           if (provider.totalSpending > 0) ...[
             const SizedBox(height: AppSpacing.lg),
             _MonthlySpendingChartCard(
-              months: provider.monthlySpendingLast6Months,
+              points: provider.spendingSeries,
+              selectedRange: provider.spendingRange,
+              onRangeChanged: provider.setSpendingRange,
             ),
           ],
 
@@ -404,21 +406,39 @@ class _MaintenanceLogCard extends StatelessWidget {
 }
 
 class _MonthlySpendingChartCard extends StatelessWidget {
-  const _MonthlySpendingChartCard({required this.months});
+  const _MonthlySpendingChartCard({
+    required this.points,
+    required this.selectedRange,
+    required this.onRangeChanged,
+  });
 
-  final List<({String label, int total, bool isCurrentMonth})> months;
+  final List<({String label, String tooltipLabel, int total, bool isCurrent})>
+  points;
+  final SpendingRange selectedRange;
+  final ValueChanged<SpendingRange> onRangeChanged;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final maxVal = months.fold<int>(
+    final maxVal = points.fold<int>(
       0,
       (prev, item) => item.total > prev ? item.total : prev,
     );
     final maxY = maxVal > 0 ? (maxVal * 1.25) : 100.0;
+    final barWidth = points.length > 8
+        ? 12.0
+        : points.length <= 4
+        ? 28.0
+        : 22.0;
+
+    final chartTitle = switch (selectedRange) {
+      SpendingRange.sixMonths => '6-Month Spending',
+      SpendingRange.oneYear => '12-Month Spending',
+      SpendingRange.allTime => 'Yearly Spending',
+    };
 
     return Semantics(
-      label: 'Monthly care spending chart for the last 6 months',
+      label: '$chartTitle trend chart',
       child: Container(
         key: const ValueKey<String>('insights-spending-chart'),
         padding: AppSpacing.cardPadding,
@@ -430,26 +450,60 @@ class _MonthlySpendingChartCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '6-Month Spending Trend',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.cardTitle.copyWith(
-                      color: colors.textPrimary,
+            Text(
+              chartTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.cardTitle.copyWith(
+                color: colors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                color: colors.surfaceElevated,
+                borderRadius: AppRadius.control,
+              ),
+              child: Row(
+                children: [
+                  for (final range in SpendingRange.values)
+                    Expanded(
+                      child: AppPressable(
+                        key: ValueKey<String>('insights-range-${range.name}'),
+                        isSelected: selectedRange == range,
+                        borderRadius: AppRadius.control,
+                        onPressed: () => onRangeChanged(range),
+                        child: Center(
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.sm,
+                            ),
+                            decoration: BoxDecoration(
+                              color: selectedRange == range
+                                  ? colors.surface
+                                  : Colors.transparent,
+                              borderRadius: AppRadius.control,
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              range.shortLabel,
+                              style: AppTypography.caption.copyWith(
+                                color: selectedRange == range
+                                    ? colors.warmAccent
+                                    : colors.textSecondary,
+                                fontWeight: selectedRange == range
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Monthly',
-                  style: AppTypography.caption.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             SizedBox(
@@ -487,10 +541,10 @@ class _MonthlySpendingChartCard extends StatelessWidget {
                           reservedSize: 24,
                           getTitlesWidget: (value, meta) {
                             final idx = value.toInt();
-                            if (idx < 0 || idx >= months.length) {
+                            if (idx < 0 || idx >= points.length) {
                               return const SizedBox.shrink();
                             }
-                            final item = months[idx];
+                            final item = points[idx];
                             return Padding(
                               padding: const EdgeInsets.only(
                                 top: AppSpacing.xs,
@@ -498,10 +552,10 @@ class _MonthlySpendingChartCard extends StatelessWidget {
                               child: Text(
                                 item.label,
                                 style: AppTypography.caption.copyWith(
-                                  color: item.isCurrentMonth
+                                  color: item.isCurrent
                                       ? colors.warmAccent
                                       : colors.textSecondary,
-                                  fontWeight: item.isCurrentMonth
+                                  fontWeight: item.isCurrent
                                       ? FontWeight.w700
                                       : FontWeight.w500,
                                 ),
@@ -517,9 +571,9 @@ class _MonthlySpendingChartCard extends StatelessWidget {
                         getTooltipColor: (_) => colors.brandPrimary,
                         tooltipBorderRadius: AppRadius.control,
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                          final item = months[group.x];
+                          final item = points[group.x];
                           return BarTooltipItem(
-                            '${item.label}\n${AppFormatters.idr(item.total)}',
+                            '${item.tooltipLabel}\n${AppFormatters.idr(item.total)}',
                             AppTypography.tabular(
                               AppTypography.caption.copyWith(
                                 color: colors.onActionPrimary,
@@ -530,18 +584,18 @@ class _MonthlySpendingChartCard extends StatelessWidget {
                         },
                       ),
                     ),
-                    barGroups: List.generate(months.length, (i) {
-                      final item = months[i];
+                    barGroups: List.generate(points.length, (i) {
+                      final item = points[i];
                       return BarChartGroupData(
                         x: i,
                         barRods: [
                           BarChartRodData(
                             toY: item.total.toDouble(),
-                            width: 22,
+                            width: barWidth,
                             borderRadius: const BorderRadius.vertical(
                               top: Radius.circular(6),
                             ),
-                            color: item.isCurrentMonth
+                            color: item.isCurrent
                                 ? colors.warmAccent
                                 : colors.warmAccent.withValues(alpha: 0.32),
                           ),

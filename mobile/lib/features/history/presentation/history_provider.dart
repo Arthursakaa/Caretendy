@@ -6,6 +6,16 @@ import '../data/http_maintenance_log_repository.dart';
 import '../data/maintenance_log_repository.dart';
 import '../domain/maintenance_log.dart';
 
+/// Timeframe options for the Insights spending trend chart.
+enum SpendingRange {
+  sixMonths('6M'),
+  oneYear('1Y'),
+  allTime('All');
+
+  const SpendingRange(this.shortLabel);
+  final String shortLabel;
+}
+
 /// Centralized state controller for Maintenance History & Spending Insights.
 class HistoryProvider extends ChangeNotifier {
   HistoryProvider({required this.repository, DateTime? referenceDate})
@@ -16,6 +26,7 @@ class HistoryProvider extends ChangeNotifier {
 
   List<MaintenanceLog> _allLogs = const [];
   String? _selectedAssetId;
+  SpendingRange _spendingRange = SpendingRange.sixMonths;
   bool _isLoading = false;
   bool _isSaving = false;
   bool _hasLoaded = false;
@@ -25,10 +36,17 @@ class HistoryProvider extends ChangeNotifier {
 
   List<MaintenanceLog> get allLogs => _allLogs;
   String? get selectedAssetId => _selectedAssetId;
+  SpendingRange get spendingRange => _spendingRange;
   bool get isLoading => _isLoading;
   bool get isSaving => _isSaving;
   bool get hasLoaded => _hasLoaded;
   String? get errorMessage => _errorMessage;
+
+  void setSpendingRange(SpendingRange range) {
+    if (_spendingRange == range) return;
+    _spendingRange = range;
+    notifyListeners();
+  }
 
   List<MaintenanceLog> get filteredLogs {
     if (_selectedAssetId == null) return _allLogs;
@@ -59,8 +77,86 @@ class HistoryProvider extends ChangeNotifier {
 
   int get logCount => filteredLogs.length;
 
+  /// Spending buckets for the active [spendingRange] (`6M`, `1Y`, or `All`).
+  List<({String label, String tooltipLabel, int total, bool isCurrent})>
+  get spendingSeries {
+    const monthNames = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    const monthLetters = [
+      'J',
+      'F',
+      'M',
+      'A',
+      'M',
+      'J',
+      'J',
+      'A',
+      'S',
+      'O',
+      'N',
+      'D',
+    ];
+
+    if (_spendingRange == SpendingRange.allTime) {
+      var minYear = now.year - 1;
+      for (final log in filteredLogs) {
+        if (log.performedDate.year < minYear) {
+          minYear = log.performedDate.year;
+        }
+      }
+      final result =
+          <({String label, String tooltipLabel, int total, bool isCurrent})>[];
+      for (var year = minYear; year <= now.year; year++) {
+        final total = filteredLogs
+            .where((log) => log.performedDate.year == year)
+            .fold<int>(0, (sum, log) => sum + (log.cost ?? 0));
+        result.add((
+          label: '$year',
+          tooltipLabel: '$year',
+          total: total,
+          isCurrent: year == now.year,
+        ));
+      }
+      return result;
+    }
+
+    final monthsCount = _spendingRange == SpendingRange.oneYear ? 12 : 6;
+    final result =
+        <({String label, String tooltipLabel, int total, bool isCurrent})>[];
+    for (var offset = monthsCount - 1; offset >= 0; offset--) {
+      final target = DateTime(now.year, now.month - offset, 1);
+      final total = filteredLogs
+          .where(
+            (log) =>
+                log.performedDate.year == target.year &&
+                log.performedDate.month == target.month,
+          )
+          .fold<int>(0, (sum, log) => sum + (log.cost ?? 0));
+      final monthName = monthNames[target.month - 1];
+      result.add((
+        label: monthsCount == 12 ? monthLetters[target.month - 1] : monthName,
+        tooltipLabel: '$monthName ${target.year}',
+        total: total,
+        isCurrent: offset == 0,
+      ));
+    }
+    return result;
+  }
+
   /// Monthly spending totals for the trailing 6 months (oldest -> newest)
-  /// used by the Insights bar chart.
+  /// kept for backward compatibility.
   List<({String label, int total, bool isCurrentMonth})>
   get monthlySpendingLast6Months {
     const monthNames = [
