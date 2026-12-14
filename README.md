@@ -8,10 +8,11 @@
 
   <h1>Caretendy</h1>
 
-  <p><strong>Keep What Matters in Good Shape.</strong></p>
+  <h3>Keep What Matters in Good Shape.</h3>
+
   <p>
-    A calm, tactile logbook for tracking personal belongings, recurring maintenance schedules,
-    warranty coverage, and care spending—backed by a live cloud API.
+    A calm, tactile logbook for personal belongings—track recurring maintenance, warranty countdowns,
+    and care spending in one place, backed by a live ASP.NET Core &amp; Supabase cloud API.
   </p>
 
   <p>
@@ -23,13 +24,18 @@
   </p>
 
   <p>
+    <a href="#screen-tour">Screen Tour</a> •
     <a href="#why-caretendy">Why Caretendy</a> •
     <a href="#core-features">Features</a> •
-    <a href="#design-system-tactile-logbook">Design System</a> •
+    <a href="#design-system--visual-assets">Design System</a> •
     <a href="#architecture">Architecture</a> •
     <a href="#quick-start">Quick Start</a> •
     <a href="#project-structure">Structure</a>
   </p>
+
+  <br />
+
+  <img src="docs/assets/caretendy_hero_showcase.png" alt="Caretendy Showcase — Asset Bento Grid, Tactile Light Home, and Dark Spending Insights" width="100%" />
 
 </div>
 
@@ -37,9 +43,52 @@
 
 ## Why Caretendy
 
-The things you rely on—your laptop, bike, air conditioner, camera, or tools—rarely break all at once. They wear down when routine care slips through the cracks.
+The things you rely on—your laptop, bike, air conditioner, camera, or power tools—rarely break all at once. They wear down quietly when filter cleanings, chain lubes, or expiring warranties slip through scattered notes.
 
-Caretendy replaces scattered notes and forgotten calendar alerts with **one quiet place** to see what you own, what needs attention next, when warranties expire, and how much upkeep actually costs over time.
+Caretendy replaces forgotten calendar alerts with **one purposeful logbook**: see what needs care this week, mark tasks done in a single swipe, spot expiring warranties before coverage ends, and understand what upkeep actually costs over time.
+
+---
+
+## Screen Tour
+
+Every screen honors Caretendy's **Tactile Logbook** aesthetic across both **Warm Alabaster Light** and **Warm Espresso Obsidian Dark** themes, anchored by a dark-capsule **Floating Pill Navigation Bar**.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_home_light.png" alt="Home Dashboard Light Mode" width="230" /><br />
+      <strong>Today &amp; Care Health</strong><br />
+      <sub>Dual-tone urgency header, live Care Health Ring, 7-day strip, and notched Terracotta priority ticket.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_assets_grid.png" alt="2-Column Asset Bento Grid" width="230" /><br />
+      <strong>2-Column Asset Bento</strong><br />
+      <sub>Grid or compact list toggle, instant search, category chips, and status pills for every item.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_home_dark.png" alt="Home Dashboard Dark Mode" width="230" /><br />
+      <strong>Warm Obsidian Dark Mode</strong><br />
+      <sub>Deep espresso surfaces (<code>#151311</code>), crisp white dock icons, and high-contrast status chips.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_schedule.png" alt="Swipeable Maintenance Schedule" width="230" /><br />
+      <strong>Swipeable Schedule</strong><br />
+      <sub>Grouped Overdue, Today &amp; Upcoming queues—swipe right to complete, left to snooze.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_insights.png" alt="Multi-Range Spending Insights" width="230" /><br />
+      <strong>Spending Insights (6M · 1Y · All)</strong><br />
+      <sub>Interactive cost bar chart across 6 months, 1 year, or all time, plus top asset cost rankings.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screen_app_guide.png" alt="Interactive App Guide Simulation" width="230" /><br />
+      <strong>Interactive App Guide</strong><br />
+      <sub>4-step hands-on visual simulation shown on first sign-up or anytime from Profile, with Skip support.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -47,21 +96,22 @@ Caretendy replaces scattered notes and forgotten calendar alerts with **one quie
 
 | Area | What It Does |
 |---|---|
-| **Home Care Health Ring** | Live dashboard ring (`fl_chart`) showing the percentage of your assets currently on track, next priority action, and recently accessed items. |
-| **Personal Asset Logbook** | Track purchase price, purchase date, brand/model, notes, archive state, search, category filters, and smooth `Hero` transitions into details. |
-| **Warranty Coverage Countdown** | Visual progress bar showing remaining warranty days with automatic **Active**, **Expiring soon** (≤ 30 days), and **Expired** indicators. |
-| **Smart Maintenance Presets** | One-tap schedule templates tailored by category (*Electronics*, *Vehicle*, *Appliances*, *Furniture*, *Tools*, *Other*). |
-| **Swipe Complete & Snooze** | Swipe right on any schedule card to mark **Done**, or swipe left to snooze **+3 days** / **+7 days**—plus accessible 48dp checklists. |
-| **Local Care Reminders** | On-device Android notifications scheduled at **09:00 AM** for **3 days before**, **1 day before**, and **due day**, with an opt-in switch in Profile. |
-| **6-Month Spending Insights** | Interactive monthly spending bar chart, top assets by maintenance cost, and per-asset filtering in the Insights tab. |
+| **Care Health Ring & Week Strip** | Live dashboard ring (`fl_chart`) tracking healthy assets, paired with an interactive **This week** day selector and notched **Next care action** ticket card. |
+| **Personal Asset Logbook** | Switch between a 2-column Bento grid and compact list, search/filter by category, inspect purchase metadata & notes, or archive retired gear with smooth `Hero` transitions. |
+| **Warranty Coverage Countdown** | Visual progress bar showing remaining warranty days with automatic **Active**, **Expiring soon** (≤ 30 days), and **Expired** states. |
+| **Smart Maintenance Presets** | One-tap interval templates tailored by category (*Electronics*, *Vehicle*, *Appliances*, *Furniture*, *Tools*, *Other*). |
+| **Swipe Complete & Snooze** | Swipe right on any schedule card to mark **Done**, or swipe left to snooze **+3 days** / **+7 days**—alongside accessible 48dp checklists. |
+| **Local Care Reminders** | On-device Android notifications scheduled at **09:00 AM** for **3 days before**, **1 day before**, and **due day**, toggled cleanly in Profile. |
+| **6M · 1Y · All Spending Insights** | Interactive spending bar chart supporting 6-month, 1-year, and full-history views, top-cost asset ranking, and per-asset care log filtering. |
 | **Multi-Currency Display** | Switch display formatting anytime between `IDR`, `USD`, `SGD`, `MYR`, and `EUR` in Profile. |
-| **Seamless Cloud Wake-Up** | Automatic 503 container auto-wake and single-flight JWT refresh inside `ApiClient`—no manual browser wake-up required. |
+| **Interactive Visual Walkthrough** | Mini simulated widgets (warranty states, swipe actions, and chart previews) guide new users right after registration and remain replayable in Profile. |
+| **Seamless Cloud Wake-Up** | Automatic `503` container auto-wake and single-flight JWT refresh inside `ApiClient`—no manual browser wake-up needed. |
 
 ---
 
-## Design System ("Tactile Logbook")
+## Design System & Visual Assets
 
-Caretendy pairs a warm paper-and-clay aesthetic with restrained motion (`AppMotion`, honoring Android *Remove Animations*), tactile haptics (`AppPressable`), and custom duotone SVG navigation icons.
+Caretendy pairs warm paper-and-clay tokens with restrained motion (`AppMotion`, honoring Android *Remove Animations*), subtle haptics (`AppPressable`), and custom duotone SVG navigation icons.
 
 | Token | Light (*Warm Alabaster*) | Dark (*Warm Espresso Obsidian*) |
 |---|---|---|
@@ -71,6 +121,53 @@ Caretendy pairs a warm paper-and-clay aesthetic with restrained motion (`AppMoti
 | **Primary Text (`textPrimary`)** | `#1F2421` (*Deep Pine Charcoal*) | `#F4EFE8` (*Warm Off-White*) |
 | **Warm Accent (`warmAccent`)** | `#C4623D` (*Terracotta Clay*) | `#E07A54` (*Warm Terracotta*) |
 | **Typography** | **Bricolage Grotesque** (Headings) + **Onest** (Body & Tabular UI) | Same |
+
+<details>
+<summary><strong>🎨 Adaptive Category &amp; Maintenance Illustrations</strong></summary>
+
+Each category artwork adapts automatically between Light and Dark themes using dedicated vector-derived PNG pairs in [`mobile/assets/illustrations/`](mobile/assets/illustrations):
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/illustrations/assets/dark/asset_laptop_dark.png" />
+        <img src="mobile/assets/illustrations/assets/light/asset_laptop.png" alt="Electronics Illustration" width="64" />
+      </picture><br />
+      <sub>Electronics</sub>
+    </td>
+    <td align="center" width="20%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/illustrations/assets/dark/asset_air_conditioner_dark.png" />
+        <img src="mobile/assets/illustrations/assets/light/asset_air_conditioner.png" alt="Appliances Illustration" width="64" />
+      </picture><br />
+      <sub>Appliances</sub>
+    </td>
+    <td align="center" width="20%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/illustrations/assets/dark/asset_bicycle_dark.png" />
+        <img src="mobile/assets/illustrations/assets/light/asset_bicycle.png" alt="Vehicle Illustration" width="64" />
+      </picture><br />
+      <sub>Vehicle</sub>
+    </td>
+    <td align="center" width="20%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/illustrations/assets/dark/asset_camera_dark.png" />
+        <img src="mobile/assets/illustrations/assets/light/asset_camera.png" alt="Photography Gear Illustration" width="64" />
+      </picture><br />
+      <sub>Camera Gear</sub>
+    </td>
+    <td align="center" width="20%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/illustrations/maintenance/maintenance_tools_dark.png" />
+        <img src="mobile/assets/illustrations/maintenance/maintenance_tools.png" alt="Maintenance Tools Illustration" width="64" />
+      </picture><br />
+      <sub>Tools &amp; Care</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
@@ -104,7 +201,7 @@ Because this repository holds both `mobile/` and `backend/`, opening the root fo
 </details>
 
 <details>
-<summary><strong>⌨️ Run via Flutter CLI, Tests & APK Build</strong></summary>
+<summary><strong>⌨️ Run via Flutter CLI, Tests &amp; APK Build</strong></summary>
 
 ```powershell
 cd mobile
@@ -156,18 +253,18 @@ Caretendy/
 │   ├── android/                   # Gradle & Android manifest (compileSdk 37, desugaring)
 │   ├── assets/                    # App icon, brand SVGs, nav icons, illustrations, fonts
 │   ├── lib/
-│   │   ├── app/                   # App root, config, routes, 5-tab shell
+│   │   ├── app/                   # App root, config, routes, floating-pill 5-tab shell
 │   │   ├── core/                  # Theme, network (auto-wake + JWT refresh), notifications, prefs, widgets
-│   │   └── features/              # auth, dashboard, assets, schedules, history, profile
-│   └── test/                      # Unit & widget flow tests (35 tests)
+│   │   └── features/              # auth, dashboard, assets, schedules, history, profile, guide
+│   └── test/                      # Unit & widget flow tests (38 tests)
 ├── backend/                       # ASP.NET Core Web API (.NET 11, EF Core, Npgsql)
 │   ├── src/
 │   │   ├── Caretendy.Domain/
 │   │   ├── Caretendy.Application/
 │   │   ├── Caretendy.Infrastructure/
 │   │   └── Caretendy.Api/
-│   └── tests/                     # Unit & integration tests
-└── docs/                          # Product, UX, Architecture, API & Schema documentation
+│   └── tests/                     # Unit & integration tests (7 tests)
+└── docs/                          # Product, UX, Architecture, API, Schema & README showcase assets
 ```
 
 </details>
