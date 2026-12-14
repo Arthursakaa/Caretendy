@@ -20,6 +20,9 @@ dependencies:
   skeletonizer: ^3.0.0
   flutter_animate: ^4.5.2
   lucide_icons_flutter: ^4.0.5
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_slidable: ^5.2.0
 
 dev_dependencies:
   flutter_test:

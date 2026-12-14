@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/network/api_client.dart';
+import '../core/preferences/preferences_provider.dart';
 import '../core/storage/token_storage.dart';
 import '../core/theme/theme.dart';
 import '../features/assets/data/asset_repository.dart';
@@ -56,6 +57,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
   late final TokenStorage _tokenStorage;
   late final ApiClient _apiClient;
   late final ThemeProvider _themeProvider;
+  late final PreferencesProvider _preferencesProvider;
   late final AuthProvider _authProvider;
   late final AssetsProvider _assetsProvider;
   late final SchedulesProvider _schedulesProvider;
@@ -72,6 +74,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
     );
 
     _themeProvider = ThemeProvider(initialMode: widget.initialThemeMode);
+    _preferencesProvider = PreferencesProvider()..load();
     _authProvider = AuthProvider(
       repository:
           widget.authRepository ??
@@ -121,6 +124,7 @@ class _CaretendyAppState extends State<CaretendyApp> {
     _schedulesProvider.dispose();
     _assetsProvider.dispose();
     _authProvider.dispose();
+    _preferencesProvider.dispose();
     _themeProvider.dispose();
     _apiClient.dispose();
     super.dispose();
@@ -131,6 +135,9 @@ class _CaretendyAppState extends State<CaretendyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<ThemeProvider>.value(value: _themeProvider),
+        ChangeNotifierProvider<PreferencesProvider>.value(
+          value: _preferencesProvider,
+        ),
         ChangeNotifierProvider<AuthProvider>.value(value: _authProvider),
         ChangeNotifierProvider<AssetsProvider>.value(value: _assetsProvider),
         ChangeNotifierProvider<SchedulesProvider>.value(

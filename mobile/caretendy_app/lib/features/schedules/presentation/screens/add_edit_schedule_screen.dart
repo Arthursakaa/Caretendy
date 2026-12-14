@@ -6,6 +6,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../assets/domain/asset_item.dart';
 import '../../../assets/presentation/assets_provider.dart';
+import '../../domain/maintenance_presets.dart';
 import '../../domain/maintenance_schedule.dart';
 import '../schedules_provider.dart';
 
@@ -141,6 +142,17 @@ class _AddEditScheduleScreenState extends State<AddEditScheduleScreen> {
       _selectedAssetId = assets.first.id;
     }
 
+    AssetItem? currentAsset;
+    for (final a in assets) {
+      if (a.id == _selectedAssetId) {
+        currentAsset = a;
+        break;
+      }
+    }
+    final presets = !widget.isEditMode && currentAsset != null
+        ? MaintenancePresets.forCategory(currentAsset.category)
+        : const <MaintenancePreset>[];
+
     return Scaffold(
       appBar: AppBar(
         leading: AppPressable(
@@ -242,6 +254,71 @@ class _AddEditScheduleScreenState extends State<AddEditScheduleScreen> {
                             value == null ? 'Select an asset.' : null,
                       ),
                     const SizedBox(height: AppSpacing.sm),
+
+                    if (presets.isNotEmpty) ...[
+                      Text(
+                        'Suggested for ${currentAsset!.category.label}',
+                        style: AppTypography.caption.copyWith(
+                          color: colors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Wrap(
+                        spacing: AppSpacing.xs,
+                        runSpacing: AppSpacing.xs,
+                        children: [
+                          for (final preset in presets)
+                            AppPressable(
+                              key: ValueKey<String>(
+                                'schedule-preset-${preset.title}',
+                              ),
+                              enforceMinTouchTarget: false,
+                              borderRadius: AppRadius.full,
+                              onPressed: () {
+                                setState(() {
+                                  _titleController.text = preset.title;
+                                  _recurrenceType = preset.recurrenceType;
+                                  _recurrenceInterval =
+                                      preset.recurrenceInterval;
+                                  _dueDate = DateTime.now().add(
+                                    Duration(
+                                      days: preset.defaultDueDaysFromNow,
+                                    ),
+                                  );
+                                  if (preset.notes != null &&
+                                      _notesController.text.trim().isEmpty) {
+                                    _notesController.text = preset.notes!;
+                                  }
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.md,
+                                  vertical: AppSpacing.xs,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colors.surfaceWarm,
+                                  borderRadius: AppRadius.full,
+                                  border: Border.all(
+                                    color: colors.warmAccent.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                  ),
+                                ),
+                                child: Text(
+                                  '${preset.title} • ${preset.intervalSummary}',
+                                  style: AppTypography.caption.copyWith(
+                                    color: colors.warmAccent,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
 
                     AppTextField(
                       key: const ValueKey<String>('schedule-title-field'),
@@ -374,6 +451,71 @@ class _AddEditScheduleScreenState extends State<AddEditScheduleScreen> {
                       controller: _costController,
                     ),
                     const SizedBox(height: AppSpacing.sm),
+
+                    if (presets.isNotEmpty) ...[
+                      Text(
+                        'Suggested for ${currentAsset!.category.label}',
+                        style: AppTypography.caption.copyWith(
+                          color: colors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Wrap(
+                        spacing: AppSpacing.xs,
+                        runSpacing: AppSpacing.xs,
+                        children: [
+                          for (final preset in presets)
+                            AppPressable(
+                              key: ValueKey<String>(
+                                'schedule-preset-${preset.title}',
+                              ),
+                              enforceMinTouchTarget: false,
+                              borderRadius: AppRadius.full,
+                              onPressed: () {
+                                setState(() {
+                                  _titleController.text = preset.title;
+                                  _recurrenceType = preset.recurrenceType;
+                                  _recurrenceInterval =
+                                      preset.recurrenceInterval;
+                                  _dueDate = DateTime.now().add(
+                                    Duration(
+                                      days: preset.defaultDueDaysFromNow,
+                                    ),
+                                  );
+                                  if (preset.notes != null &&
+                                      _notesController.text.trim().isEmpty) {
+                                    _notesController.text = preset.notes!;
+                                  }
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.md,
+                                  vertical: AppSpacing.xs,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colors.surfaceWarm,
+                                  borderRadius: AppRadius.full,
+                                  border: Border.all(
+                                    color: colors.warmAccent.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                  ),
+                                ),
+                                child: Text(
+                                  '${preset.title} • ${preset.intervalSummary}',
+                                  style: AppTypography.caption.copyWith(
+                                    color: colors.warmAccent,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
 
                     AppTextField(
                       key: const ValueKey<String>('schedule-notes-field'),

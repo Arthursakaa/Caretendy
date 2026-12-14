@@ -224,6 +224,15 @@ class AssetDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
 
+            // Warranty Coverage Countdown Card
+            if (asset.warrantyExpiryDate != null) ...[
+              _WarrantyCoverageCard(
+                purchaseDate: asset.purchaseDate,
+                expiryDate: asset.warrantyExpiryDate!,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+            ],
+
             // Next Maintenance Card
             _DetailCard(
               title: 'Next Maintenance',
@@ -539,6 +548,149 @@ class _DetailKeyValueRow extends StatelessWidget {
               textAlign: TextAlign.end,
               style: isTabular ? AppTypography.tabular(valueStyle) : valueStyle,
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WarrantyCoverageCard extends StatelessWidget {
+  const _WarrantyCoverageCard({
+    required this.purchaseDate,
+    required this.expiryDate,
+  });
+
+  final DateTime? purchaseDate;
+  final DateTime expiryDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final expiry = DateTime(expiryDate.year, expiryDate.month, expiryDate.day);
+    final remainingDays = expiry.difference(today).inDays;
+
+    final start =
+        purchaseDate != null && purchaseDate!.isBefore(expiry)
+            ? DateTime(
+                purchaseDate!.year,
+                purchaseDate!.month,
+                purchaseDate!.day,
+              )
+            : expiry.subtract(const Duration(days: 365));
+
+    final totalDays = expiry.difference(start).inDays.clamp(1, 36500);
+    final elapsedDays = today.difference(start).inDays.clamp(0, totalDays);
+    final remainingRatio = remainingDays <= 0
+        ? 0.0
+        : (1.0 - (elapsedDays / totalDays)).clamp(0.05, 1.0);
+
+    final bool isExpired = remainingDays < 0;
+    final bool isExpiringSoon = !isExpired && remainingDays <= 30;
+
+    final barColor = isExpired
+        ? colors.statusOverdue
+        : isExpiringSoon
+        ? colors.statusDueToday
+        : colors.statusCompleted;
+
+    final statusLabel = isExpired
+        ? 'Expired ${-remainingDays} ${-remainingDays == 1 ? 'day' : 'days'} ago'
+        : remainingDays == 0
+        ? 'Expires today'
+        : 'Expires in $remainingDays ${remainingDays == 1 ? 'day' : 'days'}';
+
+    final badgeText = isExpired
+        ? 'Expired'
+        : isExpiringSoon
+        ? 'Expiring soon'
+        : 'Active';
+
+    return Container(
+      key: const ValueKey<String>('asset-warranty-card'),
+      padding: AppSpacing.cardPadding,
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: AppRadius.card,
+        border: Border.all(
+          color: isExpiringSoon || isExpired
+              ? barColor.withValues(alpha: 0.35)
+              : colors.border,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Warranty Coverage',
+                  style: AppTypography.cardTitle.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: barColor.withValues(alpha: 0.14),
+                  borderRadius: AppRadius.full,
+                ),
+                child: Text(
+                  badgeText,
+                  style: AppTypography.caption.copyWith(
+                    color: barColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            statusLabel,
+            style: AppTypography.tabular(
+              AppTypography.bodySmall.copyWith(
+                color: colors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          ClipRRect(
+            borderRadius: AppRadius.full,
+            child: LinearProgressIndicator(
+              value: remainingRatio,
+              minHeight: 8,
+              backgroundColor: colors.surfaceElevated,
+              valueColor: AlwaysStoppedAnimation<Color>(barColor),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                purchaseDate != null
+                    ? 'Bought ${AppFormatters.shortDate(purchaseDate!)}'
+                    : 'Coverage window',
+                style: AppTypography.caption.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+              Text(
+                'Ends ${AppFormatters.shortDate(expiryDate)}',
+                style: AppTypography.caption.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+            ],
           ),
         ],
       ),

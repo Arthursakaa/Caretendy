@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/services/notification_service.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../data/schedule_repository.dart';
 import '../domain/maintenance_schedule.dart';
@@ -92,6 +93,7 @@ class SchedulesProvider extends ChangeNotifier {
       _allSchedules = await repository.listSchedules();
       _completedLogs = await repository.listLogs();
       _hasLoaded = true;
+      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
     } catch (_) {
       _errorMessage = 'Unable to load maintenance schedules. Please try again.';
     } finally {
@@ -108,6 +110,7 @@ class SchedulesProvider extends ChangeNotifier {
     try {
       final created = await repository.createSchedule(input);
       _allSchedules = await repository.listSchedules();
+      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
       return created;
     } catch (_) {
       _errorMessage = 'Unable to create schedule right now.';
@@ -129,6 +132,7 @@ class SchedulesProvider extends ChangeNotifier {
     try {
       final updated = await repository.updateSchedule(id, input);
       _allSchedules = await repository.listSchedules();
+      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
       return updated;
     } catch (_) {
       _errorMessage = 'Unable to update schedule right now.';
@@ -147,6 +151,7 @@ class SchedulesProvider extends ChangeNotifier {
     try {
       await repository.deactivateSchedule(id);
       _allSchedules = await repository.listSchedules();
+      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
       return true;
     } catch (_) {
       _errorMessage = 'Unable to deactivate schedule right now.';
@@ -169,6 +174,7 @@ class SchedulesProvider extends ChangeNotifier {
       final result = await repository.completeSchedule(id, input);
       _allSchedules = await repository.listSchedules();
       _completedLogs = await repository.listLogs();
+      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
       return result;
     } catch (_) {
       _errorMessage = 'Unable to complete schedule right now.';
@@ -177,5 +183,34 @@ class SchedulesProvider extends ChangeNotifier {
       _isSaving = false;
       notifyListeners();
     }
+  }
+
+  /// Snoozes an active schedule forward by [days] from today or its current
+  /// due date (whichever is later).
+  Future<MaintenanceSchedule?> snoozeSchedule(String id, int days) async {
+    final existing = findById(id);
+    if (existing == null || !existing.isActive) return null;
+
+    final baseDate = existing.dueDate.isAfter(now) ? existing.dueDate : now;
+    final nextDue = DateTime(
+      baseDate.year,
+      baseDate.month,
+      baseDate.day,
+    ).add(Duration(days: days));
+
+    return updateSchedule(
+      id,
+      ScheduleUpsertInput(
+        assetId: existing.assetId,
+        assetName: existing.assetName,
+        title: existing.title,
+        dueDate: nextDue,
+        description: existing.description,
+        recurrenceType: existing.recurrenceType,
+        recurrenceInterval: existing.recurrenceInterval,
+        estimatedCost: existing.estimatedCost,
+        illustration: existing.illustration,
+      ),
+    );
   }
 }

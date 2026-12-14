@@ -1,3 +1,4 @@
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -174,26 +175,75 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
       for (var i = 0; i < items.length; i++) {
         final schedule = items[i];
         final status = schedule.statusAt(provider.now);
+        final tile = ScheduleListTile(
+          key: ValueKey<String>('schedule-tile-${schedule.id}'),
+          title: schedule.title,
+          assetName: schedule.assetName,
+          dueLabel: 'Due ${AppFormatters.shortDate(schedule.dueDate)}',
+          status: status,
+          isHighlighted: highlightTiles,
+          isCompleted: !schedule.isActive,
+          thumbnailAssetPath: _resolveThumb(schedule.illustration, brightness),
+          onToggleComplete: schedule.isActive
+              ? (_) =>
+                    context.push(AppRoutes.completeSchedulePath(schedule.id))
+              : null,
+          onTap: () => context.push(AppRoutes.scheduleDetailPath(schedule.id)),
+        );
+
         sections.add(
-          ScheduleListTile(
-            key: ValueKey<String>('schedule-tile-${schedule.id}'),
-            title: schedule.title,
-            assetName: schedule.assetName,
-            dueLabel: 'Due ${AppFormatters.shortDate(schedule.dueDate)}',
-            status: status,
-            isHighlighted: highlightTiles,
-            isCompleted: !schedule.isActive,
-            thumbnailAssetPath: _resolveThumb(
-              schedule.illustration,
-              brightness,
-            ),
-            onToggleComplete: schedule.isActive
-                ? (_) =>
-                      context.push(AppRoutes.completeSchedulePath(schedule.id))
-                : null,
-            onTap: () =>
-                context.push(AppRoutes.scheduleDetailPath(schedule.id)),
-          ),
+          schedule.isActive
+              ? Slidable(
+                  key: ValueKey<String>('schedule-slidable-${schedule.id}'),
+                  startActionPane: ActionPane(
+                    motion: const DrawerMotion(),
+                    extentRatio: 0.28,
+                    children: [
+                      SlidableAction(
+                        onPressed: (ctx) => ctx.push(
+                          AppRoutes.completeSchedulePath(schedule.id),
+                        ),
+                        backgroundColor: colors.statusCompleted,
+                        foregroundColor: colors.onActionPrimary,
+                        icon: Icons.check_rounded,
+                        label: 'Done',
+                        borderRadius: AppRadius.card,
+                      ),
+                    ],
+                  ),
+                  endActionPane: ActionPane(
+                    motion: const DrawerMotion(),
+                    extentRatio: 0.48,
+                    children: [
+                      SlidableAction(
+                        onPressed: (_) =>
+                            _snooze(context, provider, schedule, 3),
+                        backgroundColor: colors.warmAccent,
+                        foregroundColor: colors.onActionPrimary,
+                        icon: Icons.snooze_rounded,
+                        label: '+3d',
+                        borderRadius: BorderRadius.only(
+                          topLeft: AppRadius.card.topLeft,
+                          bottomLeft: AppRadius.card.bottomLeft,
+                        ),
+                      ),
+                      SlidableAction(
+                        onPressed: (_) =>
+                            _snooze(context, provider, schedule, 7),
+                        backgroundColor: colors.brandPrimary,
+                        foregroundColor: colors.onActionPrimary,
+                        icon: Icons.event_repeat_rounded,
+                        label: '+7d',
+                        borderRadius: BorderRadius.only(
+                          topRight: AppRadius.card.topRight,
+                          bottomRight: AppRadius.card.bottomRight,
+                        ),
+                      ),
+                    ],
+                  ),
+                  child: tile,
+                )
+              : tile,
         );
         if (i < items.length - 1) {
           sections.add(const SizedBox(height: AppSpacing.md));
@@ -244,5 +294,24 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
         children: sections,
       ),
     );
+  }
+
+  Future<void> _snooze(
+    BuildContext context,
+    SchedulesProvider provider,
+    MaintenanceSchedule schedule,
+    int days,
+  ) async {
+    final updated = await provider.snoozeSchedule(schedule.id, days);
+    if (!context.mounted) return;
+    if (updated != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Snoozed "${schedule.title}" to ${AppFormatters.shortDate(updated.dueDate)}',
+          ),
+        ),
+      );
+    }
   }
 }

@@ -1,19 +1,51 @@
 import 'package:intl/intl.dart';
 
-/// Shared date & currency formatters aligned with Caretendy's `IDR` default.
+/// Shared date & currency formatters aligned with Caretendy's `IDR` default
+/// and user-selectable display currency.
 abstract final class AppFormatters {
-  static final _idrFormat = NumberFormat.currency(
-    locale: 'en_US',
-    symbol: 'Rp',
-    decimalDigits: 0,
-  );
+  static String activeCurrencyCode = 'IDR';
+
+  static final _currencyFormats = <String, NumberFormat>{
+    'IDR': NumberFormat.currency(
+      locale: 'en_US',
+      symbol: 'Rp',
+      decimalDigits: 0,
+    ),
+    'USD': NumberFormat.currency(
+      locale: 'en_US',
+      symbol: '\$',
+      decimalDigits: 2,
+    ),
+    'SGD': NumberFormat.currency(
+      locale: 'en_US',
+      symbol: 'S\$',
+      decimalDigits: 2,
+    ),
+    'MYR': NumberFormat.currency(
+      locale: 'en_US',
+      symbol: 'RM',
+      decimalDigits: 2,
+    ),
+    'EUR': NumberFormat.currency(
+      locale: 'en_US',
+      symbol: '€',
+      decimalDigits: 2,
+    ),
+  };
 
   static final _shortDateFormat = DateFormat('MMM d, yyyy');
   static final _longDateFormat = DateFormat('MMMM d, yyyy');
   static final _headerDateFormat = DateFormat('EEEE, MMMM d, yyyy');
 
-  /// Formats an integer amount in IDR, e.g. `150000` -> `Rp150,000`.
-  static String idr(num amount) => _idrFormat.format(amount);
+  /// Formats an amount using [activeCurrencyCode] (default `IDR`, e.g. `Rp150,000`).
+  static String currency(num amount, {String? currencyCode}) {
+    final code = currencyCode ?? activeCurrencyCode;
+    final fmt = _currencyFormats[code] ?? _currencyFormats['IDR']!;
+    return fmt.format(amount);
+  }
+
+  /// Backward-compatible alias for [currency].
+  static String idr(num amount) => currency(amount);
 
   /// Formats a date as `Dec 18, 2026`.
   static String shortDate(DateTime date) => _shortDateFormat.format(date);

@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../core/preferences/preferences_provider.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../auth/presentation/auth_provider.dart';
+import '../../schedules/presentation/schedules_provider.dart';
 
 /// Caretendy Profile & Settings tab (`UX_FLOW.md` §8).
 ///
@@ -19,6 +21,8 @@ class ProfileScreen extends StatelessWidget {
     final colors = context.colors;
     final auth = context.watch<AuthProvider>();
     final themeProvider = context.watch<ThemeProvider>();
+    final prefs = context.watch<PreferencesProvider>();
+    final schedulesProvider = context.read<SchedulesProvider>();
     final user = auth.user;
 
     return Scaffold(
@@ -165,9 +169,60 @@ class ProfileScreen extends StatelessWidget {
               child: Column(
                 children: [
                   _SettingsRow(
+                    key: const ValueKey<String>('profile-currency-row'),
                     icon: Icons.payments_outlined,
                     title: 'Default currency',
-                    trailingText: user?.defaultCurrency ?? 'IDR',
+                    subtitle: 'Used across spending insights and logs',
+                    trailingText: prefs.currencyCode,
+                    onTap: () => _showCurrencyPicker(context, prefs),
+                  ),
+                  Divider(height: 1, color: colors.divider),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.sm,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.notifications_active_outlined,
+                          size: 20,
+                          color: colors.textSecondary,
+                        ),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Care reminders',
+                                style: AppTypography.body.copyWith(
+                                  color: colors.textPrimary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              Text(
+                                'Notify 3 days, 1 day, and on due day (9:00 AM)',
+                                style: AppTypography.caption.copyWith(
+                                  color: colors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Switch.adaptive(
+                          key: const ValueKey<String>(
+                            'profile-reminders-switch',
+                          ),
+                          value: prefs.notificationsEnabled,
+                          activeThumbColor: colors.warmAccent,
+                          onChanged: (enabled) => prefs.setNotificationsEnabled(
+                            enabled,
+                            schedules: schedulesProvider.allSchedules,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   Divider(height: 1, color: colors.divider),
                   _SettingsRow(
@@ -269,6 +324,7 @@ class _ThemeOptionButton extends StatelessWidget {
 
 class _SettingsRow extends StatelessWidget {
   const _SettingsRow({
+    super.key,
     required this.icon,
     required this.title,
     this.subtitle,
@@ -321,13 +377,15 @@ class _SettingsRow extends StatelessWidget {
               style: AppTypography.labelLarge.copyWith(
                 color: colors.textSecondary,
               ),
-            )
-          else if (onTap != null)
+            ),
+          if (onTap != null) ...[
+            if (trailingText != null) const SizedBox(width: AppSpacing.xs),
             Icon(
               Icons.chevron_right_rounded,
               size: 20,
               color: colors.textDisabled,
             ),
+          ],
         ],
       ),
     );
@@ -340,4 +398,82 @@ class _SettingsRow extends StatelessWidget {
       child: row,
     );
   }
+}
+
+Future<void> _showCurrencyPicker(
+  BuildContext context,
+  PreferencesProvider prefs,
+) async {
+  final colors = context.colors;
+  await showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: colors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (sheetCtx) {
+      return SafeArea(
+        child: Padding(
+          padding: AppSpacing.screenAll,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Select display currency',
+                style: AppTypography.titleSmall.copyWith(
+                  color: colors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                'Formats asset values, spending trends, and care logs.',
+                style: AppTypography.bodySmall.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              for (final item in PreferencesProvider.supportedCurrencies)
+                AppPressable(
+                  key: ValueKey<String>('currency-option-${item.code}'),
+                  isSelected: prefs.currencyCode == item.code,
+                  borderRadius: AppRadius.control,
+                  onPressed: () {
+                    prefs.setCurrencyCode(item.code);
+                    Navigator.of(sheetCtx).pop();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.md,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item.label,
+                            style: AppTypography.body.copyWith(
+                              color: colors.textPrimary,
+                              fontWeight: prefs.currencyCode == item.code
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                        if (prefs.currencyCode == item.code)
+                          Icon(
+                            Icons.check_rounded,
+                            size: 20,
+                            color: colors.warmAccent,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
