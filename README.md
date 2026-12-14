@@ -1,14 +1,9 @@
 <div align="center">
 
-  <img src="mobile/assets/branding/caretendy_app_icon_master.png" alt="Caretendy App Icon" width="96" height="96" />
-
-  <br />
-  <br />
-
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="mobile/assets/branding/caretendy_mark_dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="mobile/assets/branding/caretendy_mark_light.svg" />
-    <img src="mobile/assets/branding/caretendy_mark_light.svg" alt="Caretendy Brand Mark" width="36" height="36" />
+    <img src="mobile/assets/branding/caretendy_mark_light.svg" alt="Caretendy Brand Mark" width="88" height="88" />
   </picture>
 
   <h1>Caretendy</h1>
