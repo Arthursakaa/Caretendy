@@ -44,3 +44,6 @@ google-services.json
 *.suo
 *.db
 *.sqlite
+
+# Local portfolio export kit
+docs/portfolio-kit/
