@@ -127,6 +127,15 @@ void main() {
           await tester.tap(registerSubmitBtn);
           await tester.pumpAndSettle();
 
+          // Post-registration -> Interactive Visual App Guide with Skip
+          final skipGuideBtn = find.byKey(
+            const ValueKey<String>('guide-skip-btn'),
+          );
+          expect(skipGuideBtn, findsOneWidget);
+          expect(find.text('Track every asset & warranty'), findsOneWidget);
+          await tester.tap(skipGuideBtn);
+          await tester.pumpAndSettle();
+
           // Authenticated -> Home Dashboard tab
           expect(find.text('Active Assets'), findsOneWidget);
           expect(find.text('Next action'), findsOneWidget);

@@ -66,11 +66,23 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
-                    child: Text(
-                      'Schedule',
-                      style: AppTypography.displayMobile.copyWith(
-                        color: colors.textPrimary,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Schedule',
+                          style: AppTypography.displayMobile.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                        if (provider.hasAnyForCurrentFilter)
+                          Text(
+                            'Swipe right to complete, left to snooze',
+                            style: AppTypography.caption.copyWith(
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   PrimaryButton(
@@ -140,8 +152,8 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
             ? 'No ${provider.filter.label.toLowerCase()} schedules'
             : 'No maintenance schedules yet',
         message: isFiltered
-            ? 'You have no tasks matching this filter right now.'
-            : 'Add recurring or one-time care reminders to keep your belongings in great shape.',
+            ? 'No tasks match this filter right now.'
+            : 'Add a care reminder with one-tap category presets so nothing wears out unexpectedly.',
         icon: Icons.event_available_outlined,
         actionLabel: isFiltered ? 'Show all schedules' : 'Add schedule',
         onAction: isFiltered

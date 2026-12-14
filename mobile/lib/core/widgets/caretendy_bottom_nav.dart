@@ -35,14 +35,16 @@ class CaretendyBottomNav extends StatelessWidget {
     final duration = AppMotion.effective(context, AppMotion.normal);
 
     // Theme-adaptive floating pill dock:
-    // Light mode -> high-contrast Deep Pine Charcoal floating capsule.
-    // Dark mode  -> warm elevated Espresso capsule with subtle rim.
+    // Light mode -> Deep Pine Charcoal floating capsule.
+    // Dark mode  -> Warm Espresso Elevated capsule with subtle rim.
+    // Active pill always uses Terracotta Clay + crisp white foreground so icons
+    // never turn dark in Dark mode.
     final dockBg = isDark ? colors.surfaceElevated : colors.brandPrimary;
-    final activePillBg = colors.warmAccent;
-    final activeFg = colors.onActionPrimary;
+    final activePillBg = AppBrandColors.terracottaClay;
+    const activeFg = AppBrandColors.pureWhite;
     final inactiveFg = isDark
-        ? colors.textSecondary
-        : colors.onActionPrimary.withValues(alpha: 0.72);
+        ? colors.textPrimary.withValues(alpha: 0.78)
+        : AppBrandColors.pureWhite.withValues(alpha: 0.74);
     final dockShadow = isDark
         ? Colors.black.withValues(alpha: 0.45)
         : colors.brandPrimary.withValues(alpha: 0.24);
@@ -151,7 +153,7 @@ class CaretendyBottomNav extends StatelessWidget {
                                           fontSize: 9,
                                           height: 1.1,
                                           fontWeight: FontWeight.w700,
-                                          color: colors.onActionPrimary,
+                                          color: AppBrandColors.pureWhite,
                                         ),
                                       ),
                                     ),

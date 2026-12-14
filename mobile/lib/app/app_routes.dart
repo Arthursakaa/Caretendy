@@ -5,6 +5,7 @@ abstract final class AppRoutes {
   static const String welcome = '/welcome';
   static const String signIn = '/sign-in';
   static const String register = '/register';
+  static const String guide = '/guide';
 
   // Authenticated 5-tab MVP shell
   static const String home = '/home';

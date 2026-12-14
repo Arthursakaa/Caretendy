@@ -340,9 +340,9 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             ),
             const SizedBox(height: AppSpacing.xxl),
 
-            // Recently Accessed Section
+            // Your Belongings Section
             SectionHeader(
-              title: 'Recently accessed',
+              title: 'Your belongings',
               trailingLabel: 'See all',
               onTrailingPressed: () => context.go(AppRoutes.assets),
             ),
@@ -596,7 +596,7 @@ class _DashboardSummaryBanner extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Due Soon',
+                      'Need Care',
                       style: AppTypography.caption.copyWith(
                         color: secondaryText,
                       ),

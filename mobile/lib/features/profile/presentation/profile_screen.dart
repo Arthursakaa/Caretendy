@@ -121,7 +121,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Choose Warm Alabaster light, Warm Espresso dark, or follow Android system settings.',
+                    'Match your phone or pick Light or Dark theme.',
                     style: AppTypography.bodySmall.copyWith(
                       color: colors.textSecondary,
                     ),
@@ -231,6 +231,14 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                  ),
+                  Divider(height: 1, color: colors.divider),
+                  _SettingsRow(
+                    key: const ValueKey<String>('profile-guide-row'),
+                    icon: Icons.auto_stories_outlined,
+                    title: 'App guide & walkthrough',
+                    subtitle: 'See how Caretendy works with visual examples',
+                    onTap: () => context.push(AppRoutes.guide),
                   ),
                   Divider(height: 1, color: colors.divider),
                   _SettingsRow(

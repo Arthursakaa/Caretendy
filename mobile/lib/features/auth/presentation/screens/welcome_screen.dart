@@ -79,15 +79,6 @@ class WelcomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'PERSONAL CARE LOGBOOK',
-                            style: AppTypography.caption.copyWith(
-                              color: colors.warmAccent,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.9,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(
                             'Keep what matters in good shape.',
                             style: AppTypography.displayMobile.copyWith(
                               color: colors.textPrimary,
@@ -95,7 +86,7 @@ class WelcomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           Text(
-                            'Organize your personal belongings, stay ahead of routine maintenance, and log service history in one calm space.',
+                            'Track warranties, recurring maintenance, and service costs for your everyday gear in one calm logbook.',
                             style: AppTypography.body.copyWith(
                               color: colors.textSecondary,
                             ),
@@ -106,20 +97,20 @@ class WelcomeScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.xl),
                     const _WelcomeHighlightRow(
                       icon: Icons.inventory_2_outlined,
-                      title: 'Every asset in one place',
-                      subtitle: 'Track warranties, purchase details, and care notes for electronics, appliances, and gear.',
+                      title: 'Every asset & warranty tracked',
+                      subtitle: 'Store purchase details, warranty countdowns, and care notes for electronics, appliances, and bikes.',
                     ),
                     const SizedBox(height: AppSpacing.md),
                     const _WelcomeHighlightRow(
                       icon: Icons.event_repeat_rounded,
-                      title: 'Clear maintenance schedules',
-                      subtitle: 'See what is overdue, due today, or coming up next without noisy clutter.',
+                      title: 'Timely care reminders',
+                      subtitle: 'Get 9:00 AM alerts before service is due, or swipe to complete and snooze tasks.',
                     ),
                     const SizedBox(height: AppSpacing.md),
                     const _WelcomeHighlightRow(
                       icon: Icons.receipt_long_outlined,
-                      title: 'Honest care history & costs',
-                      subtitle: 'Record completed servicing and understand what you spend over time.',
+                      title: 'Clear spending insights',
+                      subtitle: 'Review 6-month, yearly, and per-asset maintenance costs at a glance.',
                     ),
                   ],
                 ),

@@ -150,5 +150,74 @@ void main() {
         expect(find.text('Add an asset to start tracking'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'AppGuideScreen opens from Profile, walks through all 4 simulations, and finishes',
+      (tester) async {
+        await tester.pumpWidget(
+          CaretendyApp(
+            useMockData: true,
+            initialLocation: AppRoutes.home,
+            authRepository: MockAuthRepository(
+              simulatedDelay: Duration.zero,
+              initialUser: const AuthUser(
+                id: 'u1',
+                name: 'Arthur Saka',
+                email: 'arthur@caretendy.app',
+              ),
+            ),
+            assetRepository: MockAssetRepository(simulatedDelay: Duration.zero),
+            scheduleRepository: MockScheduleRepository(
+              simulatedDelay: Duration.zero,
+            ),
+            historyRepository: MockMaintenanceLogRepository(
+              simulatedDelay: Duration.zero,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const ValueKey<String>('nav-profile')));
+        await tester.pumpAndSettle();
+
+        final guideRow = find.byKey(const ValueKey<String>('profile-guide-row'));
+        await tester.scrollUntilVisible(
+          guideRow,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -140));
+        await tester.pumpAndSettle();
+        await tester.tap(guideRow);
+        await tester.pumpAndSettle();
+
+        expect(find.text('1 of 4'), findsOneWidget);
+        expect(find.text('Track every asset & warranty'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey<String>('guide-next-btn')));
+        await tester.pumpAndSettle();
+        expect(find.text('2 of 4'), findsOneWidget);
+        expect(find.text('See what needs care next'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey<String>('guide-next-btn')));
+        await tester.pumpAndSettle();
+        expect(find.text('3 of 4'), findsOneWidget);
+        expect(find.text('Complete or snooze in one tap'), findsOneWidget);
+
+        // Try interactive Done simulation inside slide 3
+        await tester.tap(find.byKey(const ValueKey<String>('guide-try-done')));
+        await tester.pumpAndSettle();
+        expect(find.text('Logged to Care History'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey<String>('guide-next-btn')));
+        await tester.pumpAndSettle();
+        expect(find.text('4 of 4'), findsOneWidget);
+        expect(find.text('Start using Caretendy'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey<String>('guide-next-btn')));
+        await tester.pumpAndSettle();
+        expect(find.text('App guide & walkthrough'), findsOneWidget);
+      },
+    );
   });
 }

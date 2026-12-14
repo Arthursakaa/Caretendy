@@ -15,15 +15,23 @@ class AuthProvider extends ChangeNotifier {
   AuthStatus _status = AuthStatus.unknown;
   AuthUser? _user;
   bool _isBusy = false;
+  bool _shouldShowOnboardingGuide = false;
   String? _errorMessage;
   String? _emailFieldError;
 
   AuthStatus get status => _status;
   AuthUser? get user => _user;
   bool get isBusy => _isBusy;
+  bool get shouldShowOnboardingGuide => _shouldShowOnboardingGuide;
   String? get errorMessage => _errorMessage;
   String? get emailFieldError => _emailFieldError;
   bool get isAuthenticated => _status == AuthStatus.authenticated;
+
+  void completeOnboardingGuide() {
+    if (!_shouldShowOnboardingGuide) return;
+    _shouldShowOnboardingGuide = false;
+    notifyListeners();
+  }
 
   void clearError() {
     if (_errorMessage == null && _emailFieldError == null) return;
@@ -60,6 +68,7 @@ class AuthProvider extends ChangeNotifier {
       );
       _user = signedInUser;
       _status = AuthStatus.authenticated;
+      _shouldShowOnboardingGuide = false;
       _isBusy = false;
       notifyListeners();
       return true;
@@ -96,6 +105,7 @@ class AuthProvider extends ChangeNotifier {
       );
       _user = registeredUser;
       _status = AuthStatus.authenticated;
+      _shouldShowOnboardingGuide = true;
       _isBusy = false;
       notifyListeners();
       return true;
@@ -125,6 +135,7 @@ class AuthProvider extends ChangeNotifier {
     } finally {
       _user = null;
       _status = AuthStatus.unauthenticated;
+      _shouldShowOnboardingGuide = false;
       _isBusy = false;
       notifyListeners();
     }

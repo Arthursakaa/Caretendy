@@ -14,6 +14,7 @@ import '../features/dashboard/presentation/home_dashboard_screen.dart';
 import '../features/history/presentation/screens/add_edit_log_screen.dart';
 import '../features/history/presentation/screens/insights_history_screen.dart';
 import '../features/history/presentation/screens/maintenance_log_detail_screen.dart';
+import '../features/onboarding/presentation/app_guide_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/schedules/presentation/screens/add_edit_schedule_screen.dart';
 import '../features/schedules/presentation/screens/complete_schedule_screen.dart';
@@ -54,6 +55,9 @@ GoRouter createAppRouter(
       }
 
       // Authenticated
+      if (authProvider.shouldShowOnboardingGuide) {
+        return location == AppRoutes.guide ? null : AppRoutes.guide;
+      }
       if (isSplash || isAuthRoute) {
         return AppRoutes.home;
       }
@@ -75,6 +79,10 @@ GoRouter createAppRouter(
       GoRoute(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.guide,
+        builder: (context, state) => const AppGuideScreen(),
       ),
       if (kDebugMode)
         GoRoute(
