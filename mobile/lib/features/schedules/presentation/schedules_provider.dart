@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../core/services/notification_service.dart';
@@ -93,7 +95,7 @@ class SchedulesProvider extends ChangeNotifier {
       _allSchedules = await repository.listSchedules();
       _completedLogs = await repository.listLogs();
       _hasLoaded = true;
-      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
+      unawaited(CaretendyNotificationService.instance.syncSchedules(_allSchedules));
     } catch (_) {
       _errorMessage = 'Unable to load maintenance schedules. Please try again.';
     } finally {
@@ -109,8 +111,8 @@ class SchedulesProvider extends ChangeNotifier {
 
     try {
       final created = await repository.createSchedule(input);
-      _allSchedules = await repository.listSchedules();
-      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
+      _allSchedules = [..._allSchedules, created];
+      unawaited(CaretendyNotificationService.instance.syncSchedules(_allSchedules));
       return created;
     } catch (_) {
       _errorMessage = 'Unable to create schedule right now.';
@@ -131,8 +133,10 @@ class SchedulesProvider extends ChangeNotifier {
 
     try {
       final updated = await repository.updateSchedule(id, input);
-      _allSchedules = await repository.listSchedules();
-      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
+      _allSchedules = [
+        for (final s in _allSchedules) s.id == id ? updated : s,
+      ];
+      unawaited(CaretendyNotificationService.instance.syncSchedules(_allSchedules));
       return updated;
     } catch (_) {
       _errorMessage = 'Unable to update schedule right now.';
@@ -149,9 +153,11 @@ class SchedulesProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await repository.deactivateSchedule(id);
-      _allSchedules = await repository.listSchedules();
-      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
+      final updated = await repository.deactivateSchedule(id);
+      _allSchedules = [
+        for (final s in _allSchedules) s.id == id ? updated : s,
+      ];
+      unawaited(CaretendyNotificationService.instance.syncSchedules(_allSchedules));
       return true;
     } catch (_) {
       _errorMessage = 'Unable to deactivate schedule right now.';
@@ -172,9 +178,11 @@ class SchedulesProvider extends ChangeNotifier {
 
     try {
       final result = await repository.completeSchedule(id, input);
-      _allSchedules = await repository.listSchedules();
-      _completedLogs = await repository.listLogs();
-      await CaretendyNotificationService.instance.syncSchedules(_allSchedules);
+      _allSchedules = [
+        for (final s in _allSchedules) s.id == id ? result.updatedSchedule : s,
+      ];
+      _completedLogs = [result.createdLog, ..._completedLogs];
+      unawaited(CaretendyNotificationService.instance.syncSchedules(_allSchedules));
       return result;
     } catch (_) {
       _errorMessage = 'Unable to complete schedule right now.';

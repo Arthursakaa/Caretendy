@@ -32,6 +32,7 @@ class ApiClient {
     required this.tokenStorage,
     http.Client? httpClient,
     this.onSessionExpired,
+    this.requestTimeout = const Duration(seconds: 20),
     this.wakePollInterval = const Duration(seconds: 3),
     this.maxWakeAttempts = 25,
   }) : _http = httpClient ?? http.Client();
@@ -40,6 +41,7 @@ class ApiClient {
   final TokenStorage tokenStorage;
   final http.Client _http;
   void Function()? onSessionExpired;
+  final Duration requestTimeout;
   final Duration wakePollInterval;
   final int maxWakeAttempts;
 
@@ -133,6 +135,12 @@ class ApiClient {
         uri: uri,
         headers: headers,
         encodedBody: body != null ? jsonEncode(body) : null,
+      ).timeout(requestTimeout);
+    } on TimeoutException {
+      throw const ApiException(
+        statusCode: 0,
+        code: 'timeout',
+        message: 'Request timed out. The server may be busy—please try again.',
       );
     } on SocketException {
       throw const ApiException(

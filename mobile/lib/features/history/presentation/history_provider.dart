@@ -150,6 +150,12 @@ class HistoryProvider extends ChangeNotifier {
     }
   }
 
+  static List<MaintenanceLog> _sortedDescending(Iterable<MaintenanceLog> logs) {
+    final list = logs.toList();
+    list.sort((a, b) => b.performedDate.compareTo(a.performedDate));
+    return List<MaintenanceLog>.unmodifiable(list);
+  }
+
   Future<MaintenanceLog?> createLog(MaintenanceLogInput input) async {
     _isSaving = true;
     _errorMessage = null;
@@ -157,7 +163,7 @@ class HistoryProvider extends ChangeNotifier {
 
     try {
       final created = await repository.createLog(input);
-      _allLogs = await repository.listLogs();
+      _allLogs = _sortedDescending([created, ..._allLogs]);
       return created;
     } catch (_) {
       _errorMessage = 'Unable to save maintenance log right now.';
@@ -178,7 +184,9 @@ class HistoryProvider extends ChangeNotifier {
 
     try {
       final updated = await repository.updateLog(id, input);
-      _allLogs = await repository.listLogs();
+      _allLogs = _sortedDescending([
+        for (final log in _allLogs) log.id == id ? updated : log,
+      ]);
       return updated;
     } catch (_) {
       _errorMessage = 'Unable to update maintenance log right now.';
@@ -196,7 +204,9 @@ class HistoryProvider extends ChangeNotifier {
 
     try {
       await repository.deleteLog(id);
-      _allLogs = await repository.listLogs();
+      _allLogs = _allLogs
+          .where((log) => log.id != id)
+          .toList(growable: false);
       return true;
     } catch (_) {
       _errorMessage = 'Unable to delete maintenance log right now.';

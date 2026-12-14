@@ -12,19 +12,27 @@ class HttpScheduleRepository implements ScheduleRepository {
 
   @override
   Future<List<MaintenanceSchedule>> listSchedules() async {
-    final activeResp = await apiClient.get(
-      '/api/v1/schedules',
-      queryParameters: const {'status': 'all', 'page': '1', 'pageSize': '100'},
-    ) as Map<String, dynamic>;
+    final responses = await Future.wait([
+      apiClient.get(
+        '/api/v1/schedules',
+        queryParameters: const {
+          'status': 'all',
+          'page': '1',
+          'pageSize': '100',
+        },
+      ),
+      apiClient.get(
+        '/api/v1/schedules',
+        queryParameters: const {
+          'status': 'inactive',
+          'page': '1',
+          'pageSize': '100',
+        },
+      ),
+    ]);
 
-    final inactiveResp = await apiClient.get(
-      '/api/v1/schedules',
-      queryParameters: const {
-        'status': 'inactive',
-        'page': '1',
-        'pageSize': '100',
-      },
-    ) as Map<String, dynamic>;
+    final activeResp = responses[0] as Map<String, dynamic>;
+    final inactiveResp = responses[1] as Map<String, dynamic>;
 
     final activeItems = ((activeResp['items'] as List?) ?? const [])
         .whereType<Map<String, dynamic>>()

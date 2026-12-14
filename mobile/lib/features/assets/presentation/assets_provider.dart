@@ -132,7 +132,7 @@ class AssetsProvider extends ChangeNotifier {
 
     try {
       final created = await repository.createAsset(input);
-      _allAssets = await repository.listAssets(includeArchived: true);
+      _allAssets = [created, ..._allAssets];
       return created;
     } catch (_) {
       _errorMessage = 'Unable to save asset right now. Please try again.';
@@ -150,7 +150,9 @@ class AssetsProvider extends ChangeNotifier {
 
     try {
       final updated = await repository.updateAsset(id, input);
-      _allAssets = await repository.listAssets(includeArchived: true);
+      _allAssets = [
+        for (final item in _allAssets) item.id == id ? updated : item,
+      ];
       return updated;
     } catch (_) {
       _errorMessage = 'Unable to update asset right now. Please try again.';
@@ -167,8 +169,10 @@ class AssetsProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await repository.setArchived(id, archived: archived);
-      _allAssets = await repository.listAssets(includeArchived: true);
+      final updated = await repository.setArchived(id, archived: archived);
+      _allAssets = [
+        for (final item in _allAssets) item.id == id ? updated : item,
+      ];
       return true;
     } catch (_) {
       _errorMessage = 'Unable to update asset archive status.';
@@ -186,7 +190,9 @@ class AssetsProvider extends ChangeNotifier {
 
     try {
       await repository.deleteAsset(id);
-      _allAssets = await repository.listAssets(includeArchived: true);
+      _allAssets = _allAssets
+          .where((item) => item.id != id)
+          .toList(growable: false);
       return true;
     } catch (_) {
       _errorMessage = 'Unable to delete asset right now.';

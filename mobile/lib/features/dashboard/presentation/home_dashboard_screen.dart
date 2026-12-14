@@ -13,6 +13,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../assets/domain/asset_item.dart';
 import '../../assets/presentation/assets_provider.dart';
 import '../../auth/presentation/auth_provider.dart';
+import '../../history/presentation/history_provider.dart';
 import '../../schedules/presentation/schedules_provider.dart';
 
 /// Caretendy Home Dashboard (`home_dashboard.png` & `UX_FLOW.md` §4).
@@ -31,6 +32,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
       if (!mounted) return;
       context.read<AssetsProvider>().loadAssets();
       context.read<SchedulesProvider>().loadSchedules();
+      context.read<HistoryProvider>().loadLogs();
     });
   }
 
@@ -319,27 +321,29 @@ class _DashboardSummaryBanner extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      PieChart(
-                        PieChartData(
-                          startDegreeOffset: -90,
-                          sectionsSpace: 0,
-                          centerSpaceRadius: 21,
-                          pieTouchData: PieTouchData(enabled: false),
-                          sections: [
-                            PieChartSectionData(
-                              value: healthPercent.toDouble().clamp(1, 100),
-                              color: ringFillColor,
-                              radius: 6,
-                              showTitle: false,
-                            ),
-                            if (healthPercent < 100)
+                      RepaintBoundary(
+                        child: PieChart(
+                          PieChartData(
+                            startDegreeOffset: -90,
+                            sectionsSpace: 0,
+                            centerSpaceRadius: 21,
+                            pieTouchData: PieTouchData(enabled: false),
+                            sections: [
                               PieChartSectionData(
-                                value: (100 - healthPercent).toDouble(),
-                                color: ringTrackColor,
+                                value: healthPercent.toDouble().clamp(1, 100),
+                                color: ringFillColor,
                                 radius: 6,
                                 showTitle: false,
                               ),
-                          ],
+                              if (healthPercent < 100)
+                                PieChartSectionData(
+                                  value: (100 - healthPercent).toDouble(),
+                                  color: ringTrackColor,
+                                  radius: 6,
+                                  showTitle: false,
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                       Text(

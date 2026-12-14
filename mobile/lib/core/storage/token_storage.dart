@@ -24,26 +24,52 @@ class SecureTokenStorage implements TokenStorage {
   static const _refreshTokenKey = 'caretendy_refresh_token';
 
   final FlutterSecureStorage _storage;
+  String? _cachedAccessToken;
+  String? _cachedRefreshToken;
+  bool _accessLoaded = false;
+  bool _refreshLoaded = false;
 
   @override
-  Future<String?> readAccessToken() => _storage.read(key: _accessTokenKey);
+  Future<String?> readAccessToken() async {
+    if (_accessLoaded) return _cachedAccessToken;
+    _cachedAccessToken = await _storage.read(key: _accessTokenKey);
+    _accessLoaded = true;
+    return _cachedAccessToken;
+  }
 
   @override
-  Future<String?> readRefreshToken() => _storage.read(key: _refreshTokenKey);
+  Future<String?> readRefreshToken() async {
+    if (_refreshLoaded) return _cachedRefreshToken;
+    _cachedRefreshToken = await _storage.read(key: _refreshTokenKey);
+    _refreshLoaded = true;
+    return _cachedRefreshToken;
+  }
 
   @override
   Future<void> saveTokens({
     required String accessToken,
     required String refreshToken,
   }) async {
-    await _storage.write(key: _accessTokenKey, value: accessToken);
-    await _storage.write(key: _refreshTokenKey, value: refreshToken);
+    _cachedAccessToken = accessToken;
+    _cachedRefreshToken = refreshToken;
+    _accessLoaded = true;
+    _refreshLoaded = true;
+    await Future.wait([
+      _storage.write(key: _accessTokenKey, value: accessToken),
+      _storage.write(key: _refreshTokenKey, value: refreshToken),
+    ]);
   }
 
   @override
   Future<void> clear() async {
-    await _storage.delete(key: _accessTokenKey);
-    await _storage.delete(key: _refreshTokenKey);
+    _cachedAccessToken = null;
+    _cachedRefreshToken = null;
+    _accessLoaded = true;
+    _refreshLoaded = true;
+    await Future.wait([
+      _storage.delete(key: _accessTokenKey),
+      _storage.delete(key: _refreshTokenKey),
+    ]);
   }
 }
 

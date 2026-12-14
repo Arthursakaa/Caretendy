@@ -454,99 +454,103 @@ class _MonthlySpendingChartCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             SizedBox(
               height: 148,
-              child: BarChart(
-                BarChartData(
-                  maxY: maxY,
-                  minY: 0,
-                  alignment: BarChartAlignment.spaceAround,
-                  gridData: FlGridData(
-                    show: true,
-                    drawVerticalLine: false,
-                    horizontalInterval: maxY / 3,
-                    getDrawingHorizontalLine: (_) => FlLine(
-                      color: colors.divider,
-                      strokeWidth: 1,
-                      dashArray: [4, 4],
+              child: RepaintBoundary(
+                child: BarChart(
+                  BarChartData(
+                    maxY: maxY,
+                    minY: 0,
+                    alignment: BarChartAlignment.spaceAround,
+                    gridData: FlGridData(
+                      show: true,
+                      drawVerticalLine: false,
+                      horizontalInterval: maxY / 3,
+                      getDrawingHorizontalLine: (_) => FlLine(
+                        color: colors.divider,
+                        strokeWidth: 1,
+                        dashArray: [4, 4],
+                      ),
                     ),
-                  ),
-                  borderData: FlBorderData(show: false),
-                  titlesData: FlTitlesData(
-                    topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
+                    borderData: FlBorderData(show: false),
+                    titlesData: FlTitlesData(
+                      topTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      rightTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      leftTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false),
+                      ),
+                      bottomTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                          showTitles: true,
+                          reservedSize: 24,
+                          getTitlesWidget: (value, meta) {
+                            final idx = value.toInt();
+                            if (idx < 0 || idx >= months.length) {
+                              return const SizedBox.shrink();
+                            }
+                            final item = months[idx];
+                            return Padding(
+                              padding: const EdgeInsets.only(
+                                top: AppSpacing.xs,
+                              ),
+                              child: Text(
+                                item.label,
+                                style: AppTypography.caption.copyWith(
+                                  color: item.isCurrentMonth
+                                      ? colors.warmAccent
+                                      : colors.textSecondary,
+                                  fontWeight: item.isCurrentMonth
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                     ),
-                    rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    leftTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 24,
-                        getTitlesWidget: (value, meta) {
-                          final idx = value.toInt();
-                          if (idx < 0 || idx >= months.length) {
-                            return const SizedBox.shrink();
-                          }
-                          final item = months[idx];
-                          return Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.xs),
-                            child: Text(
-                              item.label,
-                              style: AppTypography.caption.copyWith(
-                                color: item.isCurrentMonth
-                                    ? colors.warmAccent
-                                    : colors.textSecondary,
-                                fontWeight: item.isCurrentMonth
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                    barTouchData: BarTouchData(
+                      enabled: true,
+                      touchTooltipData: BarTouchTooltipData(
+                        getTooltipColor: (_) => colors.brandPrimary,
+                        tooltipBorderRadius: AppRadius.control,
+                        getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                          final item = months[group.x];
+                          return BarTooltipItem(
+                            '${item.label}\n${AppFormatters.idr(item.total)}',
+                            AppTypography.tabular(
+                              AppTypography.caption.copyWith(
+                                color: colors.onActionPrimary,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           );
                         },
                       ),
                     ),
-                  ),
-                  barTouchData: BarTouchData(
-                    enabled: true,
-                    touchTooltipData: BarTouchTooltipData(
-                      getTooltipColor: (_) => colors.brandPrimary,
-                      tooltipBorderRadius: AppRadius.control,
-                      getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                        final item = months[group.x];
-                        return BarTooltipItem(
-                          '${item.label}\n${AppFormatters.idr(item.total)}',
-                          AppTypography.tabular(
-                            AppTypography.caption.copyWith(
-                              color: colors.onActionPrimary,
-                              fontWeight: FontWeight.w600,
+                    barGroups: List.generate(months.length, (i) {
+                      final item = months[i];
+                      return BarChartGroupData(
+                        x: i,
+                        barRods: [
+                          BarChartRodData(
+                            toY: item.total.toDouble(),
+                            width: 22,
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(6),
                             ),
+                            color: item.isCurrentMonth
+                                ? colors.warmAccent
+                                : colors.warmAccent.withValues(alpha: 0.32),
                           ),
-                        );
-                      },
-                    ),
+                        ],
+                      );
+                    }),
                   ),
-                  barGroups: List.generate(months.length, (i) {
-                    final item = months[i];
-                    return BarChartGroupData(
-                      x: i,
-                      barRods: [
-                        BarChartRodData(
-                          toY: item.total.toDouble(),
-                          width: 22,
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(6),
-                          ),
-                          color: item.isCurrentMonth
-                              ? colors.warmAccent
-                              : colors.warmAccent.withValues(alpha: 0.32),
-                        ),
-                      ],
-                    );
-                  }),
+                  duration: AppMotion.effective(context, AppMotion.normal),
                 ),
-                duration: AppMotion.effective(context, AppMotion.normal),
               ),
             ),
           ],
